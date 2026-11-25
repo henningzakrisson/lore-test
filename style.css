@@ -483,6 +483,18 @@ h3, h4, h5, h6 { font-size: 18px; margin: 22px 0 6px; }
 .infobox-picture:last-of-type { padding-bottom: 8px; }
 .map-link { display: block; }
 .map-link .point { pointer-events: none; }
+/* Several maps that mark the entry show one at a time: the figure after the
+   checked radio button, with arrows under it, labels of the buttons of the
+   maps before and after, to step between them. The buttons are hidden but
+   for the keyboard, whose arrow keys step too. */
+.map-stepper .map-step { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.map-stepper > figure { display: none; }
+.map-stepper > .map-step:checked + figure { display: block; }
+.map-stepper > .infobox-picture { padding-bottom: 8px; }
+.map-steps { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 4px 0 0; color: var(--text-muted); font-size: 13px; }
+.map-steps label { padding: 0 8px; border: 1px solid var(--border); border-radius: 3px; color: var(--link); cursor: pointer; line-height: 1.5; }
+.map-steps label:hover { background: var(--stripe); }
+.map-stepper > .map-step:focus-visible + figure .map-steps { outline: 2px solid var(--link); outline-offset: 2px; }
 .infobox table { width: 100%; border-collapse: collapse; }
 .infobox tr:nth-child(even) { background: var(--stripe); }
 .infobox th, .infobox td {
@@ -541,6 +553,10 @@ sup.note-mark a:is(:hover, :focus-visible) { color: var(--accent); }
 
 .last-changed { margin: 22px 0 0; color: var(--muted); font-size: 12.5px; }
 .last-changed a { color: var(--text-muted); }
+.latest-edits { margin: 10px 0 0; color: var(--muted); font-size: 12.5px; }
+.latest-edits h2 { margin: 0 0 4px; font-size: inherit; font-weight: 600; color: var(--text-muted); border: 0; }
+.latest-edits ul { margin: 0; padding: 0; list-style: none; }
+.latest-edits a { color: var(--text-muted); }
 
 /* Contents box: in the text column after the lead, beside the infobox */
 
@@ -610,6 +626,18 @@ main:has(.provenance-toggle:checked) .segment.corrected:is(:hover, :focus) > .bo
 .sidebar a[data-description]:hover::after { max-width: 100%; }
 .body p [data-description]:hover::after { left: 12px; max-width: min(340px, calc(100% - 12px)); }
 .switch[data-description]:hover::after { left: auto; right: 0; top: 100%; margin-top: 6px; width: 280px; max-width: none; }
+/* A map's name box is only as wide as its name, so its box is as wide as
+   the page preview's card instead, under the name box, or ending at its
+   right edge or above it where picture_html.py marks the map's room there */
+.map a.name-box[data-description]:hover::after {
+  top: 100%;
+  width: 340px;
+  max-width: calc(100vw - 16px);
+  margin-top: 6px;
+  text-align: left;
+}
+.map a.name-box.tip-end[data-description]:hover::after { left: auto; right: 0; }
+.map a.name-box.tip-above[data-description]:hover::after { top: auto; bottom: 100%; margin: 0 0 6px; }
 
 /* Page previews: the card previews.js shows on a link to an entry. Once the
    script has the cards, it adds `previews` to <html> and the card takes the

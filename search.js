@@ -4,9 +4,11 @@
 // through the results, Enter opens one and Escape clears the box. Toggles
 // above the results narrow them to kinds when they span more than one. A
 // page opened from disk cannot load the index, so the box stays hidden there.
+// A site with no index, where no page is searched, finds nothing.
 
 const MAX_RESULTS = 8;
 const EXCERPT_WORDS = 16;
+const NOTHING_FOUND = { results: [] };
 const root = new URL("./", import.meta.url);
 const form = document.querySelector("form.search");
 const input = form.querySelector("input");
@@ -25,7 +27,7 @@ function load() {
       await module.filters();
       return module;
     },
-  );
+  ).catch(() => null);
   return pagefind;
 }
 
@@ -100,7 +102,8 @@ async function search() {
     return;
   }
   const options = chosenKinds.size ? { filters: { kind: { any: [...chosenKinds] } } } : {};
-  const found = await (await ready).debouncedSearch(query, options);
+  const module = await ready;
+  const found = module ? await module.debouncedSearch(query, options) : NOTHING_FOUND;
   if (found === null) return;
   const shown = await Promise.all(
     found.results.slice(0, MAX_RESULTS).map((each) => each.data()),
