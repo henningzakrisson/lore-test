@@ -1510,6 +1510,50 @@ ol.reports p, .sessions-page .campaign p { margin: 2px 0 0; color: var(--text-mu
   .book-table-cells th, .book-table-cells td { padding: 3px 7px 3px 0; }
 }
 
+/* An in-world text beside the paragraph nearest it in the book, as a
+   picture is: a quote whole, a long text by its title and opening linked
+   to its page, each in italics under a bar in the accent colour, with the
+   line naming who says it under it. On a phone it spans the column, and
+   those no paragraph takes sit in a section after the text */
+.in-world {
+  box-sizing: border-box;
+  float: right;
+  clear: right;
+  width: 250px;
+  margin: 5px 0 14px 24px;
+  padding: 10px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--accent);
+  border-radius: 4px;
+}
+.in-world blockquote { margin: 0; font-style: italic; }
+.body .in-world p, .texts .in-world p {
+  margin: 0 0 6px;
+  padding-left: 0;
+  border-left: 0;
+  font-size: 0.95em;
+  line-height: 1.5;
+  text-align: left;
+}
+.in-world blockquote p:last-child { margin-bottom: 0; }
+.in-world .text-title { display: block; margin-bottom: 6px; font-weight: 600; }
+.in-world figcaption {
+  padding-top: 6px;
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.4;
+}
+.in-world figcaption::before { content: "— "; }
+.texts { clear: both; }
+/* A long text's page names who says or wrote it under the text */
+.body p.byline { border-left: 0; padding-left: 0; color: var(--text-muted); text-align: right; }
+.body p.byline::before { content: "— "; }
+.texts .in-world { float: none; width: auto; max-width: 640px; margin: 12px 0 16px; }
+@media (max-width: 760px) {
+  .in-world { float: none; width: auto; max-width: 100%; margin: 4px 0 18px; }
+}
+
 /* A picture that is no map with points is a button that opens it full
    size in a popover over the page, with its caption. It sits above the
    text's paragraphs, which are positioned for the hover box and would
