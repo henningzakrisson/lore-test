@@ -17,7 +17,6 @@
   "pictures/hindenburg/013.webp": "a0fd2ec69704ff98eb50593b6c875d143b7781d2ae6e8703b0dc61e3186960af",
   "pictures/hindenburg/014.webp": "7fadfc99d84213c4d72e250d69c0f377f1ceca303f092f684394235dca24db41",
   "pictures/hindenburg_karta/006.webp": "3fcb9ac2ee07016f0786b5be955eb08aa510ffa10dc728a8cd029652e5a341c8",
-  "pictures/i_havsfurstens_rike/001.webp": "609fc263e325b32f7a48cd90229a4321120078fa37a134c76900bbb4d04d9657",
   "pictures/i_havsfurstens_rike/002.webp": "dd4d9e0bc81f7b673612647194cc15deba01297f198e619298ff710d6900f112",
   "pictures/i_havsfurstens_rike/003.webp": "7ba8d5021557457af156856d3696930e1056d14aabd9639744b567edfcc8e591",
   "pictures/kampanj/001.webp": "a07c2b0ff5535c26f2a56f7305b6362ac22b871d9300382bdb9cbe7b7b090f44",
@@ -75,5 +74,8 @@
   "pictures/nordholmia/013.webp": "6a9853371702986288a624393ad63bcc029710afdb541eee6a5e99bf4bce05ef",
   "pictures/nordholmia/015.webp": "7aaccaa9e0d7732716c6a0ce2396135a3511f424b25aeb1c54a905b58450d4df",
   "pictures/nordholmia/016.webp": "984ba09425a7eb0f7fcd217c37f90a6522aebe4a7d38f52209889fc465235512",
-  "pictures/pyrisamfundets_kejsarlangd/001.webp": "25981110be03fdf31d94604fc841a4725d972f1f58b91d529398d624c6cde660"
+  "pictures/pyrisamfundets_kejsarlangd/001.webp": "25981110be03fdf31d94604fc841a4725d972f1f58b91d529398d624c6cde660",
+  "pictures/ume/001.webp": "760d67cc686a5b3a7faf3c26dc0d1a3692157225ecaf31c051e4fee552a03fbd",
+  "pictures/vasa/003.webp": "65d8663b385cb60146af9f4041948372296422a3efa365641d83ae89162453bd",
+  "pictures/vasa/004.webp": "0ad5e88aea239b97efba1f011db4996e20b1c576948c2cbcd369367b958cc1ab"
 }
