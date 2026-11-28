@@ -590,7 +590,7 @@ sup.note-mark a:is(:hover, :focus-visible) { color: var(--accent); }
 /* Descriptions on hover: a link's box under its line, inside the block
    that holds the link, so it stays in the column and never moves text */
 
-.body p, .infobox td, .book-table figcaption, .connections dd, .crumbs, .sidebar li, .start .entries li, .changes li {
+.body p, .infobox td, .book-table figcaption, .connections dd, .crumbs, .sidebar li, .changes li {
   position: relative;
 }
 
@@ -1007,75 +1007,277 @@ main:has(.provenance-toggle:checked) .segment.corrected:has([data-description]:h
 }
 .book mark.missing { padding: 0 1px; color: var(--corrected); background: none; font-weight: 700; }
 
-/* Start page, and a source's page, which lists entries the same way */
+/* Start page: the cover, a tile per kind, the game reports as chapters of
+   the campaign, then boxes of picked entries and pictures */
 
-/* The start page opens like a chapter: the header picture, the site's name
-   in large capitals and a thick rule under them. The name shrinks until its
-   longest word, `--longest` letters of about `--title-glyph` em each, fits
-   the column, so a narrow screen does not break a word in two; only a word
-   too long even at the smallest size breaks */
+/* The cover: the header picture on the right, fading into the opener's
+   colour, and over it on the left the site's name, the welcome text and
+   a button to the campaign. Without a picture the opener's colour fills
+   the cover and the text runs across it. Under a strip of the page's
+   colour the preset's rule closes it, a shadow so that it shows where
+   the rule has the opener's colour, and the cover reads as a book's
+   title page. The name
+   shrinks until its longest word, `--longest` letters of about
+   `--title-glyph` em each, fits the text's column, so a narrow screen does
+   not break a word in two; only a word too long even at the smallest size
+   breaks */
 
-.start .opener {
+.start .cover {
   --title-glyph: .76;
-  --title-room: 100cqi;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 260px;
+  margin: 0 0 calc(22px + var(--head-bar));
+  overflow: hidden;
+  background: var(--opener);
+  color: var(--opener-text);
+  border-bottom: 4px solid var(--bg);
+  box-shadow: 0 var(--head-bar) 0 var(--rule);
+}
+.start .cover.pictured { min-height: clamp(320px, 40vw, 430px); }
+.start .cover-picture {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 72%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+}
+.start .cover.pictured::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    var(--opener) 30%,
+    color-mix(in srgb, var(--opener) 70%, transparent) 48%,
+    transparent 75%
+  );
+}
+.start .cover-text {
   container-type: inline-size;
   position: relative;
-  margin: 0 0 22px;
-  padding-bottom: 10px;
-  border-bottom: 6px solid var(--rule);
+  z-index: 1;
+  width: 100%;
+  padding: 48px 30px 28px;
 }
-.start .opener h1 {
-  margin: 0;
+.start .cover.pictured .cover-text { width: 52%; }
+.start .cover h1 {
+  margin: 0 0 14px;
+  color: inherit;
   font-size: max(
     24px,
     min(
-      clamp(46px, 8vw, 96px),
-      calc(var(--title-room) / (var(--longest, 1) * var(--title-glyph)))
+      clamp(46px, 8vw, 76px),
+      calc(100cqi / (var(--longest, 1) * var(--title-glyph)))
     )
   );
-  line-height: .95;
+  line-height: .92;
   letter-spacing: .02em;
   text-transform: uppercase;
   overflow-wrap: anywhere;
 }
-.start .opener.pictured { --title-room: calc(100cqi - 48px); padding: 0; background: var(--opener); }
-.start .opener .header-picture {
-  display: block;
-  width: 100%;
-  height: clamp(220px, 36vw, 380px);
-  object-fit: cover;
-  object-position: center 40%;
+.start .welcome { max-width: 34em; margin: 0 0 16px; font-size: 18px; line-height: 1.5; }
+.start .go {
+  display: inline-block;
+  padding: 7px 14px;
+  background: var(--opener-text);
+  color: var(--opener);
+  font-weight: 700;
 }
-.start .opener.pictured h1 {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  padding: 70px 24px 14px;
-  background: linear-gradient(transparent, rgb(0 0 0 / 80%));
-  color: var(--opener-text);
-}
+.start .go:hover { text-decoration: none; opacity: .88; }
 
-.start .kinds {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  list-style: none;
+/* A tile per kind: the picture of its most connected pictured entry,
+   dimmed over the opener's colour, with the count and the kind's heading
+   on it. A kind with no picture is a tile of the page's surface. The
+   heading is small in the default preset's wide face, so a long one such
+   as "Händelser" fits a tile's width; the presets with narrower faces set
+   it larger */
+
+.start .tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+  gap: 8px;
+  margin: 0 0 30px;
   padding: 0;
-  margin: 18px 0 30px;
+  list-style: none;
 }
-.start .kinds a {
+.start .tile {
+  position: relative;
   display: block;
-  min-width: 72px;
-  padding: 10px 14px;
+  height: 120px;
+  overflow: hidden;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 6px;
   color: var(--text);
-  font-size: 14px;
 }
-.start .kinds a:hover { border-color: var(--accent); text-decoration: none; }
-.start .kinds strong { display: block; font-size: 20px; }
+.start .tile.pictured { background: var(--opener); border-color: transparent; color: var(--opener-text); }
+.start .tile img { display: block; width: 100%; height: 100%; object-fit: cover; opacity: .55; }
+.start .tile span {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 6px;
+  font: var(--title-weight) 14px/1.05 var(--title-font);
+  letter-spacing: .02em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.start .tile strong { display: block; font: 700 12px/1.4 var(--text-font); letter-spacing: 0; }
+.start .tile:hover { text-decoration: none; border-color: var(--accent); }
+.start .tile:hover img { opacity: .75; }
+
+/* A box of the start page: a head bar in the infobox's colours over what
+   it holds, with a link to more on the bar's right */
+
+.box { margin: 0 0 28px; }
+.box > h2 {
+  margin: 0 0 12px;
+  padding: 5px 10px 3px;
+  background: var(--box-head);
+  color: var(--box-head-text);
+  font: var(--title-weight) 17px/1.2 var(--title-font);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.box > h2 .more {
+  float: right;
+  margin-left: 12px;
+  color: inherit;
+  font: 400 13px/1.6 var(--text-font);
+  letter-spacing: 0;
+  text-transform: none;
+  opacity: .8;
+}
+
+/* The game reports as chapters: the latest wide, with its people and
+   places, then the ones before it, each as wide as the others, a large
+   number behind each title */
+
+.start .chapters {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr);
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 14px;
+}
+.start .chapter {
+  position: relative;
+  padding: 14px 14px 16px;
+  overflow: hidden;
+  background: var(--surface);
+  border-bottom: var(--head-bar) solid var(--rule);
+}
+.start .chapter > * { position: relative; }
+.start .chapter > .big-number {
+  position: absolute;
+  top: 2px;
+  right: 12px;
+  color: var(--border);
+  font: var(--title-weight) 64px/1 var(--title-font);
+}
+.start .chapter .number {
+  display: inline-block;
+  margin: 0 0 4px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.start .chapter.latest .number { padding: 2px 8px; background: var(--rule); color: var(--bg); }
+.start .chapter h3 {
+  margin: 4px 0 6px;
+  font: var(--title-weight) 21px/1.05 var(--title-font);
+  letter-spacing: .02em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.start .chapter.latest h3 { font-size: 28px; }
+.start .chapter p { margin: 0; color: var(--text-muted); font-size: 14px; line-height: 1.45; }
+.start .chapter.latest p { color: var(--text); font-size: 15px; }
+@media (max-width: 1180px) {
+  .start .chapters { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-flow: row; }
+  .start .chapter.latest { grid-column: 1 / -1; }
+}
+
+/* The band: the boxes of the page's middle, the featured article and
+   "Did you know", side by side, as many columns as it has boxes, each as
+   wide as the others. With no box it is left out */
+
+.start .band { display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; gap: 0 26px; }
+.start .band:not(:has(> *)) { display: none; }
+
+/* The start page's chosen content, inside the boxes the rules above draw.
+   Featured article: its picture on the left over a rule, and on the
+   right its title, kind and type, and the opening of its text. On a phone
+   the picture is full width over the text */
+.start-featured { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 0 18px; align-content: start; align-items: start; }
+.start-featured > h2 { grid-column: 1 / -1; }
+.start-featured .featured-picture { display: block; }
+.start-featured .featured-picture img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 30%;
+  border-bottom: 3px solid var(--rule);
+}
+.start-featured h3 {
+  margin: 0 0 2px;
+  font: var(--title-weight) 24px/1.1 var(--title-font);
+  text-transform: uppercase;
+}
+.start-featured .featured-type {
+  margin: 0 0 6px;
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.start-featured .featured-opening { margin: 0; font-size: 15px; line-height: 1.5; }
+body.preset-gothic .start-featured h3 { text-transform: none; }
+
+/* "Did you know": a list of questions, each behind a small square */
+.start-did-you-know .hooks { margin: 0; padding: 0; list-style: none; font-size: 15px; line-height: 1.45; }
+.start-did-you-know .hooks li { position: relative; margin: 0 0 10px; padding-left: 18px; }
+.start-did-you-know .hooks li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .5em;
+  width: 7px;
+  height: 7px;
+  background: var(--muted);
+}
+
+/* Picture mosaic: two rows of six, where the export places each picture
+   in a cell of its shape, the first larger than the rest. Pictures the
+   vault names are packed by their shape instead. On a phone it has half
+   the columns, and every picture is packed by its cell's spans. */
+.start-pictures .mosaic {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-auto-rows: 130px;
+  grid-auto-flow: dense;
+  gap: 6px;
+}
+.start-pictures .mosaic-cell { display: block; overflow: hidden; background: var(--surface); }
+.start-pictures .mosaic-cell img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .2s; }
+.start-pictures .mosaic-cell:hover img { transform: scale(1.03); }
+.start-pictures .mosaic-cell.placed {
+  grid-row: var(--row) / span var(--rows);
+  grid-column: var(--column) / span var(--columns);
+}
+.start-pictures .mosaic-cell.wide { grid-column: span 2; }
+.start-pictures .mosaic-cell.tall { grid-row: span 2; }
+.start-pictures .mosaic-cell:not(.placed):first-child { grid-column: span 2; grid-row: span 2; }
+@media (max-width: 760px) {
+  .start-pictures .mosaic { grid-template-columns: repeat(3, 1fr); grid-auto-rows: 100px; }
+  .start-pictures .mosaic-cell.placed { grid-row: auto / span var(--rows); grid-column: auto / span var(--columns); }
+}
 
 /* A source's page opens as a book's record in a catalogue: a label saying
    it is a source, the title, how many entries draw on it, then rows of
@@ -1146,38 +1348,20 @@ main:has(.provenance-toggle:checked) .segment.corrected:has([data-description]:h
   text-decoration: none;
 }
 
-.start .columns {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 34px;
-}
-:is(.start, .source-page) h2 {
+.source-page h2 {
   color: var(--text-muted);
   font-size: 13px;
   text-transform: uppercase;
   letter-spacing: .1em;
 }
-:is(.start, .source-page) ul.entries, .start ul.sources { list-style: none; padding: 0; margin: 0; }
-:is(.start, .source-page) .entries li { padding: 8px 0; border-bottom: 1px solid var(--border); }
-:is(.start, .source-page) .entries a { display: block; font-size: 17px; }
-:is(.start, .source-page) .entries span { display: block; color: var(--text-muted); font-size: 13px; line-height: 1.45; }
+.source-page ul.entries { list-style: none; padding: 0; margin: 0; }
+.source-page .entries li { padding: 8px 0; border-bottom: 1px solid var(--border); }
+.source-page .entries a { display: block; font-size: 17px; }
+.source-page .entries span { display: block; color: var(--text-muted); font-size: 13px; line-height: 1.45; }
 .source-page .session-report { margin: 6px 0; font-size: 17px; }
 .source-page .entries .pages { float: right; margin-left: 12px; color: var(--muted); line-height: 1.6; }
-.start .sources li {
-  display: flex;
-  justify-content: space-between;
-  padding: 6px 0;
-  border-bottom: 1px solid var(--border);
-  font-size: 14px;
-}
-.start .sources .count { color: var(--muted); }
-.start .sources li { align-items: center; gap: 10px; }
-.start .sources .book-thumb { flex: none; width: 30px; height: auto; border: 1px solid var(--border); }
-.start .sources .book-name { flex: 1; min-width: 0; }
-.start .sources .byline { display: block; color: var(--muted); font-size: 12px; }
-
 /* Game reports: the day played under the title, the sessions around it at
-   the foot, and the lists of reports on the sessions page and start page */
+   the foot, and the list of reports on the sessions page */
 
 .played { color: var(--muted); font-size: 13px; margin: 2px 0 16px; }
 .session-nav {
@@ -1200,9 +1384,6 @@ ol.reports li::marker { color: var(--muted); font-size: 13px; }
 ol.reports a { font-size: 17px; }
 ol.reports .day { margin-left: 10px; color: var(--muted); font-size: 13px; }
 ol.reports p, .sessions-page .campaign p { margin: 2px 0 0; color: var(--text-muted); font-size: 13.5px; line-height: 1.45; }
-.start .latest-sessions { margin: 0 0 30px; }
-.start .latest-sessions ol.reports { list-style: none; padding: 0; }
-.start .latest-sessions h2 a { color: inherit; }
 .sessions-page .campaign { margin: 0 0 24px; padding: 12px 16px; border: 1px solid var(--border); border-radius: 6px; }
 .sessions-page .campaign h2 { margin: 0 0 4px; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .1em; }
 .sessions-page .campaign a { font-size: 19px; }
@@ -1265,7 +1446,7 @@ ol.reports p, .sessions-page .campaign p { margin: 2px 0 0; color: var(--text-mu
   .index-page h2 { scroll-margin-top: 104px; }
 }
 
-/* Graph: the graph page and the start page's preview */
+/* Graph */
 
 .kind-place { --kind: var(--place); }
 .kind-person { --kind: var(--person); }
@@ -1410,21 +1591,6 @@ ol.reports p, .sessions-page .campaign p { margin: 2px 0 0; color: var(--text-mu
 .graph-panel .graph-meta { color: var(--muted); }
 .graph-panel p { margin: 6px 0; }
 .graph-panel p:empty { display: none; }
-
-.start .start-top { display: flex; gap: 30px; justify-content: space-between; align-items: flex-start; }
-.graph-preview {
-  flex: 0 0 340px;
-  display: flex;
-  flex-direction: column;
-  padding: 10px 14px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  font-size: 13px;
-  text-align: right;
-}
-.graph-preview .graph { height: 160px; pointer-events: none; }
-.graph-preview .edge { stroke: var(--muted); stroke-opacity: .45; }
 
 /* Pictures */
 
@@ -1971,6 +2137,9 @@ main.map-page { max-width: 1400px; }
 }
 .gallery-caption { margin: 6px 0 2px; font-size: 14px; line-height: 1.35; }
 .gallery-entries { margin: 4px 0 0; color: var(--muted); font-size: 13px; line-height: 1.4; }
+.gallery-kind { margin: 8px 0 0; color: var(--muted); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+.gallery-kind + .gallery-caption { margin-top: 1px; }
+.gallery-about { margin: 3px 0 0; color: var(--text-muted); font-size: 13px; line-height: 1.4; }
 body.preset-ruin .gallery-picture img { border-radius: 0; }
 
 /* Ruin's furniture: square boxes, titles in capitals, links in the ink
@@ -1980,20 +2149,21 @@ body.preset-ruin { font-size: 17px; }
 body.preset-ruin h1, body.preset-ruin .site-title { text-transform: uppercase; letter-spacing: .01em; }
 body.preset-ruin h1 { font-size: 42px; line-height: 1.05; }
 body.preset-ruin .sidebar .site-title { font-size: 22px; }
-body.preset-ruin .start .opener { --title-glyph: .58; }
+body.preset-ruin .start .cover { --title-glyph: .58; }
+body.preset-ruin .start .tile span { font-size: 17px; }
 body.preset-ruin .body :is(h2, h3, h4, h5, h6) { text-transform: uppercase; letter-spacing: .03em; }
 /* Links are in the ink colour, so every link in the column carries its
    rule, except those drawn as boxes or letters */
-body.preset-ruin main a:not(.graph-preview, .kinds a, .letters a, .note-mark a, .running-book, .map a) {
+body.preset-ruin main a:not(.go, .tile, .letters a, .note-mark a, .running-book, .map a) {
   text-decoration: underline 1px;
   text-decoration-color: var(--muted);
   text-underline-offset: 3px;
 }
-body.preset-ruin main a:not(.graph-preview, .kinds a, .letters a, .note-mark a, .running-book, .map a):hover { text-decoration-color: currentColor; }
+body.preset-ruin main a:not(.go, .tile, .letters a, .note-mark a, .running-book, .map a):hover { text-decoration-color: currentColor; }
 body.preset-ruin .infobox { background: var(--bg); border: 0; border-bottom: 3px solid var(--rule); }
 body.preset-ruin .infobox-head { font-size: 19px; letter-spacing: .03em; }
 body.preset-ruin .running-head { border-image: linear-gradient(to right, var(--rule), var(--stripe)) 1; }
-body.preset-ruin :is(.kinds li, .kinds a, .graph-preview, .graph-panel, .graph-fit, .graph-legend button, .search input, .search-panel, .search .filters button, .search .results, .search .results a, .sidebar a.on, .sidebar .navlink, .sidebar .kind-link, .group-by select, .contents, .page-preview, .menu-button, .letters a, .skip) { border-radius: 0; }
+body.preset-ruin :is(.graph-panel, .graph-fit, .graph-legend button, .search input, .search-panel, .search .filters button, .search .results, .search .results a, .sidebar a.on, .sidebar .navlink, .sidebar .kind-link, .group-by select, .contents, .page-preview, .menu-button, .letters a, .skip) { border-radius: 0; }
 body.preset-ruin :is(.contents, .page-preview) { border-top: 3px solid var(--rule); }
 body.preset-ruin .page-preview-title { font-family: var(--title-font); font-weight: var(--title-weight); text-transform: uppercase; letter-spacing: .02em; }
 body.preset-ruin .contents summary { text-transform: uppercase; letter-spacing: .06em; }
@@ -2021,8 +2191,10 @@ body.preset-ruin .source-page h3 { text-transform: uppercase; letter-spacing: .0
 body.preset-gothic { font-size: 18px; }
 body.preset-gothic h1 { font-size: 46px; line-height: 1.1; }
 body.preset-gothic .sidebar .site-title { font-size: 24px; }
-body.preset-gothic .start .opener h1 { text-transform: none; letter-spacing: 0; }
-body.preset-gothic .start .opener { --title-glyph: .5; border-bottom: 6px double var(--rule); }
+body.preset-gothic :is(.start .cover h1, .start .tile span, .start .chapter h3, .box > h2) { text-transform: none; letter-spacing: 0; }
+body.preset-gothic .start .tile span { font-size: 17px; }
+body.preset-gothic .start .cover { --title-glyph: .5; box-shadow: 0 2px 0 var(--rule), 0 4px 0 var(--bg), 0 6px 0 var(--rule); }
+body.preset-gothic .start .chapter { border-bottom: 4px double var(--rule); }
 body.preset-gothic .book-head { border-bottom: 4px double var(--rule); }
 body.preset-gothic .book-label { font-variant: small-caps; text-transform: none; letter-spacing: .06em; font-size: 15px; color: var(--accent); }
 body.preset-gothic :is(.body :is(h2, h3, h4, h5, h6), .connections-heading, .source-page h3) {
@@ -2183,10 +2355,25 @@ body.preset-gothic main:has(> .running-head)::after { border-top: 4px double var
   .entry-list td:nth-child(2) { white-space: normal; }
   .search-panel { position: static; max-height: none; box-shadow: none; }
   .connections div { grid-template-columns: 1fr; gap: 0; }
-  .start .start-top { display: block; }
+  .start .cover.pictured::after {
+    background: linear-gradient(
+      to top,
+      var(--opener) 35%,
+      color-mix(in srgb, var(--opener) 70%, transparent) 60%,
+      transparent
+    );
+  }
+  .start .cover-picture { width: 100%; }
+  .start .cover-text, .start .cover.pictured .cover-text { width: 100%; padding: 32px 18px 20px; }
+  .start .cover.pictured .cover-text { padding-top: 140px; }
+  .start .welcome { font-size: 16px; }
+  .start .chapters { grid-template-columns: minmax(0, 1fr); }
+  .start .band { grid-auto-flow: row; }
+  .start-featured { grid-template-columns: minmax(0, 1fr); }
+  .start-featured .featured-picture img { aspect-ratio: auto; height: 240px; }
+  .start-featured h3 { margin-top: 10px; }
   .session-nav { grid-template-columns: 1fr 1fr; }
   .session-nav .all { grid-column: 1 / -1; grid-row: 2; justify-self: center; }
-  .graph-preview { margin-top: 18px; }
   .graph-page .graph { min-height: 240px; }
   .graph-panel { position: static; width: auto; margin-top: 8px; }
 }
@@ -2223,7 +2410,7 @@ body.preset-gothic main:has(> .running-head)::after { border-top: 4px double var
     color: #000;
   }
   .sidebar, .search, .running-head, .provenance, .visibility-view, .layer-switch, .group-by, .page-preview,
-  .topbar, .contents, .graph, .graph-preview, .graph-panel, .graph-legend,
+  .topbar, .contents, .graph, .graph-panel, .graph-legend,
   .letters { display: none !important; }
   [data-description]:hover::after { content: none !important; }
   .segment.corrected > .book, .note-tip { display: none !important; }

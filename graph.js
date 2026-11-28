@@ -1,17 +1,16 @@
-// Draws graph.json with d3 into each .graph box. A box with data-preview is
-// a small still picture. The graph page's box can be dragged and zoomed: a
-// hovered entry brightens its neighbours and shows in the card, a click
-// selects it and a second click opens its page, the legend hides and shows
-// kinds, and the page's hash, an entry's name, selects and centres it. The
-// box takes the keyboard's focus too: the arrow keys select the nearest
-// entry that way, Page Up and Page Down step through the entries by their
-// connections, Enter opens the selected one, Escape clears it, + and -
-// zoom, and a status line tells screen readers what the card shows. A box
-// over the graph finds an entry by its title and selects and centres it,
-// and a switch in the card hides every entry but the selected one and
-// those it is connected to, fitted to the view. Where the card lies over
-// the box, the view keeps the card's side free, and the box is no taller
-// than the drawing needs at its width.
+// Draws graph.json with d3 into the graph page's .graph box, which can be
+// dragged and zoomed: a hovered entry brightens its neighbours and shows in
+// the card, a click selects it and a second click opens its page, the
+// legend hides and shows kinds, and the page's hash, an entry's name,
+// selects and centres it. The box takes the keyboard's focus too: the arrow
+// keys select the nearest entry that way, Page Up and Page Down step
+// through the entries by their connections, Enter opens the selected one,
+// Escape clears it, + and - zoom, and a status line tells screen readers
+// what the card shows. A box over the graph finds an entry by its title and
+// selects and centres it, and a switch in the card hides every entry but
+// the selected one and those it is connected to, fitted to the view. Where
+// the card lies over the box, the view keeps the card's side free, and the
+// box is no taller than the drawing needs at its width.
 
 const LABELLED = 0.15;
 const LABELLED_LEAST = 4;
@@ -84,10 +83,6 @@ function draw(box, { nodes, edges }) {
     dots.attr("cx", (node) => node.x).attr("cy", (node) => node.y);
   };
   place();
-  if (box.hasAttribute("data-preview")) {
-    layer.attr("transform", fitted(nodes, box.clientWidth, box.clientHeight, [40, 40]));
-    return;
-  }
   explore({ box, svg, layer, lines, dots, nodes, edges, simulation, place });
 }
 
