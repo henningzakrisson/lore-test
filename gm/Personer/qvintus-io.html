@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="../fonts/anton/faces.css">
 <link rel="stylesheet" href="../fonts/alegreya-sans/faces.css">
 <link rel="stylesheet" href="../style.css">
+<script src="../settings.js"></script>
 <script type="module" src="../search.js"></script>
 <script type="module" src="../group.js"></script>
 <script type="module" src="../previews.js"></script>
@@ -49,6 +50,7 @@
 <a class="navlink" href="../pictures.html">▣ Bilder</a>
 <a class="navlink" href="../maps.html">⌖ Kartor</a>
 <a class="navlink" href="../changes.html">✎ Ändringar</a>
+<button class="navlink settings-button" type="button" popovertarget="settings" hidden>⚙ Inställningar</button>
 <div class="group-by" hidden>
 <label for="group-by">Gruppera efter</label>
 <select id="group-by">
@@ -2949,7 +2951,7 @@
 </table>
 </aside>
 
-<figure class="picture thumb gm"><button class="zoom" type="button" popovertarget="zoom-pictures-kampanj-035-webp"><img src="../pictures/kampanj/035.webp" alt="Qvintus Io" loading="lazy"></button><div class="zoomed" id="zoom-pictures-kampanj-035-webp" popover><button class="close" type="button" popovertarget="zoom-pictures-kampanj-035-webp" popovertargetaction="hide" autofocus>Stäng</button><img src="../pictures/kampanj/035.webp" alt="Qvintus Io" loading="lazy"></div></figure><p class="generated gm"><span class="segment generated gm"><strong>Qvintus Io</strong> är en vessla som företräder bodybombaren <a href="../Personer/ox.html" data-description="Blyg tjur och bodybombare som managas av Qvintus Io">Ox</a> i armbrytningsmatcherna på <a href="../Platser/bunkern.html" data-description="Beryktad krog i Hindenburgs marknadsdistrikt med monsterkamper under jord">Bunkern</a> i <a href="../Platser/hindenburg.html" data-description="Pyrisamfundets huvudstad, belägen vid Malsjöns norra strand">Hindenburg</a>.<sup class="note-mark" data-pagefind-ignore><a href="#note-1" aria-describedby="note-1">1</a><span class="note-tip" aria-hidden="true">Mutant: Undergångens Arvtagare, s. 46–48.</span></sup></span></p>
+<figure class="picture thumb gm"><button class="zoom" type="button" popovertarget="zoom-pictures-kampanj-035-webp"><img src="../pictures/kampanj/035.webp" alt="Qvintus Io" data-provenance="original-art" data-colour="../pictures/kampanj/035.webp" data-black-and-white="../pictures/kampanj/035-black-and-white.webp" loading="lazy"></button><div class="zoomed" id="zoom-pictures-kampanj-035-webp" popover><button class="close" type="button" popovertarget="zoom-pictures-kampanj-035-webp" popovertargetaction="hide" autofocus>Stäng</button><img src="../pictures/kampanj/035.webp" alt="Qvintus Io" data-provenance="original-art" data-colour="../pictures/kampanj/035.webp" data-black-and-white="../pictures/kampanj/035-black-and-white.webp" loading="lazy"></div></figure><p class="generated gm"><span class="segment generated gm"><strong>Qvintus Io</strong> är en vessla som företräder bodybombaren <a href="../Personer/ox.html" data-description="Blyg tjur och bodybombare som managas av Qvintus Io">Ox</a> i armbrytningsmatcherna på <a href="../Platser/bunkern.html" data-description="Beryktad krog i Hindenburgs marknadsdistrikt med monsterkamper under jord">Bunkern</a> i <a href="../Platser/hindenburg.html" data-description="Pyrisamfundets huvudstad, belägen vid Malsjöns norra strand">Hindenburg</a>.<sup class="note-mark" data-pagefind-ignore><a href="#note-1" aria-describedby="note-1">1</a><span class="note-tip" aria-hidden="true">Mutant: Undergångens Arvtagare, s. 46–48.</span></sup></span></p>
 <p class="quoted gm"><span class="segment quoted gm">Vesslan Qvintus såg dagens ljus på en kolpråm mellan <a href="../Platser/nordholmia.html" data-description="Nybyggarstad och Pyrisamfundets nordligaste utpost, präglad av bolagen">Nordholmia</a> och Hindenburg. Han växte upp på stadens bakgator och lärde sig snabbt att ta hand om sig själv och att odla sin främsta talang: sin välsmorda käft. Qvintus hann med episoder som tidningsförsäljare, bongoutropare och konferencier för Bunkerns gladiatorspel innan han tvingades lämna <a href="../Platser/pyrisamfundet.html" data-description="Kejsardöme vid Österhavet, styrt av ätten Skarprättare från Hindenburg">Pyrisamfundet</a> av ”personliga skäl”. Under ett kort stopp i <a href="../Platser/sursvall.html" data-description="Liten stadsstat på kusten norr om Pyrisamfundet, känd för sitt fiske">Sursvall</a> blev han vittne till ett slagsmål och utsåg dess vinnare, tjuren Ox, till sin protegé. Ett sådant vidunder måste göra succé som bodybombare! Ox var onekligen lovande till en början, men någonting fattas. Den blyga tjuren har utvecklat problem med den artistiska sidan av yrket och Qvintus vet inte hur han ska åtgärda detta.<sup class="note-mark" data-pagefind-ignore><a href="#note-2" aria-describedby="note-2">2</a><span class="note-tip" aria-hidden="true">Mutant: Undergångens Arvtagare, s. 47–48.</span></sup></span></p>
 <h2 id="Utseende" class="generated gm">Utseende</h2>
 <p class="quoted gm"><span class="segment quoted gm">Qvintus är en spenslig och alert vessla, iklädd svart kostym med vida slag och matchande slokhatt. Runt midjan har han en vinröd gördel, vilken innehåller både en smäcker enkelskottspistol och en stilett i korsryggen.<sup class="note-mark" data-pagefind-ignore><a href="#note-3" aria-describedby="note-3">3</a><span class="note-tip" aria-hidden="true">Mutant: Undergångens Arvtagare, s. 48.</span></sup></span></p>
@@ -2981,6 +2983,11 @@
 </ul>
 </div>
 </main>
+<div class="settings" id="settings" popover aria-labelledby="settings-title">
+<button class="close" type="button" popovertarget="settings" popovertargetaction="hide">Stäng</button>
+<h2 id="settings-title">Inställningar</h2>
+<label class="setting"><input type="checkbox" data-setting="colourised" checked><span><strong>Färglagda bilder</strong> Visa en svartvit bilds färglagda version där den har en.</span></label>
+</div>
 </div>
 </body>
 </html>

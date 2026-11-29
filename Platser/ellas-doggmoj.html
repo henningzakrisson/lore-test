@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="../fonts/anton/faces.css">
 <link rel="stylesheet" href="../fonts/alegreya-sans/faces.css">
 <link rel="stylesheet" href="../style.css">
+<script src="../settings.js"></script>
 <script type="module" src="../search.js"></script>
 <script type="module" src="../group.js"></script>
 <script type="module" src="../previews.js"></script>
@@ -48,6 +49,7 @@
 <a class="navlink" href="../entries.html">≡ A–Ö</a>
 <a class="navlink" href="../pictures.html">▣ Bilder</a>
 <a class="navlink" href="../maps.html">⌖ Kartor</a>
+<button class="navlink settings-button" type="button" popovertarget="settings" hidden>⚙ Inställningar</button>
 <div class="group-by" hidden>
 <label for="group-by">Gruppera efter</label>
 <select id="group-by">
@@ -2807,7 +2809,7 @@
 <p class="description" data-pagefind-meta="description">Populärt korvstånd vid Dixilands salutorg, känt för sina ulkköttsdoggar</p>
 <div class="body">
 <aside class="infobox" data-pagefind-ignore>
-<div class="infobox-head">Ellas doggmoj</div><figure class="infobox-picture map-picture"><a class="map-link" href="../maps/nordholmia-016.html"><div class="map" style="--at:22.7% 49.5%"><img src="../pictures/nordholmia/016.webp" alt="Ellas doggmoj" loading="lazy"><span class="point locator" style="left:22.7%;top:49.5%" aria-hidden="true"><span class="locator-tag">Ellas doggmoj</span></span></div></a><figcaption>Ellas doggmojs läge i Nordholmia</figcaption></figure><table>
+<div class="infobox-head">Ellas doggmoj</div><figure class="infobox-picture map-picture"><a class="map-link" href="../maps/nordholmia-016.html"><div class="map" style="--at:22.7% 49.5%"><img src="../pictures/nordholmia/016.webp" alt="Ellas doggmoj" data-provenance="original-art" loading="lazy"><span class="point locator" style="left:22.7%;top:49.5%" aria-hidden="true"><span class="locator-tag">Ellas doggmoj</span></span></div></a><figcaption>Ellas doggmojs läge i Nordholmia</figcaption></figure><table>
 <tr><th>Typ</th><td>korvstånd</td></tr>
 </table>
 </aside>
@@ -2830,6 +2832,11 @@
 <li id="note-1"><a href="../K%C3%A4llor/nordholmia.html">Nordholmia: Kaisers testamente</a>, s. 7.</li>
 </ol>
 </main>
+<div class="settings" id="settings" popover aria-labelledby="settings-title">
+<button class="close" type="button" popovertarget="settings" popovertargetaction="hide">Stäng</button>
+<h2 id="settings-title">Inställningar</h2>
+<label class="setting"><input type="checkbox" data-setting="colourised" checked><span><strong>Färglagda bilder</strong> Visa en svartvit bilds färglagda version där den har en.</span></label>
+</div>
 </div>
 </body>
 </html>

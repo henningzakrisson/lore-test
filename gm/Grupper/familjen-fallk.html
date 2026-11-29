@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="../fonts/anton/faces.css">
 <link rel="stylesheet" href="../fonts/alegreya-sans/faces.css">
 <link rel="stylesheet" href="../style.css">
+<script src="../settings.js"></script>
 <script type="module" src="../search.js"></script>
 <script type="module" src="../group.js"></script>
 <script type="module" src="../previews.js"></script>
@@ -49,6 +50,7 @@
 <a class="navlink" href="../pictures.html">▣ Bilder</a>
 <a class="navlink" href="../maps.html">⌖ Kartor</a>
 <a class="navlink" href="../changes.html">✎ Ändringar</a>
+<button class="navlink settings-button" type="button" popovertarget="settings" hidden>⚙ Inställningar</button>
 <div class="group-by" hidden>
 <label for="group-by">Gruppera efter</label>
 <select id="group-by">
@@ -2947,7 +2949,7 @@
 <p class="description" data-pagefind-meta="description">Släkt från Pirit som äger odlingsmark i Nordholmia och leder Norrsågen</p>
 <div class="body">
 <aside class="infobox" data-pagefind-ignore>
-<div class="infobox-head">Familjen Fallk</div><figure class="infobox-picture map-picture"><a class="map-link" href="../maps/nordholmia-016.html"><div class="map" style="--at:37.0% 97.1%"><img src="../pictures/nordholmia/016.webp" alt="Familjen Fallk" loading="lazy"><span class="point locator" style="left:37.0%;top:97.1%" aria-hidden="true"><span class="locator-tag">Familjen Fallk</span></span></div></a><figcaption>Familjen Fallks läge i Nordholmia</figcaption></figure><table>
+<div class="infobox-head">Familjen Fallk</div><figure class="infobox-picture map-picture"><a class="map-link" href="../maps/nordholmia-016.html"><div class="map" style="--at:37.0% 97.1%"><img src="../pictures/nordholmia/016.webp" alt="Familjen Fallk" data-provenance="original-art" loading="lazy"><span class="point locator" style="left:37.0%;top:97.1%" aria-hidden="true"><span class="locator-tag">Familjen Fallk</span></span></div></a><figcaption>Familjen Fallks läge i Nordholmia</figcaption></figure><table>
 <tr><th>Typ</th><td>släkt</td></tr>
 <tr><th>Säte</th><td>Tidigare: <a href="../Platser/pirit.html" data-description="Pyrisk gränsstad mot Frihetens slätter, styrd av gangsterfamiljer">Pirit</a> (–70 pt.)<sup class="note-mark" data-pagefind-ignore><a href="#note-1" aria-describedby="note-1">1</a><span class="note-tip" aria-hidden="true">Nordholmia: Kaisers testamente, s. 4, 19.</span></sup></td></tr>
 </table>
@@ -2989,6 +2991,11 @@
 </ul>
 </div>
 </main>
+<div class="settings" id="settings" popover aria-labelledby="settings-title">
+<button class="close" type="button" popovertarget="settings" popovertargetaction="hide">Stäng</button>
+<h2 id="settings-title">Inställningar</h2>
+<label class="setting"><input type="checkbox" data-setting="colourised" checked><span><strong>Färglagda bilder</strong> Visa en svartvit bilds färglagda version där den har en.</span></label>
+</div>
 </div>
 </body>
 </html>

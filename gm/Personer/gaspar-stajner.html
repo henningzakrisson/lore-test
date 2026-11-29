@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="../fonts/anton/faces.css">
 <link rel="stylesheet" href="../fonts/alegreya-sans/faces.css">
 <link rel="stylesheet" href="../style.css">
+<script src="../settings.js"></script>
 <script type="module" src="../search.js"></script>
 <script type="module" src="../group.js"></script>
 <script type="module" src="../previews.js"></script>
@@ -49,6 +50,7 @@
 <a class="navlink" href="../pictures.html">▣ Bilder</a>
 <a class="navlink" href="../maps.html">⌖ Kartor</a>
 <a class="navlink" href="../changes.html">✎ Ändringar</a>
+<button class="navlink settings-button" type="button" popovertarget="settings" hidden>⚙ Inställningar</button>
 <div class="group-by" hidden>
 <label for="group-by">Gruppera efter</label>
 <select id="group-by">
@@ -2949,7 +2951,7 @@
 </table>
 </aside>
 
-<figure class="picture thumb gm"><button class="zoom" type="button" popovertarget="zoom-pictures-i_havsfurstens_rike-003-webp"><img src="../pictures/i_havsfurstens_rike/003.webp" alt="Gaspar Stajner" loading="lazy"></button><div class="zoomed" id="zoom-pictures-i_havsfurstens_rike-003-webp" popover><button class="close" type="button" popovertarget="zoom-pictures-i_havsfurstens_rike-003-webp" popovertargetaction="hide" autofocus>Stäng</button><img src="../pictures/i_havsfurstens_rike/003.webp" alt="Gaspar Stajner" loading="lazy"></div></figure><p class="generated gm"><span class="segment generated gm"><strong>Gaspar Stajner</strong> är en över 300 år gammal kapten från <a href="../Platser/gotland.html" data-description="Örepublik av skeppsbyggande gutar styrd av köpmannasläkter">Gotland</a> som färdas på <a href="../Platser/%C3%B6sterhavet.html" data-description="Hav vid Pyrisamfundet, dit Malsjön mynnar ut">Österhavets</a> botten i den forntida u-båten <a href="../F%C3%B6rem%C3%A5l/atlantica.html" data-description="Forntida u-båt med tålig legeringsskrov och ett stort bibliotek ombord">Atlantica</a> och som i sjöfolkets berättelser kallas havsfursten.<sup class="note-mark" data-pagefind-ignore><a href="#note-2" aria-describedby="note-2">2</a><span class="note-tip" aria-hidden="true">i_havsfurstens_rike.pdf, s. 2–3.</span></sup></span></p>
+<figure class="picture thumb gm"><button class="zoom" type="button" popovertarget="zoom-pictures-i_havsfurstens_rike-003-webp"><img src="../pictures/i_havsfurstens_rike/003.webp" alt="Gaspar Stajner" data-provenance="original-art" loading="lazy"></button><div class="zoomed" id="zoom-pictures-i_havsfurstens_rike-003-webp" popover><button class="close" type="button" popovertarget="zoom-pictures-i_havsfurstens_rike-003-webp" popovertargetaction="hide" autofocus>Stäng</button><img src="../pictures/i_havsfurstens_rike/003.webp" alt="Gaspar Stajner" data-provenance="original-art" loading="lazy"></div></figure><p class="generated gm"><span class="segment generated gm"><strong>Gaspar Stajner</strong> är en över 300 år gammal kapten från <a href="../Platser/gotland.html" data-description="Örepublik av skeppsbyggande gutar styrd av köpmannasläkter">Gotland</a> som färdas på <a href="../Platser/%C3%B6sterhavet.html" data-description="Hav vid Pyrisamfundet, dit Malsjön mynnar ut">Österhavets</a> botten i den forntida u-båten <a href="../F%C3%B6rem%C3%A5l/atlantica.html" data-description="Forntida u-båt med tålig legeringsskrov och ett stort bibliotek ombord">Atlantica</a> och som i sjöfolkets berättelser kallas havsfursten.<sup class="note-mark" data-pagefind-ignore><a href="#note-2" aria-describedby="note-2">2</a><span class="note-tip" aria-hidden="true">i_havsfurstens_rike.pdf, s. 2–3.</span></sup></span></p>
 <p class="quoted gm"><span class="segment quoted gm">Mången sjöfarare på Österhavet har hört talas om en mystisk havsfurste, som i hundratals år rest omkring i en väldig, forntida undervattensfarkost. Men historierna om havsfursten skiftar från hamn till hamn; ibland omtalas han som en underbar välgörare som räddar skeppsbrutna undan djupens fasor, men lika ofta beskrivs han som en skoningslös rättsskipare, utsänd av en fjärran makt med dunkla motiv. De flesta betvivlar dock havsfurstens existens och avfärdar berättelserna om honom som skrönor av det slag som florerar bland drucket sjöfolk. Andra, som mutanterna i den ensligt belägna kustbyn Folksvaga, dyrkar honom som en frälsare från Den Gyllene Forntiden och offrar dyrbara skrotoffer till hans ära.<sup class="note-mark" data-pagefind-ignore><a href="#note-3" aria-describedby="note-3">3</a><span class="note-tip" aria-hidden="true">i_havsfurstens_rike.pdf, s. 2.</span></sup></span></p>
 <nav class="contents" aria-label="Innehåll" data-pagefind-ignore>
 <details open>
@@ -3010,6 +3012,11 @@
 </ul>
 </div>
 </main>
+<div class="settings" id="settings" popover aria-labelledby="settings-title">
+<button class="close" type="button" popovertarget="settings" popovertargetaction="hide">Stäng</button>
+<h2 id="settings-title">Inställningar</h2>
+<label class="setting"><input type="checkbox" data-setting="colourised" checked><span><strong>Färglagda bilder</strong> Visa en svartvit bilds färglagda version där den har en.</span></label>
+</div>
 </div>
 </body>
 </html>

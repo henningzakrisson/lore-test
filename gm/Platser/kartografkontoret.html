@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="../fonts/anton/faces.css">
 <link rel="stylesheet" href="../fonts/alegreya-sans/faces.css">
 <link rel="stylesheet" href="../style.css">
+<script src="../settings.js"></script>
 <script type="module" src="../search.js"></script>
 <script type="module" src="../group.js"></script>
 <script type="module" src="../previews.js"></script>
@@ -49,6 +50,7 @@
 <a class="navlink" href="../pictures.html">▣ Bilder</a>
 <a class="navlink" href="../maps.html">⌖ Kartor</a>
 <a class="navlink" href="../changes.html">✎ Ändringar</a>
+<button class="navlink settings-button" type="button" popovertarget="settings" hidden>⚙ Inställningar</button>
 <div class="group-by" hidden>
 <label for="group-by">Gruppera efter</label>
 <select id="group-by">
@@ -2953,7 +2955,7 @@
 </table>
 </aside>
 
-<figure class="picture wide"><button class="zoom" type="button" popovertarget="zoom-pictures-hindenburg-010-webp"><img src="../pictures/hindenburg/010.webp" alt="Kartografkontoret" loading="lazy"></button><div class="zoomed" id="zoom-pictures-hindenburg-010-webp" popover><button class="close" type="button" popovertarget="zoom-pictures-hindenburg-010-webp" popovertargetaction="hide" autofocus>Stäng</button><img src="../pictures/hindenburg/010.webp" alt="Kartografkontoret" loading="lazy"></div></figure><p class="mixed"><span class="segment generated public"><strong>Kartografkontoret</strong> är ett kontor i <a href="../Platser/hindenburg.html" data-description="Pyrisamfundets huvudstad, belägen vid Malsjöns norra strand">Hindenburg</a> som säljer kartor och är en del av Regionkommissionens verksamhet.<sup class="note-mark" data-pagefind-ignore><a href="#note-1" aria-describedby="note-1">1</a><span class="note-tip" aria-hidden="true">Hindenburg: Min älskade, s. 21.</span></sup></span> <span class="segment quoted public">Trots att det faller på Exploratorsämbetet att framställa tillförlitliga kartor, är det nämligen Vägmyndigheten som har störst bruk av dessa i sitt arbete med rikets infrastruktur. På Kartografkontoret kan privatpersoner köpa allehanda intressanta kartor. Kartor över <a href="../Platser/pyrisamfundet.html" data-description="Kejsardöme vid Österhavet, styrt av ätten Skarprättare från Hindenburg">Pyrisamfundet</a> är en storsäljare men man kan också inhandla detaljkartor över städer, skogar och sjöar.<sup class="note-mark" data-pagefind-ignore><a href="#note-1" aria-describedby="note-1">1</a><span class="note-tip" aria-hidden="true">Hindenburg: Min älskade, s. 21.</span></sup></span></p>
+<figure class="picture wide"><button class="zoom" type="button" popovertarget="zoom-pictures-hindenburg-010-webp"><img src="../pictures/hindenburg/010.webp" alt="Kartografkontoret" data-provenance="original-art" data-colour="../pictures/hindenburg/010.webp" data-black-and-white="../pictures/hindenburg/010-black-and-white.webp" loading="lazy"></button><div class="zoomed" id="zoom-pictures-hindenburg-010-webp" popover><button class="close" type="button" popovertarget="zoom-pictures-hindenburg-010-webp" popovertargetaction="hide" autofocus>Stäng</button><img src="../pictures/hindenburg/010.webp" alt="Kartografkontoret" data-provenance="original-art" data-colour="../pictures/hindenburg/010.webp" data-black-and-white="../pictures/hindenburg/010-black-and-white.webp" loading="lazy"></div></figure><p class="mixed"><span class="segment generated public"><strong>Kartografkontoret</strong> är ett kontor i <a href="../Platser/hindenburg.html" data-description="Pyrisamfundets huvudstad, belägen vid Malsjöns norra strand">Hindenburg</a> som säljer kartor och är en del av Regionkommissionens verksamhet.<sup class="note-mark" data-pagefind-ignore><a href="#note-1" aria-describedby="note-1">1</a><span class="note-tip" aria-hidden="true">Hindenburg: Min älskade, s. 21.</span></sup></span> <span class="segment quoted public">Trots att det faller på Exploratorsämbetet att framställa tillförlitliga kartor, är det nämligen Vägmyndigheten som har störst bruk av dessa i sitt arbete med rikets infrastruktur. På Kartografkontoret kan privatpersoner köpa allehanda intressanta kartor. Kartor över <a href="../Platser/pyrisamfundet.html" data-description="Kejsardöme vid Österhavet, styrt av ätten Skarprättare från Hindenburg">Pyrisamfundet</a> är en storsäljare men man kan också inhandla detaljkartor över städer, skogar och sjöar.<sup class="note-mark" data-pagefind-ignore><a href="#note-1" aria-describedby="note-1">1</a><span class="note-tip" aria-hidden="true">Hindenburg: Min älskade, s. 21.</span></sup></span></p>
 <p class="quoted"><span class="segment quoted public">Dock finns det även på Kartografkontoret en hel del produkter som inte är till försäljning. Dit hör exempelvis den omtalade kartan över enklavkomplexet ELYSIUM II och alla kartor som markerar militärstrategiska positioner och landmärken. En annan hemlig karttyp är planskisserna över stadens större byggnader. För att få tag på dessa behöver man ett skriftligt intyg från respektive byggnads ägare, vilket man knappast får om man inte företräder en byggfirma som anställts att göra reparationer eller liknande. Man förstår lätt varför, eftersom samlingen planskisser och ritningar skulle vara rena guldgruvan för en kompetent inbrottstjuv.<sup class="note-mark" data-pagefind-ignore><a href="#note-1" aria-describedby="note-1">1</a><span class="note-tip" aria-hidden="true">Hindenburg: Min älskade, s. 21.</span></sup></span></p>
 </div>
 
@@ -2980,6 +2982,11 @@
 </ul>
 </div>
 </main>
+<div class="settings" id="settings" popover aria-labelledby="settings-title">
+<button class="close" type="button" popovertarget="settings" popovertargetaction="hide">Stäng</button>
+<h2 id="settings-title">Inställningar</h2>
+<label class="setting"><input type="checkbox" data-setting="colourised" checked><span><strong>Färglagda bilder</strong> Visa en svartvit bilds färglagda version där den har en.</span></label>
+</div>
 </div>
 </body>
 </html>

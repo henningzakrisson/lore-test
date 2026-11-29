@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="../fonts/anton/faces.css">
 <link rel="stylesheet" href="../fonts/alegreya-sans/faces.css">
 <link rel="stylesheet" href="../style.css">
+<script src="../settings.js"></script>
 <script type="module" src="../search.js"></script>
 <script type="module" src="../group.js"></script>
 <script type="module" src="../previews.js"></script>
@@ -48,6 +49,7 @@
 <a class="navlink" href="../entries.html">≡ A–Ö</a>
 <a class="navlink" href="../pictures.html">▣ Bilder</a>
 <a class="navlink" href="../maps.html">⌖ Kartor</a>
+<button class="navlink settings-button" type="button" popovertarget="settings" hidden>⚙ Inställningar</button>
 <div class="group-by" hidden>
 <label for="group-by">Gruppera efter</label>
 <select id="group-by">
@@ -2807,7 +2809,7 @@
 <p class="description" data-pagefind-meta="description">Pyrisk aristokratsläkt med stort inflytande på rikets lagar</p>
 <div class="body">
 <aside class="infobox" data-pagefind-ignore>
-<div class="infobox-head">Familjen Wrede</div><figure class="infobox-picture map-picture"><a class="map-link" href="../maps/hindenburg_karta-006.html"><div class="map" style="--at:27.2% 43.7%"><img src="../pictures/hindenburg_karta/006.webp" alt="Familjen Wrede" loading="lazy"><span class="point locator" style="left:27.2%;top:43.7%" aria-hidden="true"><span class="locator-tag">Familjen Wrede</span></span></div></a><figcaption>Familjen Wredes läge i Hindenburg</figcaption></figure><table>
+<div class="infobox-head">Familjen Wrede</div><figure class="infobox-picture map-picture"><a class="map-link" href="../maps/hindenburg_karta-006.html"><div class="map" style="--at:27.2% 43.7%"><img src="../pictures/hindenburg_karta/006.webp" alt="Familjen Wrede" data-provenance="original-art" loading="lazy"><span class="point locator" style="left:27.2%;top:43.7%" aria-hidden="true"><span class="locator-tag">Familjen Wrede</span></span></div></a><figcaption>Familjen Wredes läge i Hindenburg</figcaption></figure><table>
 <tr><th>Typ</th><td>aristokratsläkt</td></tr>
 <tr><th>Säte</th><td><a href="../Platser/pyrisamfundet.html" data-description="Kejsardöme vid Österhavet, styrt av ätten Skarprättare från Hindenburg">Pyrisamfundet</a><sup class="note-mark" data-pagefind-ignore><a href="#note-1" aria-describedby="note-1">1</a><span class="note-tip" aria-hidden="true">Mutant: Undergångens Arvtagare, s. 6.</span></sup></td></tr>
 </table>
@@ -2837,6 +2839,11 @@
 <li id="note-1"><a href="../K%C3%A4llor/kampanj.html">Mutant: Undergångens Arvtagare</a>, s. 6.</li>
 </ol>
 </main>
+<div class="settings" id="settings" popover aria-labelledby="settings-title">
+<button class="close" type="button" popovertarget="settings" popovertargetaction="hide">Stäng</button>
+<h2 id="settings-title">Inställningar</h2>
+<label class="setting"><input type="checkbox" data-setting="colourised" checked><span><strong>Färglagda bilder</strong> Visa en svartvit bilds färglagda version där den har en.</span></label>
+</div>
 </div>
 </body>
 </html>

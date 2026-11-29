@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="../fonts/anton/faces.css">
 <link rel="stylesheet" href="../fonts/alegreya-sans/faces.css">
 <link rel="stylesheet" href="../style.css">
+<script src="../settings.js"></script>
 <script type="module" src="../search.js"></script>
 <script type="module" src="../group.js"></script>
 <script type="module" src="../previews.js"></script>
@@ -48,6 +49,7 @@
 <a class="navlink" href="../entries.html">≡ A–Ö</a>
 <a class="navlink" href="../pictures.html">▣ Bilder</a>
 <a class="navlink" href="../maps.html">⌖ Kartor</a>
+<button class="navlink settings-button" type="button" popovertarget="settings" hidden>⚙ Inställningar</button>
 <div class="group-by" hidden>
 <label for="group-by">Gruppera efter</label>
 <select id="group-by">
@@ -2806,7 +2808,7 @@
 <p class="description" data-pagefind-meta="description">Storspelare i sockerlaget Masugn VII och hela Vasas hjälte</p>
 <div class="body">
 <aside class="infobox" data-pagefind-ignore>
-<div class="infobox-head">Turgon Barabbas</div><figure class="infobox-picture map-picture"><a class="map-link" href="../maps/vasa-004.html"><div class="map" style="--at:28.0% 49.6%"><img src="../pictures/vasa/004.webp" alt="Turgon Barabbas" loading="lazy"><span class="point locator" style="left:28.0%;top:49.6%" aria-hidden="true"><span class="locator-tag">Turgon Barabbas</span></span></div></a><figcaption>Turgon Barabbas läge i Vasa</figcaption></figure><table>
+<div class="infobox-head">Turgon Barabbas</div><figure class="infobox-picture map-picture"><a class="map-link" href="../maps/vasa-004.html"><div class="map" style="--at:28.0% 49.6%"><img src="../pictures/vasa/004.webp" alt="Turgon Barabbas" data-provenance="original-art" loading="lazy"><span class="point locator" style="left:28.0%;top:49.6%" aria-hidden="true"><span class="locator-tag">Turgon Barabbas</span></span></div></a><figcaption>Turgon Barabbas läge i Vasa</figcaption></figure><table>
 <tr><th>Roll</th><td><ul class="values"><li><span class="segment quoted public">storspelare</span></li><li><span class="segment quoted public">knegare<sup class="note-mark" data-pagefind-ignore><a href="#note-1" aria-describedby="note-1">1</a><span class="note-tip" aria-hidden="true">Vasa, s. 7.</span></sup></span></li></ul></td></tr>
 <tr><th>Bor i</th><td><a href="../Platser/vasa.html" data-description="Plats på östra sidan av Österhavet, där stål är valuta">Vasa</a><sup class="note-mark" data-pagefind-ignore><a href="#note-1" aria-describedby="note-1">1</a><span class="note-tip" aria-hidden="true">Vasa, s. 7.</span></sup></td></tr>
 <tr><th>Tillhör</th><td><a href="../Grupper/masugn-vii.html" data-description="Sockerlag från Olbola i Vasa, med stålarbetare som spelare">Masugn VII</a><sup class="note-mark" data-pagefind-ignore><a href="#note-2" aria-describedby="note-2">2</a><span class="note-tip" aria-hidden="true">Vasa, s. 5, 7.</span></sup></td></tr>
@@ -2833,6 +2835,11 @@
 <li id="note-2"><a href="../K%C3%A4llor/vasa.html">Vasa</a>, s. 5, 7.</li>
 </ol>
 </main>
+<div class="settings" id="settings" popover aria-labelledby="settings-title">
+<button class="close" type="button" popovertarget="settings" popovertargetaction="hide">Stäng</button>
+<h2 id="settings-title">Inställningar</h2>
+<label class="setting"><input type="checkbox" data-setting="colourised" checked><span><strong>Färglagda bilder</strong> Visa en svartvit bilds färglagda version där den har en.</span></label>
+</div>
 </div>
 </body>
 </html>

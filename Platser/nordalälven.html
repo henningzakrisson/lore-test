@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="../fonts/anton/faces.css">
 <link rel="stylesheet" href="../fonts/alegreya-sans/faces.css">
 <link rel="stylesheet" href="../style.css">
+<script src="../settings.js"></script>
 <script type="module" src="../search.js"></script>
 <script type="module" src="../group.js"></script>
 <script type="module" src="../previews.js"></script>
@@ -48,6 +49,7 @@
 <a class="navlink" href="../entries.html">≡ A–Ö</a>
 <a class="navlink" href="../pictures.html">▣ Bilder</a>
 <a class="navlink" href="../maps.html">⌖ Kartor</a>
+<button class="navlink settings-button" type="button" popovertarget="settings" hidden>⚙ Inställningar</button>
 <div class="group-by" hidden>
 <label for="group-by">Gruppera efter</label>
 <select id="group-by">
@@ -2803,7 +2805,7 @@
 </div>
 <p class="description" data-pagefind-meta="description">Viktig älv som mynnar i Malsjön vid Hindenburg</p>
 <div class="body">
-<figure class="picture lead map-picture"><a class="map-link" href="../maps/kampanj-001.html"><div class="map" style="--at:50.0% 17.4%"><img src="../pictures/kampanj/001.webp" alt="Max fon Maadmans karta över Pyrisamfundet" loading="lazy"><span class="point locator" style="left:50.0%;top:17.4%" aria-hidden="true"><span class="locator-tag">Nordalälven</span></span></div></a><figcaption>Nordalälvens läge i Pyrisamfundet</figcaption></figure>
+<figure class="picture lead map-picture"><a class="map-link" href="../maps/kampanj-001.html"><div class="map" style="--at:50.0% 17.4%"><img src="../pictures/kampanj/001.webp" alt="Max fon Maadmans karta över Pyrisamfundet" data-provenance="original-art" loading="lazy"><span class="point locator" style="left:50.0%;top:17.4%" aria-hidden="true"><span class="locator-tag">Nordalälven</span></span></div></a><figcaption>Nordalälvens läge i Pyrisamfundet</figcaption></figure>
 <p class="generated"><span class="segment generated public"><strong>Nordalälven</strong> är en viktig älv som mynnar i <a href="../Platser/malsj%C3%B6n.html" data-description="Stor sjö vid vars norra strand Hindenburg ligger">Malsjön</a> vid dess norra strand, där staden <a href="../Platser/hindenburg.html" data-description="Pyrisamfundets huvudstad, belägen vid Malsjöns norra strand">Hindenburg</a> ligger. I Hindenburg ligger <a href="../Platser/marknadsdistriktet.html" data-description="Hindenburgs handelsdistrikt kring Hydratorget, med krogar och nöjen">Marknadsdistriktet</a> och <a href="../Platser/fabriksomr%C3%A5det.html" data-description="Hindenburgs fabriksdistrikt med manufakturer och kejsarens vapenfabrik">Fabriksområdet</a> på var sin sida om älven, och båda är beroende av dess vatten. Längs älven finns små fiskebyar, bland annat i <a href="../Platser/milaskogen.html" data-description="Pyrisamfundets största och mest legendomspunna skog, söder om Nordholmia">Milaskogens</a> utkanter, och den som vill nå <a href="../Platser/n%C3%B6dg%C3%B6talandet.html" data-description="Avskuret skogs- och slättområde med huvudorten Nordholmia">Nödgötalandet</a> kan färdas uppströms längs älven genom vådliga skogsmarker.<sup class="note-mark" data-pagefind-ignore><a href="#note-1" aria-describedby="note-1">1</a><span class="note-tip" aria-hidden="true">Hindenburg: Min älskade, s. 3, 8; Nordholmia: Kaisers testamente, s. 20, 22–23.</span></sup></span></p>
 </div>
 
@@ -2821,6 +2823,11 @@
 <li id="note-1"><a href="../K%C3%A4llor/hindenburg.html">Hindenburg: Min älskade</a>, s. 3, 8; <a href="../K%C3%A4llor/nordholmia.html">Nordholmia: Kaisers testamente</a>, s. 20, 22–23.</li>
 </ol>
 </main>
+<div class="settings" id="settings" popover aria-labelledby="settings-title">
+<button class="close" type="button" popovertarget="settings" popovertargetaction="hide">Stäng</button>
+<h2 id="settings-title">Inställningar</h2>
+<label class="setting"><input type="checkbox" data-setting="colourised" checked><span><strong>Färglagda bilder</strong> Visa en svartvit bilds färglagda version där den har en.</span></label>
+</div>
 </div>
 </body>
 </html>

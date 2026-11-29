@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="../fonts/anton/faces.css">
 <link rel="stylesheet" href="../fonts/alegreya-sans/faces.css">
 <link rel="stylesheet" href="../style.css">
+<script src="../settings.js"></script>
 <script type="module" src="../search.js"></script>
 <script type="module" src="../group.js"></script>
 <script type="module" src="../previews.js"></script>
@@ -48,6 +49,7 @@
 <a class="navlink" href="../entries.html">≡ A–Ö</a>
 <a class="navlink" href="../pictures.html">▣ Bilder</a>
 <a class="navlink" href="../maps.html">⌖ Kartor</a>
+<button class="navlink settings-button" type="button" popovertarget="settings" hidden>⚙ Inställningar</button>
 <div class="group-by" hidden>
 <label for="group-by">Gruppera efter</label>
 <select id="group-by">
@@ -2807,7 +2809,7 @@
 <div class="infobox-head">Slåbådan Ruddi</div><table>
 <tr><th>Roll</th><td><span class="segment generated public">fribyggare<sup class="note-mark" data-pagefind-ignore><a href="#note-1" aria-describedby="note-1">1</a><span class="note-tip" aria-hidden="true">den_vrange.pdf.</span></sup></span></td></tr>
 <tr><th>Bor i</th><td><a href="../Platser/maxemans-fribyggarby.html" data-description="Fribyggarby utanför Pyriskt inflytande, hotad av Pöschel majnings skrotbrytning">Maxemans fribyggarby</a><sup class="note-mark" data-pagefind-ignore><a href="#note-1" aria-describedby="note-1">1</a><span class="note-tip" aria-hidden="true">den_vrange.pdf.</span></sup></td></tr>
-<tr><th>Art</th><td><a href="../Varelser/icke-muterad-m%C3%A4nniska.html" data-description="Människor som inte är muterade, till skillnad från människomutanterna">Icke-muterad människa</a><sup class="note-mark" data-pagefind-ignore><a href="#note-2" aria-describedby="note-2">2</a><span class="note-tip" aria-hidden="true">den_vrange.pdf; Vault master, 2026-11-27 23:46 UTC.</span></sup></td></tr>
+<tr><th>Art</th><td><a href="../Varelser/icke-muterad-m%C3%A4nniska.html" data-description="Människor som inte är muterade, till skillnad från människomutanterna">Icke-muterad människa</a><sup class="note-mark" data-pagefind-ignore><a href="#note-1" aria-describedby="note-1">1</a><span class="note-tip" aria-hidden="true">den_vrange.pdf.</span></sup></td></tr>
 </table>
 </aside>
 
@@ -2830,9 +2832,13 @@
 </dl>
 <ol class="notes" aria-label="Noter" data-pagefind-ignore>
 <li id="note-1">den_vrange.pdf.</li>
-<li id="note-2">den_vrange.pdf; <a href="../K%C3%A4llor/vault-master-2026-11-27T234647Z.html">Vault master, 2026-11-27 23:46 UTC</a>.</li>
 </ol>
 </main>
+<div class="settings" id="settings" popover aria-labelledby="settings-title">
+<button class="close" type="button" popovertarget="settings" popovertargetaction="hide">Stäng</button>
+<h2 id="settings-title">Inställningar</h2>
+<label class="setting"><input type="checkbox" data-setting="colourised" checked><span><strong>Färglagda bilder</strong> Visa en svartvit bilds färglagda version där den har en.</span></label>
+</div>
 </div>
 </body>
 </html>

@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="../fonts/anton/faces.css">
 <link rel="stylesheet" href="../fonts/alegreya-sans/faces.css">
 <link rel="stylesheet" href="../style.css">
+<script src="../settings.js"></script>
 <script type="module" src="../search.js"></script>
 <script type="module" src="../group.js"></script>
 <script type="module" src="../previews.js"></script>
@@ -48,6 +49,7 @@
 <a class="navlink" href="../entries.html">≡ A–Ö</a>
 <a class="navlink" href="../pictures.html">▣ Bilder</a>
 <a class="navlink" href="../maps.html">⌖ Kartor</a>
+<button class="navlink settings-button" type="button" popovertarget="settings" hidden>⚙ Inställningar</button>
 <div class="group-by" hidden>
 <label for="group-by">Gruppera efter</label>
 <select id="group-by">
@@ -2807,7 +2809,7 @@
 <p class="description" data-pagefind-meta="description">Bolag som återvinner forntida metallskrot och jagar robotar</p>
 <div class="body">
 <aside class="infobox" data-pagefind-ignore>
-<div class="infobox-head">Nordholmias smältverk</div><figure class="infobox-picture map-picture"><a class="map-link" href="../maps/nordholmia-016.html"><div class="map" style="--at:7.5% 39.7%"><img src="../pictures/nordholmia/016.webp" alt="Nordholmias smältverk" loading="lazy"><span class="point locator" style="left:7.5%;top:39.7%" aria-hidden="true"><span class="locator-tag">Nordholmias smältverk</span></span></div></a><figcaption>Nordholmias smältverks läge i Nordholmia</figcaption></figure><table>
+<div class="infobox-head">Nordholmias smältverk</div><figure class="infobox-picture map-picture"><a class="map-link" href="../maps/nordholmia-016.html"><div class="map" style="--at:7.5% 39.7%"><img src="../pictures/nordholmia/016.webp" alt="Nordholmias smältverk" data-provenance="original-art" loading="lazy"><span class="point locator" style="left:7.5%;top:39.7%" aria-hidden="true"><span class="locator-tag">Nordholmias smältverk</span></span></div></a><figcaption>Nordholmias smältverks läge i Nordholmia</figcaption></figure><table>
 <tr><th>Typ</th><td>bolag</td></tr>
 <tr><th>Säte</th><td><a href="../Platser/nordholmia.html" data-description="Nybyggarstad och Pyrisamfundets nordligaste utpost, präglad av bolagen">Nordholmia</a><sup class="note-mark" data-pagefind-ignore><a href="#note-1" aria-describedby="note-1">1</a><span class="note-tip" aria-hidden="true">Mutant: Undergångens Arvtagare, s. 14; Nordholmia: Kaisers testamente, s. 17.</span></sup></td></tr>
 </table>
@@ -2834,6 +2836,11 @@
 <li id="note-2"><a href="../K%C3%A4llor/nordholmia.html">Nordholmia: Kaisers testamente</a>, s. 17.</li>
 </ol>
 </main>
+<div class="settings" id="settings" popover aria-labelledby="settings-title">
+<button class="close" type="button" popovertarget="settings" popovertargetaction="hide">Stäng</button>
+<h2 id="settings-title">Inställningar</h2>
+<label class="setting"><input type="checkbox" data-setting="colourised" checked><span><strong>Färglagda bilder</strong> Visa en svartvit bilds färglagda version där den har en.</span></label>
+</div>
 </div>
 </body>
 </html>

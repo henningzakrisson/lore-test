@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="fonts/anton/faces.css">
 <link rel="stylesheet" href="fonts/alegreya-sans/faces.css">
 <link rel="stylesheet" href="style.css">
+<script src="settings.js"></script>
 <script type="module" src="search.js"></script>
 <script type="module" src="group.js"></script>
 <script type="module" src="previews.js"></script>
@@ -47,6 +48,7 @@
 <a class="navlink" href="entries.html">≡ A–Ö</a>
 <a class="navlink" href="pictures.html">▣ Bilder</a>
 <a class="navlink on" href="maps.html">⌖ Kartor</a>
+<button class="navlink settings-button" type="button" popovertarget="settings" hidden>⚙ Inställningar</button>
 <div class="group-by" hidden>
 <label for="group-by">Gruppera efter</label>
 <select id="group-by">
@@ -2788,35 +2790,40 @@
 <p class="description">Alla kartor i artiklarna, med en rad om platsen de visar.</p>
 <ul class="gallery">
 <li>
-<a class="gallery-picture" href="maps/ahlbograd-001.html"><img src="pictures/ahlbograd/001.webp" alt="Karta över Åhlbograd" loading="lazy"></a>
+<a class="gallery-picture" href="maps/ahlbograd-001.html"><img src="pictures/ahlbograd/001.webp" alt="Karta över Åhlbograd" data-provenance="original-art" loading="lazy"></a>
 <p class="gallery-kind">stadsstat</p><p class="gallery-caption">Karta över <a href="Platser/%C3%A5hlbograd.html">Åhlbograd</a></p>
 <p class="gallery-about">Stadsstat vid Österhavets strand, styrd av en drottning</p></li>
 <li>
-<a class="gallery-picture" href="maps/hindenburg_karta-006.html"><img src="pictures/hindenburg_karta/006.webp" alt="Karta över Hindenburg" loading="lazy"></a>
+<a class="gallery-picture" href="maps/hindenburg_karta-006.html"><img src="pictures/hindenburg_karta/006.webp" alt="Karta över Hindenburg" data-provenance="original-art" loading="lazy"></a>
 <p class="gallery-kind">stad</p><p class="gallery-caption">Karta över <a href="Platser/hindenburg.html">Hindenburg</a></p>
 <p class="gallery-about">Pyrisamfundets huvudstad, belägen vid Malsjöns norra strand</p></li>
 <li>
-<a class="gallery-picture" href="maps/kampanj-001.html"><img src="pictures/kampanj/001.webp" alt="Karta över Pyrisamfundet" loading="lazy"></a>
+<a class="gallery-picture" href="maps/kampanj-001.html"><img src="pictures/kampanj/001.webp" alt="Karta över Pyrisamfundet" data-provenance="original-art" loading="lazy"></a>
 <p class="gallery-kind">kejsardöme</p><p class="gallery-caption">Karta över <a href="Platser/pyrisamfundet.html">Pyrisamfundet</a></p>
 <p class="gallery-about">Kejsardöme vid Österhavet, styrt av ätten Skarprättare från Hindenburg</p></li>
 <li>
-<a class="gallery-picture" href="maps/nordholmia-006.html"><img src="pictures/nordholmia/006.webp" alt="Karta över Tivoli" loading="lazy"></a>
+<a class="gallery-picture" href="maps/nordholmia-006.html"><img src="pictures/nordholmia/006.webp" alt="Karta över Tivoli" data-provenance="original-art" loading="lazy"></a>
 <p class="gallery-kind">nöjeskomplex</p><p class="gallery-caption">Karta över <a href="Platser/tivoli.html">Tivoli</a></p>
 <p class="gallery-about">Ernst Busters nöjespark med karuseller, varitéscen och mutantzoo</p></li>
 <li>
-<a class="gallery-picture" href="maps/nordholmia-016.html"><img src="pictures/nordholmia/016.webp" alt="Karta över Nordholmia" loading="lazy"></a>
+<a class="gallery-picture" href="maps/nordholmia-016.html"><img src="pictures/nordholmia/016.webp" alt="Karta över Nordholmia" data-provenance="original-art" loading="lazy"></a>
 <p class="gallery-kind">stad</p><p class="gallery-caption">Karta över <a href="Platser/nordholmia.html">Nordholmia</a></p>
 <p class="gallery-about">Nybyggarstad och Pyrisamfundets nordligaste utpost, präglad av bolagen</p></li>
 <li>
-<a class="gallery-picture" href="maps/ume-001.html"><img src="pictures/ume/001.webp" alt="Karta över Ume" loading="lazy"></a>
+<a class="gallery-picture" href="maps/ume-001.html"><img src="pictures/ume/001.webp" alt="Karta över Ume" data-provenance="original-art" loading="lazy"></a>
 <p class="gallery-kind">stadsstat</p><p class="gallery-caption">Karta över <a href="Platser/ume.html">Ume</a></p>
 <p class="gallery-about">Gängstyrd stadsstat vid Umeälvens utlopp under ett spänt fredstillstånd</p></li>
 <li>
-<a class="gallery-picture" href="maps/vasa-004.html"><img src="pictures/vasa/004.webp" alt="Karta över Vasa" loading="lazy"></a>
+<a class="gallery-picture" href="maps/vasa-004.html"><img src="pictures/vasa/004.webp" alt="Karta över Vasa" data-provenance="original-art" loading="lazy"></a>
 <p class="gallery-kind">stadsstat</p><p class="gallery-caption">Karta över <a href="Platser/vasa.html">Vasa</a></p>
 <p class="gallery-about">Plats på östra sidan av Österhavet, där stål är valuta</p></li>
 </ul>
 </main>
+<div class="settings" id="settings" popover aria-labelledby="settings-title">
+<button class="close" type="button" popovertarget="settings" popovertargetaction="hide">Stäng</button>
+<h2 id="settings-title">Inställningar</h2>
+<label class="setting"><input type="checkbox" data-setting="colourised" checked><span><strong>Färglagda bilder</strong> Visa en svartvit bilds färglagda version där den har en.</span></label>
+</div>
 </div>
 </body>
 </html>

@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="fonts/anton/faces.css">
 <link rel="stylesheet" href="fonts/alegreya-sans/faces.css">
 <link rel="stylesheet" href="style.css">
+<script src="settings.js"></script>
 <script type="module" src="search.js"></script>
 <script type="module" src="group.js"></script>
 <script type="module" src="previews.js"></script>
@@ -47,6 +48,7 @@
 <a class="navlink" href="entries.html">≡ A–Ö</a>
 <a class="navlink on" href="pictures.html">▣ Bilder</a>
 <a class="navlink" href="maps.html">⌖ Kartor</a>
+<button class="navlink settings-button" type="button" popovertarget="settings" hidden>⚙ Inställningar</button>
 <div class="group-by" hidden>
 <label for="group-by">Gruppera efter</label>
 <select id="group-by">
@@ -2788,175 +2790,189 @@
 <p class="description">Alla bilder i artiklarna, med de artiklar de visar eller hör till.</p>
 <ul class="gallery">
 <li>
-<a class="gallery-picture" href="pictures/ahlbograd/003.webp"><img src="pictures/ahlbograd/003.webp" alt="" loading="lazy"></a>
+<a class="gallery-picture" href="pictures/ahlbograd/003.webp"><img src="pictures/ahlbograd/003.webp" alt="" data-provenance="original-art" data-colour="pictures/ahlbograd/003.webp" data-black-and-white="pictures/ahlbograd/003-black-and-white.webp" loading="lazy"></a>
 <p class="gallery-entries"><a href="Personer/katla.html" data-description="Åhlbograds sjunde drottning, nyfiken och beläst">Katla</a></p></li>
 <li>
-<a class="gallery-picture" href="pictures/hindenburg/003.webp"><img src="pictures/hindenburg/003.webp" alt="" loading="lazy"></a>
+<a class="gallery-picture" href="pictures/ahlbograd_p005/001.webp"><img src="pictures/ahlbograd_p005/001.webp" alt="" data-provenance="original-art" data-colour="pictures/ahlbograd_p005/001.webp" data-black-and-white="pictures/ahlbograd_p005/001-black-and-white.webp" loading="lazy"></a>
+<p class="gallery-entries"><a href="Varelser/%C3%A5hlamander.html" data-description="Fyrbent djur med svart oljigt skinn i trakterna kring Åhlbograd">Åhlamander</a></p></li>
+<li>
+<a class="gallery-picture" href="pictures/hindenburg/003.webp"><img src="pictures/hindenburg/003.webp" alt="" data-provenance="original-art" data-colour="pictures/hindenburg/003.webp" data-black-and-white="pictures/hindenburg/003-black-and-white.webp" loading="lazy"></a>
 <p class="gallery-entries"><a href="Personer/maximilian-skarpr%C3%A4ttare.html" data-description="Nybyggarledare som stupade i segern över Hydran, far till kejsar Otto">Maximilian Skarprättare</a></p></li>
 <li>
-<a class="gallery-picture" href="pictures/hindenburg/004.webp"><img src="pictures/hindenburg/004.webp" alt="" loading="lazy"></a>
+<a class="gallery-picture" href="pictures/hindenburg/004.webp"><img src="pictures/hindenburg/004.webp" alt="" data-provenance="original-art" data-colour="pictures/hindenburg/004.webp" data-black-and-white="pictures/hindenburg/004-black-and-white.webp" loading="lazy"></a>
 <p class="gallery-entries"><a href="Platser/fabriksomr%C3%A5det.html" data-description="Hindenburgs fabriksdistrikt med manufakturer och kejsarens vapenfabrik">Fabriksområdet</a></p></li>
 <li>
-<a class="gallery-picture" href="pictures/hindenburg/005.webp"><img src="pictures/hindenburg/005.webp" alt="" loading="lazy"></a>
+<a class="gallery-picture" href="pictures/hindenburg/005.webp"><img src="pictures/hindenburg/005.webp" alt="" data-provenance="original-art" data-colour="pictures/hindenburg/005.webp" data-black-and-white="pictures/hindenburg/005-black-and-white.webp" loading="lazy"></a>
 <p class="gallery-entries"><a href="Platser/k%C3%A5kstaden.html" data-description="Hindenburgs fattiga kåkstad av tält och ruckel">Kåkstaden</a></p></li>
 <li>
-<a class="gallery-picture" href="pictures/hindenburg/006.webp"><img src="pictures/hindenburg/006.webp" alt="" loading="lazy"></a>
+<a class="gallery-picture" href="pictures/hindenburg/006.webp"><img src="pictures/hindenburg/006.webp" alt="" data-provenance="original-art" data-colour="pictures/hindenburg/006.webp" data-black-and-white="pictures/hindenburg/006-black-and-white.webp" loading="lazy"></a>
 <p class="gallery-entries"><a href="Platser/marknadsdistriktet.html" data-description="Hindenburgs handelsdistrikt kring Hydratorget, med krogar och nöjen">Marknadsdistriktet</a></p></li>
 <li>
-<a class="gallery-picture" href="pictures/hindenburg/007.webp"><img src="pictures/hindenburg/007.webp" alt="" loading="lazy"></a>
+<a class="gallery-picture" href="pictures/hindenburg/007.webp"><img src="pictures/hindenburg/007.webp" alt="" data-provenance="original-art" data-colour="pictures/hindenburg/007.webp" data-black-and-white="pictures/hindenburg/007-black-and-white.webp" loading="lazy"></a>
 <p class="gallery-entries"><a href="Platser/marknadsdistriktet.html" data-description="Hindenburgs handelsdistrikt kring Hydratorget, med krogar och nöjen">Marknadsdistriktet</a></p></li>
 <li>
-<a class="gallery-picture" href="pictures/hindenburg/008.webp"><img src="pictures/hindenburg/008.webp" alt="" loading="lazy"></a>
+<a class="gallery-picture" href="pictures/hindenburg/008.webp"><img src="pictures/hindenburg/008.webp" alt="" data-provenance="original-art" data-colour="pictures/hindenburg/008.webp" data-black-and-white="pictures/hindenburg/008-black-and-white.webp" loading="lazy"></a>
 <p class="gallery-entries"><a href="Platser/stajlpalatset.html" data-description="Nedgången jazzkrog i Hindenburgs hamn med blandat klientel">Stajlpalatset</a></p></li>
 <li>
-<a class="gallery-picture" href="pictures/hindenburg/009.webp"><img src="pictures/hindenburg/009.webp" alt="" loading="lazy"></a>
+<a class="gallery-picture" href="pictures/hindenburg/009.webp"><img src="pictures/hindenburg/009.webp" alt="" data-provenance="original-art" data-colour="pictures/hindenburg/009.webp" data-black-and-white="pictures/hindenburg/009-black-and-white.webp" loading="lazy"></a>
 <p class="gallery-entries"><a href="Platser/riksarkivet.html" data-description="Hemligt riksarkiv under Forntidskommissionens kontor i Skanshaga">Riksarkivet</a></p></li>
 <li>
-<a class="gallery-picture" href="pictures/hindenburg/010.webp"><img src="pictures/hindenburg/010.webp" alt="" loading="lazy"></a>
+<a class="gallery-picture" href="pictures/hindenburg/010.webp"><img src="pictures/hindenburg/010.webp" alt="" data-provenance="original-art" data-colour="pictures/hindenburg/010.webp" data-black-and-white="pictures/hindenburg/010-black-and-white.webp" loading="lazy"></a>
 <p class="gallery-entries"><a href="Platser/kartografkontoret.html" data-description="Regionkommissionens kartkontor i Hindenburg, med hemliga planskisser">Kartografkontoret</a></p></li>
 <li>
-<a class="gallery-picture" href="pictures/hindenburg/011.webp"><img src="pictures/hindenburg/011.webp" alt="" loading="lazy"></a>
+<a class="gallery-picture" href="pictures/hindenburg/011.webp"><img src="pictures/hindenburg/011.webp" alt="" data-provenance="original-art" data-colour="pictures/hindenburg/011.webp" data-black-and-white="pictures/hindenburg/011-black-and-white.webp" loading="lazy"></a>
 <p class="gallery-entries"><a href="Platser/gryningspalatset.html" data-description="Mäktigt svart palats i Skanshaga med opera och auditorium">Gryningspalatset</a></p></li>
 <li>
-<a class="gallery-picture" href="pictures/hindenburg/012.webp"><img src="pictures/hindenburg/012.webp" alt="" loading="lazy"></a>
+<a class="gallery-picture" href="pictures/hindenburg/012.webp"><img src="pictures/hindenburg/012.webp" alt="" data-provenance="original-art" data-colour="pictures/hindenburg/012.webp" data-black-and-white="pictures/hindenburg/012-black-and-white.webp" loading="lazy"></a>
 <p class="gallery-entries"><a href="Grupper/peckwickklubben.html" data-description="Societetsklubb i Hindenburg för framgångsrika muterade gentlemän">Peckwickklubben</a></p></li>
 <li>
-<a class="gallery-picture" href="pictures/hindenburg/013.webp"><img src="pictures/hindenburg/013.webp" alt="" loading="lazy"></a>
+<a class="gallery-picture" href="pictures/hindenburg/013.webp"><img src="pictures/hindenburg/013.webp" alt="" data-provenance="original-art" data-colour="pictures/hindenburg/013.webp" data-black-and-white="pictures/hindenburg/013-black-and-white.webp" loading="lazy"></a>
 <p class="gallery-entries"><a href="Personer/dizzi-mannerbult.html" data-description="Björnkvinna och huvudstadens främsta bodybombare i Hindenburg">Dizzi Mannerbult</a></p></li>
 <li>
-<a class="gallery-picture" href="pictures/hindenburg/014.webp"><img src="pictures/hindenburg/014.webp" alt="" loading="lazy"></a>
+<a class="gallery-picture" href="pictures/hindenburg/014.webp"><img src="pictures/hindenburg/014.webp" alt="" data-provenance="original-art" data-colour="pictures/hindenburg/014.webp" data-black-and-white="pictures/hindenburg/014-black-and-white.webp" loading="lazy"></a>
 <p class="gallery-entries"><a href="Varelser/ekoxe.html" data-description="Gigantiskt, hungrigt skalbaggsmonster i ödemarkerna kring Musközonen">Ekoxe</a></p></li>
 <li>
-<a class="gallery-picture" href="pictures/hindenburg/015.webp"><img src="pictures/hindenburg/015.webp" alt="" loading="lazy"></a>
+<a class="gallery-picture" href="pictures/hindenburg/015.webp"><img src="pictures/hindenburg/015.webp" alt="" data-provenance="original-art" data-colour="pictures/hindenburg/015.webp" data-black-and-white="pictures/hindenburg/015-black-and-white.webp" loading="lazy"></a>
 <p class="gallery-entries"><a href="Personer/cilia-adderton.html" data-description="Aktris och sångerska i Hindenburg med skandalomsusat förhållande">Cilia Adderton</a></p></li>
 <li>
-<a class="gallery-picture" href="pictures/kampanj/003.webp"><img src="pictures/kampanj/003.webp" alt="" loading="lazy"></a>
+<a class="gallery-picture" href="pictures/kampanj/003.webp"><img src="pictures/kampanj/003.webp" alt="" data-provenance="original-art" data-colour="pictures/kampanj/003.webp" data-black-and-white="pictures/kampanj/003-black-and-white.webp" loading="lazy"></a>
 <p class="gallery-entries"><a href="Platser/r-bajter.html" data-description="Arbetarcafeteria på Hindenburgs fabriksområde">R-bajter</a></p></li>
 <li>
-<a class="gallery-picture" href="pictures/kampanj/004.webp"><img src="pictures/kampanj/004.webp" alt="Nattskiftet vid brännugn fyra." loading="lazy"></a>
+<a class="gallery-picture" href="pictures/kampanj/004.webp"><img src="pictures/kampanj/004.webp" alt="Nattskiftet vid brännugn fyra." data-provenance="original-art" data-colour="pictures/kampanj/004.webp" data-black-and-white="pictures/kampanj/004-black-and-white.webp" loading="lazy"></a>
 <p class="gallery-caption">Nattskiftet vid brännugn fyra.</p><p class="gallery-entries"><a href="Platser/fabriksomr%C3%A5det.html" data-description="Hindenburgs fabriksdistrikt med manufakturer och kejsarens vapenfabrik">Fabriksområdet</a></p></li>
 <li>
-<a class="gallery-picture" href="pictures/kampanj/005.webp"><img src="pictures/kampanj/005.webp" alt="Vita Liljans Redskap" loading="lazy"></a>
+<a class="gallery-picture" href="pictures/kampanj/005.webp"><img src="pictures/kampanj/005.webp" alt="Vita Liljans Redskap" data-provenance="original-art" data-colour="pictures/kampanj/005.webp" data-black-and-white="pictures/kampanj/005-black-and-white.webp" loading="lazy"></a>
 <p class="gallery-caption">Vita Liljans Redskap</p><p class="gallery-entries"><a href="Platser/hindenburg.html" data-description="Pyrisamfundets huvudstad, belägen vid Malsjöns norra strand">Hindenburg</a></p></li>
 <li>
-<a class="gallery-picture" href="pictures/kampanj/006.webp"><img src="pictures/kampanj/006.webp" alt="" loading="lazy"></a>
+<a class="gallery-picture" href="pictures/kampanj/006.webp"><img src="pictures/kampanj/006.webp" alt="" data-provenance="original-art" data-colour="pictures/kampanj/006.webp" data-black-and-white="pictures/kampanj/006-black-and-white.webp" loading="lazy"></a>
 <p class="gallery-entries"><a href="Grupper/psipo.html" data-description="Polisenhet som jagar psimutanter, numera hemlig och privatfinansierad">PSIPO</a></p></li>
 <li>
-<a class="gallery-picture" href="pictures/kampanj/007.webp"><img src="pictures/kampanj/007.webp" alt="Fridtjuv Berger med en god bok – ”Afton vid Kluck &amp; Fejom”" loading="lazy"></a>
+<a class="gallery-picture" href="pictures/kampanj/007.webp"><img src="pictures/kampanj/007.webp" alt="Fridtjuv Berger med en god bok – ”Afton vid Kluck &amp; Fejom”" data-provenance="original-art" data-colour="pictures/kampanj/007.webp" data-black-and-white="pictures/kampanj/007-black-and-white.webp" loading="lazy"></a>
 <p class="gallery-caption">Fridtjuv Berger med en god bok – ”Afton vid Kluck &amp; Fejom”</p><p class="gallery-entries"><a href="Personer/fridtjuv-berger.html" data-description="Åldrad jyckedetektiv med register över Pyrisamfundets förbrytare">Fridtjuv Berger</a></p></li>
 <li>
-<a class="gallery-picture" href="pictures/kampanj/008.webp"><img src="pictures/kampanj/008.webp" alt="" loading="lazy"></a>
+<a class="gallery-picture" href="pictures/kampanj/008.webp"><img src="pictures/kampanj/008.webp" alt="" data-provenance="original-art" data-colour="pictures/kampanj/008.webp" data-black-and-white="pictures/kampanj/008-black-and-white.webp" loading="lazy"></a>
 <p class="gallery-entries"><a href="Platser/pirit.html" data-description="Pyrisk gränsstad mot Frihetens slätter, styrd av gangsterfamiljer">Pirit</a></p></li>
 <li>
-<a class="gallery-picture" href="pictures/kampanj/009.webp"><img src="pictures/kampanj/009.webp" alt="" loading="lazy"></a>
+<a class="gallery-picture" href="pictures/kampanj/009.webp"><img src="pictures/kampanj/009.webp" alt="" data-provenance="original-art" loading="lazy"></a>
 <p class="gallery-entries"><a href="Platser/nordholmia.html" data-description="Nybyggarstad och Pyrisamfundets nordligaste utpost, präglad av bolagen">Nordholmia</a></p></li>
 <li>
-<a class="gallery-picture" href="pictures/kampanj/010.webp"><img src="pictures/kampanj/010.webp" alt="Ville, Valle och Vector-X7 på promenad i de mest välbevarade och strålsjuka delarna av Musközonen." loading="lazy"></a>
+<a class="gallery-picture" href="pictures/kampanj/010.webp"><img src="pictures/kampanj/010.webp" alt="Ville, Valle och Vector-X7 på promenad i de mest välbevarade och strålsjuka delarna av Musközonen." data-provenance="original-art" data-colour="pictures/kampanj/010.webp" data-black-and-white="pictures/kampanj/010-black-and-white.webp" loading="lazy"></a>
 <p class="gallery-caption">Ville, Valle och Vector-X7 på promenad i de mest välbevarade och strålsjuka delarna av Musközonen.</p><p class="gallery-entries"><a href="Platser/musk%C3%B6zonen.html" data-description="Förbjuden ruinzon vid Malsjöns utlopp, varifrån Hydrans horder kom">Musközonen</a></p></li>
 <li>
-<a class="gallery-picture" href="pictures/kampanj/011.webp"><img src="pictures/kampanj/011.webp" alt="" loading="lazy"></a>
+<a class="gallery-picture" href="pictures/kampanj/011.webp"><img src="pictures/kampanj/011.webp" alt="" data-provenance="original-art" data-colour="pictures/kampanj/011.webp" data-black-and-white="pictures/kampanj/011-black-and-white.webp" loading="lazy"></a>
 <p class="gallery-entries"><a href="Platser/logsta-bro.html" data-description="Jordbruksby på färdrutten mellan Hindenburg och Nordholmia">Logsta Bro</a></p></li>
 <li>
-<a class="gallery-picture" href="pictures/kampanj/012.webp"><img src="pictures/kampanj/012.webp" alt="" loading="lazy"></a>
+<a class="gallery-picture" href="pictures/kampanj/012.webp"><img src="pictures/kampanj/012.webp" alt="" data-provenance="original-art" data-colour="pictures/kampanj/012.webp" data-black-and-white="pictures/kampanj/012-black-and-white.webp" loading="lazy"></a>
 <p class="gallery-entries"><a href="Platser/ume.html" data-description="Gängstyrd stadsstat vid Umeälvens utlopp under ett spänt fredstillstånd">Ume</a></p></li>
 <li>
-<a class="gallery-picture" href="pictures/kampanj/013.webp"><img src="pictures/kampanj/013.webp" alt="" loading="lazy"></a>
+<a class="gallery-picture" href="pictures/kampanj/013.webp"><img src="pictures/kampanj/013.webp" alt="" data-provenance="original-art" data-colour="pictures/kampanj/013.webp" data-black-and-white="pictures/kampanj/013-black-and-white.webp" loading="lazy"></a>
 <p class="gallery-entries"><a href="Platser/pyrisamfundet.html" data-description="Kejsardöme vid Österhavet, styrt av ätten Skarprättare från Hindenburg">Pyrisamfundet</a></p></li>
 <li>
-<a class="gallery-picture" href="pictures/kampanj/014.webp"><img src="pictures/kampanj/014.webp" alt="" loading="lazy"></a>
+<a class="gallery-picture" href="pictures/kampanj/014.webp"><img src="pictures/kampanj/014.webp" alt="" data-provenance="original-art" data-colour="pictures/kampanj/014.webp" data-black-and-white="pictures/kampanj/014-black-and-white.webp" loading="lazy"></a>
 <p class="gallery-entries"><a href="Platser/pyrisamfundet.html" data-description="Kejsardöme vid Österhavet, styrt av ätten Skarprättare från Hindenburg">Pyrisamfundet</a></p></li>
 <li>
-<a class="gallery-picture" href="pictures/kampanj/021.webp"><img src="pictures/kampanj/021.webp" alt="Oxvald Karpe, jägare" loading="lazy"></a>
-<p class="gallery-caption">Oxvald Karpe, jägare</p><p class="gallery-entries"><a href="Platser/frihetens-sl%C3%A4tter.html" data-description="Laglösa slätter söder om Pyrisamfundet, rika på fornfynd och marodörer">Frihetens slätter</a></p></li>
-<li>
-<a class="gallery-picture" href="pictures/kampanj/024.webp"><img src="pictures/kampanj/024.webp" alt="Tyll Koriander, hantverkare" loading="lazy"></a>
+<a class="gallery-picture" href="pictures/kampanj/024.webp"><img src="pictures/kampanj/024.webp" alt="Tyll Koriander, hantverkare" data-provenance="original-art" data-colour="pictures/kampanj/024.webp" data-black-and-white="pictures/kampanj/024-black-and-white.webp" loading="lazy"></a>
 <p class="gallery-caption">Tyll Koriander, hantverkare</p><p class="gallery-entries"><a href="Platser/hydratorget.html" data-description="Torg med nöjeslokaler och salustånd i Hindenburgs marknadsdistrikt">Hydratorget</a></p></li>
 <li>
-<a class="gallery-picture" href="pictures/kampanj/026.webp"><img src="pictures/kampanj/026.webp" alt="Kutbock" loading="lazy"></a>
+<a class="gallery-picture" href="pictures/kampanj/026.webp"><img src="pictures/kampanj/026.webp" alt="Kutbock" data-provenance="original-art" data-colour="pictures/kampanj/026.webp" data-black-and-white="pictures/kampanj/026-black-and-white.webp" loading="lazy"></a>
 <p class="gallery-caption">Kutbock</p><p class="gallery-entries"><a href="Varelser/kutbock.html" data-description="Allätande hornbärande gårdsdjur i Pyrisamfundet, hållet för mjölk och horn">Kutbock</a></p></li>
 <li>
-<a class="gallery-picture" href="pictures/kampanj/027.webp"><img src="pictures/kampanj/027.webp" alt="" loading="lazy"></a>
+<a class="gallery-picture" href="pictures/kampanj/027.webp"><img src="pictures/kampanj/027.webp" alt="" data-provenance="original-art" data-colour="pictures/kampanj/027.webp" data-black-and-white="pictures/kampanj/027-black-and-white.webp" loading="lazy"></a>
 <p class="gallery-entries"><a href="Varelser/pans%C3%A1r.html" data-description="Glupskt pansarfjällat odjur som tämjs till riddjur och stridsdjur">Pansár</a></p></li>
 <li>
-<a class="gallery-picture" href="pictures/kampanj/028.webp"><img src="pictures/kampanj/028.webp" alt="" loading="lazy"></a>
+<a class="gallery-picture" href="pictures/kampanj/028.webp"><img src="pictures/kampanj/028.webp" alt="" data-provenance="original-art" data-colour="pictures/kampanj/028.webp" data-black-and-white="pictures/kampanj/028-black-and-white.webp" loading="lazy"></a>
 <p class="gallery-entries"><a href="Varelser/dr%C3%A5partr%C3%A4d.html" data-description="Köttätande mordträd som lurar offer med klonade lil-kopior">Dråparträd</a></p></li>
 <li>
-<a class="gallery-picture" href="pictures/kampanj/029.webp"><img src="pictures/kampanj/029.webp" alt="" loading="lazy"></a>
+<a class="gallery-picture" href="pictures/kampanj/029.webp"><img src="pictures/kampanj/029.webp" alt="" data-provenance="original-art" data-colour="pictures/kampanj/029.webp" data-black-and-white="pictures/kampanj/029-black-and-white.webp" loading="lazy"></a>
 <p class="gallery-entries"><a href="Varelser/kolkmal.html" data-description="Luftandande rovfisk som lurar i fångstgropar kring Malsjön">Kolkmal</a></p></li>
 <li>
-<a class="gallery-picture" href="pictures/kampanj/031.webp"><img src="pictures/kampanj/031.webp" alt="" loading="lazy"></a>
+<a class="gallery-picture" href="pictures/kampanj/031.webp"><img src="pictures/kampanj/031.webp" alt="" data-provenance="original-art" data-colour="pictures/kampanj/031.webp" data-black-and-white="pictures/kampanj/031-black-and-white.webp" loading="lazy"></a>
 <p class="gallery-entries"><a href="Varelser/sikbagge.html" data-description="Parasitiskt, krutätande och explosivt ödemarksdjur">Sikbagge</a></p></li>
 <li>
-<a class="gallery-picture" href="pictures/kampanj/032.webp"><img src="pictures/kampanj/032.webp" alt="" loading="lazy"></a>
+<a class="gallery-picture" href="pictures/kampanj/032.webp"><img src="pictures/kampanj/032.webp" alt="" data-provenance="original-art" data-colour="pictures/kampanj/032.webp" data-black-and-white="pictures/kampanj/032-black-and-white.webp" loading="lazy"></a>
 <p class="gallery-entries"><a href="Varelser/terrorrobot-modell-h%C3%A4mnare.html" data-description="Dödlig, förkromad terrorrobot med plasmakarbiner">Terrorrobot modell Hämnare</a></p></li>
 <li>
-<a class="gallery-picture" href="pictures/kampanj/033.webp"><img src="pictures/kampanj/033.webp" alt="" loading="lazy"></a>
+<a class="gallery-picture" href="pictures/kampanj/033.webp"><img src="pictures/kampanj/033.webp" alt="" data-provenance="original-art" data-colour="pictures/kampanj/033.webp" data-black-and-white="pictures/kampanj/033-black-and-white.webp" loading="lazy"></a>
 <p class="gallery-entries"><a href="Varelser/zonmara.html" data-description="Psikraftig svävande hjärnvarelse i Musközonen som suger hjärnsubstans">Zonmara</a></p></li>
 <li>
-<a class="gallery-picture" href="pictures/kampanj/034.webp"><img src="pictures/kampanj/034.webp" alt="" loading="lazy"></a>
+<a class="gallery-picture" href="pictures/kampanj/034.webp"><img src="pictures/kampanj/034.webp" alt="" data-provenance="original-art" data-colour="pictures/kampanj/034.webp" data-black-and-white="pictures/kampanj/034-black-and-white.webp" loading="lazy"></a>
 <p class="gallery-entries"><a href="Platser/bunkern.html" data-description="Beryktad krog i Hindenburgs marknadsdistrikt med monsterkamper under jord">Bunkern</a></p></li>
 <li>
-<a class="gallery-picture" href="pictures/kampanj/036.webp"><img src="pictures/kampanj/036.webp" alt="Bunkern" loading="lazy"></a>
+<a class="gallery-picture" href="pictures/kampanj/036.webp"><img src="pictures/kampanj/036.webp" alt="Bunkern" data-provenance="original-art" loading="lazy"></a>
 <p class="gallery-caption">Bunkern</p><p class="gallery-entries"><a href="Platser/bunkern.html" data-description="Beryktad krog i Hindenburgs marknadsdistrikt med monsterkamper under jord">Bunkern</a></p></li>
 <li>
-<a class="gallery-picture" href="pictures/kampanj/037.webp"><img src="pictures/kampanj/037.webp" alt="Övervåning" loading="lazy"></a>
+<a class="gallery-picture" href="pictures/kampanj/037.webp"><img src="pictures/kampanj/037.webp" alt="Övervåning" data-provenance="original-art" loading="lazy"></a>
 <p class="gallery-caption">Övervåning</p><p class="gallery-entries"><a href="Platser/thermopolium.html" data-description="Gammal dryckesinrättning med tobak och varma drycker nära Hydratorget">Thermopolium</a></p></li>
 <li>
-<a class="gallery-picture" href="pictures/kampanj/038.webp"><img src="pictures/kampanj/038.webp" alt="Vindsvåning" loading="lazy"></a>
+<a class="gallery-picture" href="pictures/kampanj/038.webp"><img src="pictures/kampanj/038.webp" alt="Vindsvåning" data-provenance="original-art" loading="lazy"></a>
 <p class="gallery-caption">Vindsvåning</p><p class="gallery-entries"><a href="Platser/thermopolium.html" data-description="Gammal dryckesinrättning med tobak och varma drycker nära Hydratorget">Thermopolium</a></p></li>
 <li>
-<a class="gallery-picture" href="pictures/kampanj/039.webp"><img src="pictures/kampanj/039.webp" alt="Bunkern" loading="lazy"></a>
+<a class="gallery-picture" href="pictures/kampanj/039.webp"><img src="pictures/kampanj/039.webp" alt="Bunkern" data-provenance="original-art" loading="lazy"></a>
 <p class="gallery-caption">Bunkern</p><p class="gallery-entries"><a href="Platser/bunkern.html" data-description="Beryktad krog i Hindenburgs marknadsdistrikt med monsterkamper under jord">Bunkern</a></p></li>
 <li>
-<a class="gallery-picture" href="pictures/kampanj/040.webp"><img src="pictures/kampanj/040.webp" alt="Helsiket" loading="lazy"></a>
+<a class="gallery-picture" href="pictures/kampanj/040.webp"><img src="pictures/kampanj/040.webp" alt="Helsiket" data-provenance="original-art" loading="lazy"></a>
 <p class="gallery-caption">Helsiket</p><p class="gallery-entries"><a href="Platser/bunkern.html" data-description="Beryktad krog i Hindenburgs marknadsdistrikt med monsterkamper under jord">Bunkern</a></p></li>
 <li>
-<a class="gallery-picture" href="pictures/kampanj/041.webp"><img src="pictures/kampanj/041.webp" alt="Hinhålet" loading="lazy"></a>
+<a class="gallery-picture" href="pictures/kampanj/041.webp"><img src="pictures/kampanj/041.webp" alt="Hinhålet" data-provenance="original-art" loading="lazy"></a>
 <p class="gallery-caption">Hinhålet</p><p class="gallery-entries"><a href="Platser/bunkern.html" data-description="Beryktad krog i Hindenburgs marknadsdistrikt med monsterkamper under jord">Bunkern</a></p></li>
 <li>
-<a class="gallery-picture" href="pictures/kampanj/042.webp"><img src="pictures/kampanj/042.webp" alt="" loading="lazy"></a>
+<a class="gallery-picture" href="pictures/kampanj_017/001.webp"><img src="pictures/kampanj_017/001.webp" alt="" data-provenance="original-art" data-colour="pictures/kampanj_017/001.webp" data-black-and-white="pictures/kampanj_017/001-black-and-white.webp" loading="lazy"></a>
+<p class="gallery-entries"><a href="Platser/%C3%B6sterhavet.html" data-description="Hav vid Pyrisamfundet, dit Malsjön mynnar ut">Österhavet</a></p></li>
+<li>
+<a class="gallery-picture" href="pictures/kampanj_021/001.webp"><img src="pictures/kampanj_021/001.webp" alt="" data-provenance="original-art" data-colour="pictures/kampanj_021/001.webp" data-black-and-white="pictures/kampanj_021/001-black-and-white.webp" loading="lazy"></a>
+<p class="gallery-entries"><a href="Platser/frihetens-sl%C3%A4tter.html" data-description="Laglösa slätter söder om Pyrisamfundet, rika på fornfynd och marodörer">Frihetens slätter</a></p></li>
+<li>
+<a class="gallery-picture" href="pictures/kampanj_042_044/001.webp"><img src="pictures/kampanj_042_044/001.webp" alt="" data-provenance="original-art" data-colour="pictures/kampanj_042_044/001.webp" data-black-and-white="pictures/kampanj_042_044/001-black-and-white.webp" loading="lazy"></a>
 <p class="gallery-entries"><a href="Platser/musk%C3%B6zonen.html" data-description="Förbjuden ruinzon vid Malsjöns utlopp, varifrån Hydrans horder kom">Musközonen</a></p></li>
 <li>
-<a class="gallery-picture" href="pictures/kampanj/044.webp"><img src="pictures/kampanj/044.webp" alt="" loading="lazy"></a>
-<p class="gallery-entries"><a href="Platser/musk%C3%B6zonen.html" data-description="Förbjuden ruinzon vid Malsjöns utlopp, varifrån Hydrans horder kom">Musközonen</a></p></li>
-<li>
-<a class="gallery-picture" href="pictures/nordholmia/002.webp"><img src="pictures/nordholmia/002.webp" alt="" loading="lazy"></a>
+<a class="gallery-picture" href="pictures/nordholmia/002.webp"><img src="pictures/nordholmia/002.webp" alt="" data-provenance="original-art" loading="lazy"></a>
 <p class="gallery-entries"><a href="Personer/baronen.html" data-description="Mytomspunnen rövarhövding som sägs härska över Jernbanan i norra ödemarkerna">Baronen</a></p></li>
 <li>
-<a class="gallery-picture" href="pictures/nordholmia/004.webp"><img src="pictures/nordholmia/004.webp" alt="" loading="lazy"></a>
+<a class="gallery-picture" href="pictures/nordholmia/004.webp"><img src="pictures/nordholmia/004.webp" alt="" data-provenance="original-art" data-colour="pictures/nordholmia/004.webp" data-black-and-white="pictures/nordholmia/004-black-and-white.webp" loading="lazy"></a>
 <p class="gallery-entries"><a href="Platser/nordholmia.html" data-description="Nybyggarstad och Pyrisamfundets nordligaste utpost, präglad av bolagen">Nordholmia</a></p></li>
 <li>
-<a class="gallery-picture" href="pictures/nordholmia/005.webp"><img src="pictures/nordholmia/005.webp" alt="Fin spis. På Köttgrottan kan du alltid förvänta dig bästa service." loading="lazy"></a>
+<a class="gallery-picture" href="pictures/nordholmia/005.webp"><img src="pictures/nordholmia/005.webp" alt="Fin spis. På Köttgrottan kan du alltid förvänta dig bästa service." data-provenance="original-art" data-colour="pictures/nordholmia/005.webp" data-black-and-white="pictures/nordholmia/005-black-and-white.webp" loading="lazy"></a>
 <p class="gallery-caption">Fin spis. På Köttgrottan kan du alltid förvänta dig bästa service.</p><p class="gallery-entries"><a href="Platser/blutvid-gr%C3%B6nhanes-k%C3%B6ttgrotta.html" data-description="Prisvärd köttrestaurang i Elderstaden, drivs av kaninen Blutvid Grönhane">Blutvid Grönhanes köttgrotta</a></p></li>
 <li>
-<a class="gallery-picture" href="pictures/nordholmia/007.webp"><img src="pictures/nordholmia/007.webp" alt="" loading="lazy"></a>
+<a class="gallery-picture" href="pictures/nordholmia/007.webp"><img src="pictures/nordholmia/007.webp" alt="" data-provenance="original-art" data-colour="pictures/nordholmia/007.webp" data-black-and-white="pictures/nordholmia/007-black-and-white.webp" loading="lazy"></a>
 <p class="gallery-entries"><a href="Platser/nordholmia.html" data-description="Nybyggarstad och Pyrisamfundets nordligaste utpost, präglad av bolagen">Nordholmia</a></p></li>
 <li>
-<a class="gallery-picture" href="pictures/nordholmia/008.webp"><img src="pictures/nordholmia/008.webp" alt="" loading="lazy"></a>
+<a class="gallery-picture" href="pictures/nordholmia/008.webp"><img src="pictures/nordholmia/008.webp" alt="" data-provenance="original-art" data-colour="pictures/nordholmia/008.webp" data-black-and-white="pictures/nordholmia/008-black-and-white.webp" loading="lazy"></a>
 <p class="gallery-entries"><a href="Platser/nordholmia.html" data-description="Nybyggarstad och Pyrisamfundets nordligaste utpost, präglad av bolagen">Nordholmia</a></p></li>
 <li>
-<a class="gallery-picture" href="pictures/nordholmia/009.webp"><img src="pictures/nordholmia/009.webp" alt="" loading="lazy"></a>
+<a class="gallery-picture" href="pictures/nordholmia/009.webp"><img src="pictures/nordholmia/009.webp" alt="" data-provenance="original-art" data-colour="pictures/nordholmia/009.webp" data-black-and-white="pictures/nordholmia/009-black-and-white.webp" loading="lazy"></a>
 <p class="gallery-entries"><a href="Platser/nordholmia.html" data-description="Nybyggarstad och Pyrisamfundets nordligaste utpost, präglad av bolagen">Nordholmia</a></p></li>
 <li>
-<a class="gallery-picture" href="pictures/nordholmia/010.webp"><img src="pictures/nordholmia/010.webp" alt="" loading="lazy"></a>
+<a class="gallery-picture" href="pictures/nordholmia/010.webp"><img src="pictures/nordholmia/010.webp" alt="" data-provenance="original-art" data-colour="pictures/nordholmia/010.webp" data-black-and-white="pictures/nordholmia/010-black-and-white.webp" loading="lazy"></a>
 <p class="gallery-entries"><a href="Grupper/f%C3%B6renade-timmerbolagen.html" data-description="Nordholmias största manufaktur, en sammanslagning av tre timmerföretag">Förenade timmerbolagen</a></p></li>
 <li>
-<a class="gallery-picture" href="pictures/nordholmia/011.webp"><img src="pictures/nordholmia/011.webp" alt="Borgmästare Bonner i egen hög person." loading="lazy"></a>
+<a class="gallery-picture" href="pictures/nordholmia/011.webp"><img src="pictures/nordholmia/011.webp" alt="Borgmästare Bonner i egen hög person." data-provenance="original-art" data-colour="pictures/nordholmia/011.webp" data-black-and-white="pictures/nordholmia/011-black-and-white.webp" loading="lazy"></a>
 <p class="gallery-caption">Borgmästare Bonner i egen hög person.</p><p class="gallery-entries"><a href="Personer/wolfram-bonner.html" data-description="Nordholmias borgmästare och mäktigaste bolagsman, ur familjen Bonner">Wolfram Bonner</a></p></li>
 <li>
-<a class="gallery-picture" href="pictures/nordholmia/012.webp"><img src="pictures/nordholmia/012.webp" alt="" loading="lazy"></a>
+<a class="gallery-picture" href="pictures/nordholmia/012.webp"><img src="pictures/nordholmia/012.webp" alt="" data-provenance="original-art" data-colour="pictures/nordholmia/012.webp" data-black-and-white="pictures/nordholmia/012-black-and-white.webp" loading="lazy"></a>
 <p class="gallery-entries"><a href="Platser/n%C3%B6dg%C3%B6talandet.html" data-description="Avskuret skogs- och slättområde med huvudorten Nordholmia">Nödgötalandet</a></p></li>
 <li>
-<a class="gallery-picture" href="pictures/nordholmia/013.webp"><img src="pictures/nordholmia/013.webp" alt="" loading="lazy"></a>
+<a class="gallery-picture" href="pictures/nordholmia/013.webp"><img src="pictures/nordholmia/013.webp" alt="" data-provenance="original-art" data-colour="pictures/nordholmia/013.webp" data-black-and-white="pictures/nordholmia/013-black-and-white.webp" loading="lazy"></a>
 <p class="gallery-entries"><a href="Platser/milaskogen.html" data-description="Pyrisamfundets största och mest legendomspunna skog, söder om Nordholmia">Milaskogen</a></p></li>
 <li>
-<a class="gallery-picture" href="pictures/nordholmia/015.webp"><img src="pictures/nordholmia/015.webp" alt="" loading="lazy"></a>
+<a class="gallery-picture" href="pictures/nordholmia/015.webp"><img src="pictures/nordholmia/015.webp" alt="" data-provenance="original-art" data-colour="pictures/nordholmia/015.webp" data-black-and-white="pictures/nordholmia/015-black-and-white.webp" loading="lazy"></a>
 <p class="gallery-entries"><a href="Platser/domsj%C3%B6botten.html" data-description="Bördig kratersänka söder om Nordholmia, där rovfågeln domherre lever">Domsjöbotten</a>, <a href="Platser/v%C3%A4stra-utmarksel%C3%A4ndet.html" data-description="Laglös och karg bergsregion väster om Pyrisamfundet, full av skrot från Gamla tiden">Västra utmarkseländet</a></p></li>
 <li>
-<a class="gallery-picture" href="pictures/vasa/003.webp"><img src="pictures/vasa/003.webp" alt="" loading="lazy"></a>
+<a class="gallery-picture" href="pictures/pyrisamfundets_kejsarlangd_002/001.webp"><img src="pictures/pyrisamfundets_kejsarlangd_002/001.webp" alt="" data-provenance="original-art" data-colour="pictures/pyrisamfundets_kejsarlangd_002/001.webp" data-black-and-white="pictures/pyrisamfundets_kejsarlangd_002/001-black-and-white.webp" loading="lazy"></a>
+<p class="gallery-entries"><a href="Grupper/%C3%A4tten-skarpr%C3%A4ttare.html" data-description="Kejsarhuset som har styrt Pyrisamfundet sedan riket grundades">Ätten Skarprättare</a></p></li>
+<li>
+<a class="gallery-picture" href="pictures/vasa_003/001.webp"><img src="pictures/vasa_003/001.webp" alt="" data-provenance="original-art" data-colour="pictures/vasa_003/001.webp" data-black-and-white="pictures/vasa_003/001-black-and-white.webp" loading="lazy"></a>
+<p class="gallery-entries"><a href="Platser/vasa.html" data-description="Plats på östra sidan av Österhavet, där stål är valuta">Vasa</a></p></li>
+<li>
+<a class="gallery-picture" href="pictures/vasa_p007/001.webp"><img src="pictures/vasa_p007/001.webp" alt="" data-provenance="original-art" data-colour="pictures/vasa_p007/001.webp" data-black-and-white="pictures/vasa_p007/001-black-and-white.webp" loading="lazy"></a>
 <p class="gallery-entries"><a href="Platser/vasa.html" data-description="Plats på östra sidan av Österhavet, där stål är valuta">Vasa</a></p></li>
 </ul>
 </main>
+<div class="settings" id="settings" popover aria-labelledby="settings-title">
+<button class="close" type="button" popovertarget="settings" popovertargetaction="hide">Stäng</button>
+<h2 id="settings-title">Inställningar</h2>
+<label class="setting"><input type="checkbox" data-setting="colourised" checked><span><strong>Färglagda bilder</strong> Visa en svartvit bilds färglagda version där den har en.</span></label>
+</div>
 </div>
 </body>
 </html>

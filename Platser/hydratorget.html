@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="../fonts/anton/faces.css">
 <link rel="stylesheet" href="../fonts/alegreya-sans/faces.css">
 <link rel="stylesheet" href="../style.css">
+<script src="../settings.js"></script>
 <script type="module" src="../search.js"></script>
 <script type="module" src="../group.js"></script>
 <script type="module" src="../previews.js"></script>
@@ -48,6 +49,7 @@
 <a class="navlink" href="../entries.html">≡ A–Ö</a>
 <a class="navlink" href="../pictures.html">▣ Bilder</a>
 <a class="navlink" href="../maps.html">⌖ Kartor</a>
+<button class="navlink settings-button" type="button" popovertarget="settings" hidden>⚙ Inställningar</button>
 <div class="group-by" hidden>
 <label for="group-by">Gruppera efter</label>
 <select id="group-by">
@@ -2805,7 +2807,7 @@
 <p class="description" data-pagefind-meta="description">Torg med nöjeslokaler och salustånd i Hindenburgs marknadsdistrikt</p>
 <div class="body">
 <aside class="infobox" data-pagefind-ignore>
-<div class="infobox-head">Hydratorget</div><figure class="infobox-picture map-picture"><a class="map-link" href="../maps/hindenburg_karta-006.html"><div class="map" style="--at:42.7% 49.9%"><img src="../pictures/hindenburg_karta/006.webp" alt="Hydratorget" loading="lazy"><span class="point locator" style="left:42.7%;top:49.9%" aria-hidden="true"><span class="locator-tag">Hydratorget</span></span></div></a><figcaption>Hydratorgets läge i Hindenburg</figcaption></figure><table>
+<div class="infobox-head">Hydratorget</div><figure class="infobox-picture map-picture"><a class="map-link" href="../maps/hindenburg_karta-006.html"><div class="map" style="--at:42.7% 49.9%"><img src="../pictures/hindenburg_karta/006.webp" alt="Hydratorget" data-provenance="original-art" loading="lazy"><span class="point locator" style="left:42.7%;top:49.9%" aria-hidden="true"><span class="locator-tag">Hydratorget</span></span></div></a><figcaption>Hydratorgets läge i Hindenburg</figcaption></figure><table>
 <tr><th>Typ</th><td>torg</td></tr>
 </table>
 </aside>
@@ -2816,7 +2818,7 @@
 
 
 <section class="pictures"><h2>Bilder</h2>
-<figure class="picture"><button class="zoom" type="button" popovertarget="zoom-pictures-kampanj-024-webp"><img src="../pictures/kampanj/024.webp" alt="Tyll Koriander, hantverkare" loading="lazy"></button><div class="zoomed" id="zoom-pictures-kampanj-024-webp" popover><button class="close" type="button" popovertarget="zoom-pictures-kampanj-024-webp" popovertargetaction="hide" autofocus>Stäng</button><img src="../pictures/kampanj/024.webp" alt="Tyll Koriander, hantverkare" loading="lazy"><p>Tyll Koriander, hantverkare</p></div><figcaption>Tyll Koriander, hantverkare</figcaption></figure>
+<figure class="picture"><button class="zoom" type="button" popovertarget="zoom-pictures-kampanj-024-webp"><img src="../pictures/kampanj/024.webp" alt="Tyll Koriander, hantverkare" data-provenance="original-art" data-colour="../pictures/kampanj/024.webp" data-black-and-white="../pictures/kampanj/024-black-and-white.webp" loading="lazy"></button><div class="zoomed" id="zoom-pictures-kampanj-024-webp" popover><button class="close" type="button" popovertarget="zoom-pictures-kampanj-024-webp" popovertargetaction="hide" autofocus>Stäng</button><img src="../pictures/kampanj/024.webp" alt="Tyll Koriander, hantverkare" data-provenance="original-art" data-colour="../pictures/kampanj/024.webp" data-black-and-white="../pictures/kampanj/024-black-and-white.webp" loading="lazy"><p>Tyll Koriander, hantverkare</p></div><figcaption>Tyll Koriander, hantverkare</figcaption></figure>
 </section>
 <div class="connections-top" data-pagefind-ignore>
 <h2 class="connections-heading">Kopplingar</h2>
@@ -2832,6 +2834,11 @@
 <li id="note-1"><a href="../K%C3%A4llor/kampanj.html">Mutant: Undergångens Arvtagare</a>, s. 8, 12, 41, 43, 45, 47.</li>
 </ol>
 </main>
+<div class="settings" id="settings" popover aria-labelledby="settings-title">
+<button class="close" type="button" popovertarget="settings" popovertargetaction="hide">Stäng</button>
+<h2 id="settings-title">Inställningar</h2>
+<label class="setting"><input type="checkbox" data-setting="colourised" checked><span><strong>Färglagda bilder</strong> Visa en svartvit bilds färglagda version där den har en.</span></label>
+</div>
 </div>
 </body>
 </html>

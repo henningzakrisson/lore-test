@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="../fonts/anton/faces.css">
 <link rel="stylesheet" href="../fonts/alegreya-sans/faces.css">
 <link rel="stylesheet" href="../style.css">
+<script src="../settings.js"></script>
 <script type="module" src="../search.js"></script>
 <script type="module" src="../group.js"></script>
 <script type="module" src="../previews.js"></script>
@@ -49,6 +50,7 @@
 <a class="navlink" href="../pictures.html">▣ Bilder</a>
 <a class="navlink" href="../maps.html">⌖ Kartor</a>
 <a class="navlink" href="../changes.html">✎ Ändringar</a>
+<button class="navlink settings-button" type="button" popovertarget="settings" hidden>⚙ Inställningar</button>
 <div class="group-by" hidden>
 <label for="group-by">Gruppera efter</label>
 <select id="group-by">
@@ -2944,7 +2946,7 @@
 <p class="description" data-pagefind-meta="description">Hav vid Pyrisamfundet, dit Malsjön mynnar ut</p>
 <div class="body">
 <aside class="infobox" data-pagefind-ignore>
-<div class="infobox-head">Österhavet</div><figure class="infobox-picture map-picture"><a class="map-link" href="../maps/kampanj-001.html"><div class="map" style="--at:77.4% 44.6%"><img src="../pictures/kampanj/001.webp" alt="Max fon Maadmans karta över Pyrisamfundet" loading="lazy"><span class="point locator tag-start" style="left:77.4%;top:44.6%" aria-hidden="true"><span class="locator-tag">Österhavet</span></span></div></a><figcaption>Österhavets läge i Pyrisamfundet</figcaption></figure><table>
+<div class="infobox-head">Österhavet</div><figure class="infobox-picture map-picture"><a class="map-link" href="../maps/kampanj-001.html"><div class="map" style="--at:77.4% 44.6%"><img src="../pictures/kampanj/001.webp" alt="Max fon Maadmans karta över Pyrisamfundet" data-provenance="original-art" loading="lazy"><span class="point locator tag-start" style="left:77.4%;top:44.6%" aria-hidden="true"><span class="locator-tag">Österhavet</span></span></div></a><figcaption>Österhavets läge i Pyrisamfundet</figcaption></figure><table>
 <tr><th>Typ</th><td>hav</td></tr>
 </table>
 </aside>
@@ -2957,7 +2959,7 @@
 
 
 <section class="pictures"><h2>Bilder</h2>
-<figure class="picture gm"><button class="zoom" type="button" popovertarget="zoom-pictures-kampanj-017-webp"><img src="../pictures/kampanj/017.webp" alt="Johonny Kempe, sjöman" loading="lazy"></button><div class="zoomed" id="zoom-pictures-kampanj-017-webp" popover><button class="close" type="button" popovertarget="zoom-pictures-kampanj-017-webp" popovertargetaction="hide" autofocus>Stäng</button><img src="../pictures/kampanj/017.webp" alt="Johonny Kempe, sjöman" loading="lazy"><p>Johonny Kempe, sjöman</p></div><figcaption>Johonny Kempe, sjöman</figcaption></figure>
+<figure class="picture"><button class="zoom" type="button" popovertarget="zoom-pictures-kampanj_017-001-webp"><img src="../pictures/kampanj_017/001.webp" alt="Österhavet" data-provenance="original-art" data-colour="../pictures/kampanj_017/001.webp" data-black-and-white="../pictures/kampanj_017/001-black-and-white.webp" loading="lazy"></button><div class="zoomed" id="zoom-pictures-kampanj_017-001-webp" popover><button class="close" type="button" popovertarget="zoom-pictures-kampanj_017-001-webp" popovertargetaction="hide" autofocus>Stäng</button><img src="../pictures/kampanj_017/001.webp" alt="Österhavet" data-provenance="original-art" data-colour="../pictures/kampanj_017/001.webp" data-black-and-white="../pictures/kampanj_017/001-black-and-white.webp" loading="lazy"></div></figure>
 </section>
 <div class="connections-top" data-pagefind-ignore>
 <h2 class="connections-heading">Kopplingar</h2>
@@ -2977,16 +2979,21 @@
 <li id="note-5"><a href="../K%C3%A4llor/ahlbograd.html">ahlbograd.pdf</a>, s. 1.</li>
 <li id="note-6"><a href="../K%C3%A4llor/ume.html">ume.pdf</a>, s. 2.</li>
 </ol>
-<p class="last-changed" data-pagefind-ignore><a href="../changes.html#day-2026-11-28">Senast ändrad 28 november 2026</a> · 7 ändringar</p>
+<p class="last-changed" data-pagefind-ignore>Senast ändrad 29 november 2026 · 8 ändringar</p>
 <div class="latest-edits" data-pagefind-ignore>
 <h2>Senaste ändringar</h2>
 <ul>
+<li>29 november 2026 · <a href="../K%C3%A4llor/kampanj_017.html">kampanj_017.png</a>, <a href="../K%C3%A4llor/kampanj_021.html">kampanj_021.png</a>, <a href="../K%C3%A4llor/pyrisamfundets_kejsarlangd_002.html">pyrisamfundets_kejsarlangd_002.png</a>, <a href="../K%C3%A4llor/vasa_003.html">vasa_003.png</a></li>
 <li><a href="../changes.html#day-2026-11-28">28 november 2026</a> · <a href="../K%C3%A4llor/vasa.html">Vasa</a></li>
 <li><a href="../changes.html#day-2026-11-27">27 november 2026</a> · <a href="../K%C3%A4llor/ume.html">ume.pdf</a></li>
-<li><a href="../changes.html#day-2026-11-26">26 november 2026</a> · <a href="../K%C3%A4llor/i_havsfurstens_rike.html">i_havsfurstens_rike.pdf</a></li>
 </ul>
 </div>
 </main>
+<div class="settings" id="settings" popover aria-labelledby="settings-title">
+<button class="close" type="button" popovertarget="settings" popovertargetaction="hide">Stäng</button>
+<h2 id="settings-title">Inställningar</h2>
+<label class="setting"><input type="checkbox" data-setting="colourised" checked><span><strong>Färglagda bilder</strong> Visa en svartvit bilds färglagda version där den har en.</span></label>
+</div>
 </div>
 </body>
 </html>

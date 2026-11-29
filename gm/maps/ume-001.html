@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="../fonts/anton/faces.css">
 <link rel="stylesheet" href="../fonts/alegreya-sans/faces.css">
 <link rel="stylesheet" href="../style.css">
+<script src="../settings.js"></script>
 <script type="module" src="../search.js"></script>
 <script type="module" src="../group.js"></script>
 <script type="module" src="../previews.js"></script>
@@ -48,6 +49,7 @@
 <a class="navlink" href="../pictures.html">▣ Bilder</a>
 <a class="navlink" href="../maps.html">⌖ Kartor</a>
 <a class="navlink" href="../changes.html">✎ Ändringar</a>
+<button class="navlink settings-button" type="button" popovertarget="settings" hidden>⚙ Inställningar</button>
 <div class="group-by" hidden>
 <label for="group-by">Gruppera efter</label>
 <select id="group-by">
@@ -2925,7 +2927,7 @@
 <button type="button" class="map-zoom-out" aria-label="Zooma ut" title="Zooma ut">−</button>
 <button type="button" class="map-fit">Visa allt</button>
 </div>
-<div class="map-layout"><div class="map-view"><div class="map"><img src="../pictures/ume/001.webp" alt="Karta över Ume" loading="lazy"><a class="name-box tip-end" href="../Platser/murg%C3%A5rd.html" data-point="Murgård" id="point-Murgård" style="left:62.8%;top:47.6%;min-width:10.4%;height:7.2%;font-size:2.45cqw;line-height:7.51cqw" data-description="Äldsta stadsdelen i Ume efter Stan, med bastanta stenhus"><span class="name-text" aria-hidden="true"><span>Murgård</span></span><span class="visually-hidden">Murgård</span></a><span class="name-box" data-point="Nordhem" data-tip="Nordhem" style="left:47.6%;top:17.8%;min-width:11.1%;height:7.2%;font-size:2.45cqw;line-height:7.51cqw" aria-hidden="true"><span class="name-text" aria-hidden="true"><span>Nordhem</span></span></span><span class="name-box" data-point="Ozzel" data-tip="Ozzel" style="left:35.8%;top:35.9%;min-width:6.5%;height:7.2%;font-size:2.45cqw;line-height:7.51cqw" aria-hidden="true"><span class="name-text" aria-hidden="true"><span>Ozzel</span></span></span><span class="name-box" data-point="Sandaparken" data-tip="Sandaparken" style="left:62.9%;top:30.9%;min-width:10.2%;height:7.2%;font-size:2.45cqw;line-height:7.51cqw" aria-hidden="true"><span class="name-text" aria-hidden="true"><span>Sandaparken</span></span></span><a class="name-box" href="../Platser/stan.html" data-point="Stan" id="point-Stan" style="left:48.0%;top:32.8%;min-width:5.6%;height:7.2%;font-size:2.45cqw;line-height:7.51cqw" data-description="Ruincentrum i Ume och en viktig handelsplats med marknader året om"><span class="name-text" aria-hidden="true"><span>Stan</span></span><span class="visually-hidden">Stan</span></a><span class="name-box" data-point="Stenbo" data-tip="Stenbo" style="left:24.8%;top:46.3%;min-width:8.4%;height:7.2%;font-size:2.45cqw;line-height:7.51cqw" aria-hidden="true"><span class="name-text" aria-hidden="true"><span>Stenbo</span></span></span><span class="name-box" data-point="Sydstan" data-tip="Sydstan" style="left:40.4%;top:47.0%;min-width:9.4%;height:7.2%;font-size:2.45cqw;line-height:7.51cqw" aria-hidden="true"><span class="name-text" aria-hidden="true"><span>Sydstan</span></span></span><a class="name-box" href="../Platser/ytterbodarna.html" data-point="Ytterbodarna" id="point-Ytterbodarna" style="left:26.7%;top:20.5%;min-width:16.3%;height:7.2%;font-size:2.45cqw;line-height:7.51cqw" data-description="Ruckelkvarter i Umes utkant med små, tillfälliga bostäder"><span class="name-text" aria-hidden="true"><span>Ytterbodarna</span></span><span class="visually-hidden">Ytterbodarna</span></a></div></div><ul class="points regions">
+<div class="map-layout"><div class="map-view"><div class="map"><img src="../pictures/ume/001.webp" alt="Karta över Ume" data-provenance="original-art" loading="lazy"><a class="name-box tip-end" href="../Platser/murg%C3%A5rd.html" data-point="Murgård" id="point-Murgård" style="left:62.8%;top:47.6%;min-width:10.4%;height:7.2%;font-size:2.45cqw;line-height:7.51cqw" data-description="Äldsta stadsdelen i Ume efter Stan, med bastanta stenhus"><span class="name-text" aria-hidden="true"><span>Murgård</span></span><span class="visually-hidden">Murgård</span></a><span class="name-box" data-point="Nordhem" data-tip="Nordhem" style="left:47.6%;top:17.8%;min-width:11.1%;height:7.2%;font-size:2.45cqw;line-height:7.51cqw" aria-hidden="true"><span class="name-text" aria-hidden="true"><span>Nordhem</span></span></span><span class="name-box" data-point="Ozzel" data-tip="Ozzel" style="left:35.8%;top:35.9%;min-width:6.5%;height:7.2%;font-size:2.45cqw;line-height:7.51cqw" aria-hidden="true"><span class="name-text" aria-hidden="true"><span>Ozzel</span></span></span><span class="name-box" data-point="Sandaparken" data-tip="Sandaparken" style="left:62.9%;top:30.9%;min-width:10.2%;height:7.2%;font-size:2.45cqw;line-height:7.51cqw" aria-hidden="true"><span class="name-text" aria-hidden="true"><span>Sandaparken</span></span></span><a class="name-box" href="../Platser/stan.html" data-point="Stan" id="point-Stan" style="left:48.0%;top:32.8%;min-width:5.6%;height:7.2%;font-size:2.45cqw;line-height:7.51cqw" data-description="Ruincentrum i Ume och en viktig handelsplats med marknader året om"><span class="name-text" aria-hidden="true"><span>Stan</span></span><span class="visually-hidden">Stan</span></a><span class="name-box" data-point="Stenbo" data-tip="Stenbo" style="left:24.8%;top:46.3%;min-width:8.4%;height:7.2%;font-size:2.45cqw;line-height:7.51cqw" aria-hidden="true"><span class="name-text" aria-hidden="true"><span>Stenbo</span></span></span><span class="name-box" data-point="Sydstan" data-tip="Sydstan" style="left:40.4%;top:47.0%;min-width:9.4%;height:7.2%;font-size:2.45cqw;line-height:7.51cqw" aria-hidden="true"><span class="name-text" aria-hidden="true"><span>Sydstan</span></span></span><a class="name-box" href="../Platser/ytterbodarna.html" data-point="Ytterbodarna" id="point-Ytterbodarna" style="left:26.7%;top:20.5%;min-width:16.3%;height:7.2%;font-size:2.45cqw;line-height:7.51cqw" data-description="Ruckelkvarter i Umes utkant med små, tillfälliga bostäder"><span class="name-text" aria-hidden="true"><span>Ytterbodarna</span></span><span class="visually-hidden">Ytterbodarna</span></a></div></div><ul class="points regions">
 <li data-point="Murgård"><a href="../Platser/murg%C3%A5rd.html" data-description="Äldsta stadsdelen i Ume efter Stan, med bastanta stenhus">Murgård</a></li>
 <li data-point="Nordhem">Nordhem</li>
 <li data-point="Ozzel">Ozzel</li>
@@ -2937,6 +2939,11 @@
 </ul></div>
 </main>
 <script src="../map.js"></script>
+<div class="settings" id="settings" popover aria-labelledby="settings-title">
+<button class="close" type="button" popovertarget="settings" popovertargetaction="hide">Stäng</button>
+<h2 id="settings-title">Inställningar</h2>
+<label class="setting"><input type="checkbox" data-setting="colourised" checked><span><strong>Färglagda bilder</strong> Visa en svartvit bilds färglagda version där den har en.</span></label>
+</div>
 </div>
 </body>
 </html>

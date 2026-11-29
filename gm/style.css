@@ -19,6 +19,7 @@ body {
   --place: var(--accent);
   --person: var(--generated);
   --group: var(--quoted);
+  --people: #9fb8e8;
   --creature: var(--written);
   --thing: var(--corrected);
   --link: var(--accent);
@@ -312,6 +313,62 @@ a:hover { text-decoration: underline; }
 }
 .sidebar .group-by option { background: var(--bg); color: var(--text); }
 .sidebar .group-by select:focus { outline: none; border-color: var(--accent); }
+
+/* The settings pane: a button its script shows opens it over the page. Its
+   script marks the root `hide-model-made` while model-made pictures are off,
+   and each picture a model drew goes with its caption and slot. A placed
+   cell of the start page's mosaic keeps its place, so the others stay put */
+
+.sidebar .settings-button {
+  width: calc(100% + 12px);
+  background: none;
+  border: 0;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.sidebar .settings-button[hidden] { display: none; }
+.sidebar .settings-button:hover { color: var(--text); }
+.settings {
+  width: min(360px, calc(100vw - 32px));
+  padding: 14px 16px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+}
+.settings::backdrop { background: rgb(0 0 0 / 40%); }
+.settings h2 { margin: 0 0 12px; font-size: 18px; }
+.settings .close {
+  float: right;
+  padding: 2px 10px;
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.settings .close:hover { color: var(--text); }
+.settings .setting {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1.4;
+  cursor: pointer;
+}
+.settings .setting input { flex: none; margin: 3px 0 0; accent-color: var(--accent); }
+.settings .setting strong { display: block; color: var(--text); font-weight: 600; }
+.settings .close:focus-visible, .settings .setting input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+html.hide-model-made img[data-provenance="generated"],
+html.hide-model-made :is(figure, .gallery > li, .book-maps li, .mosaic-cell, .featured-picture):has(img[data-provenance="generated"]) { display: none; }
+html.hide-model-made .mosaic-cell.placed:has(img[data-provenance="generated"]) { display: block; visibility: hidden; }
+html.hide-model-made .start .tile.pictured:has(img[data-provenance="generated"]) { background: var(--surface); border-color: var(--border); color: var(--text); }
 
 .sidebar .tree { margin-top: 10px; }
 
@@ -1451,6 +1508,7 @@ ol.reports p, .sessions-page .campaign p { margin: 2px 0 0; color: var(--text-mu
 .kind-place { --kind: var(--place); }
 .kind-person { --kind: var(--person); }
 .kind-group { --kind: var(--group); }
+.kind-people { --kind: var(--people); }
 .kind-creature { --kind: var(--creature); }
 .kind-thing { --kind: var(--thing); }
 .kind-event { --kind: var(--event); }
@@ -1628,6 +1686,36 @@ ol.reports p, .sessions-page .campaign p { margin: 2px 0 0; color: var(--text-mu
 .picture .open-map { padding: 6px 3px 1px; }
 .pictures { clear: both; }
 .pictures .picture { max-width: 640px; }
+
+/* The rules box: a lore entry's rules pieces after its lore, under a
+   heading the reader clicks to show or hide them. Its text is a .body like
+   the page's, so the provenance and visibility switches mark it too, and
+   its rules facts sit in an infobox at its right. A callout style for
+   examples will go inside .rules-box .body. */
+.rules-box {
+  clear: both;
+  margin: 28px 0 8px;
+  padding: 0 18px 4px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 6px;
+}
+.rules-box > summary { cursor: pointer; list-style: none; }
+.rules-box > summary::-webkit-details-marker { display: none; }
+.rules-box > summary h2 { display: inline-block; margin: 12px 0; }
+.rules-box > summary::after { content: " ▸"; color: var(--muted); font-size: 14px; }
+.rules-box[open] > summary::after { content: " ▾"; }
+.rules-box > summary:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.rules-box .rules-values { margin-top: 4px; }
+.rules-box :is(.pictures, .tables) h2 { font-size: 18px; }
+
+/* A rules entry's sections, after its text, in book order, each with its
+   description under its link, so a reader goes down the tree page by page */
+.rules-sections { clear: both; margin: 24px 0 8px; }
+.rules-sections ul { list-style: none; margin: 0; padding: 0; }
+.rules-sections li { margin: 0 0 10px; }
+.rules-sections .about { display: block; color: var(--text-muted); font-size: 15px; }
 
 /* An entry's tables from the book, after the paragraph each goes with or
    in a section after the text, each in a box under its caption, whose

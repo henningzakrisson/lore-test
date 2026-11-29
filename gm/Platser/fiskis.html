@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="../fonts/anton/faces.css">
 <link rel="stylesheet" href="../fonts/alegreya-sans/faces.css">
 <link rel="stylesheet" href="../style.css">
+<script src="../settings.js"></script>
 <script type="module" src="../search.js"></script>
 <script type="module" src="../group.js"></script>
 <script type="module" src="../previews.js"></script>
@@ -49,6 +50,7 @@
 <a class="navlink" href="../pictures.html">▣ Bilder</a>
 <a class="navlink" href="../maps.html">⌖ Kartor</a>
 <a class="navlink" href="../changes.html">✎ Ändringar</a>
+<button class="navlink settings-button" type="button" popovertarget="settings" hidden>⚙ Inställningar</button>
 <div class="group-by" hidden>
 <label for="group-by">Gruppera efter</label>
 <select id="group-by">
@@ -2946,7 +2948,7 @@
 <p class="description" data-pagefind-meta="description">Billig snabbmatsrestaurang i Vasa med fiskrätter</p>
 <div class="body">
 <aside class="infobox" data-pagefind-ignore>
-<div class="infobox-head">Fiskis</div><figure class="infobox-picture map-picture"><a class="map-link" href="../maps/vasa-004.html"><div class="map" style="--at:70.8% 77.1%"><img src="../pictures/vasa/004.webp" alt="Fiskis" loading="lazy"><span class="point locator" style="left:70.8%;top:77.1%" aria-hidden="true"><span class="locator-tag">Fiskis</span></span></div></a><figcaption>Fiskis läge i Vasa</figcaption></figure><table>
+<div class="infobox-head">Fiskis</div><figure class="infobox-picture map-picture"><a class="map-link" href="../maps/vasa-004.html"><div class="map" style="--at:70.8% 77.1%"><img src="../pictures/vasa/004.webp" alt="Fiskis" data-provenance="original-art" loading="lazy"><span class="point locator" style="left:70.8%;top:77.1%" aria-hidden="true"><span class="locator-tag">Fiskis</span></span></div></a><figcaption>Fiskis läge i Vasa</figcaption></figure><table>
 <tr><th>Typ</th><td>restaurang</td></tr>
 </table>
 </aside>
@@ -2977,6 +2979,11 @@
 </ul>
 </div>
 </main>
+<div class="settings" id="settings" popover aria-labelledby="settings-title">
+<button class="close" type="button" popovertarget="settings" popovertargetaction="hide">Stäng</button>
+<h2 id="settings-title">Inställningar</h2>
+<label class="setting"><input type="checkbox" data-setting="colourised" checked><span><strong>Färglagda bilder</strong> Visa en svartvit bilds färglagda version där den har en.</span></label>
+</div>
 </div>
 </body>
 </html>

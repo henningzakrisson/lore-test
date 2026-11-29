@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="../fonts/anton/faces.css">
 <link rel="stylesheet" href="../fonts/alegreya-sans/faces.css">
 <link rel="stylesheet" href="../style.css">
+<script src="../settings.js"></script>
 <script type="module" src="../search.js"></script>
 <script type="module" src="../group.js"></script>
 <script type="module" src="../previews.js"></script>
@@ -49,6 +50,7 @@
 <a class="navlink" href="../pictures.html">▣ Bilder</a>
 <a class="navlink" href="../maps.html">⌖ Kartor</a>
 <a class="navlink" href="../changes.html">✎ Ändringar</a>
+<button class="navlink settings-button" type="button" popovertarget="settings" hidden>⚙ Inställningar</button>
 <div class="group-by" hidden>
 <label for="group-by">Gruppera efter</label>
 <select id="group-by">
@@ -2953,7 +2955,7 @@
 </table>
 </aside>
 
-<figure class="picture thumb"><button class="zoom" type="button" popovertarget="zoom-pictures-kampanj-031-webp"><img src="../pictures/kampanj/031.webp" alt="Sikbagge" loading="lazy"></button><div class="zoomed" id="zoom-pictures-kampanj-031-webp" popover><button class="close" type="button" popovertarget="zoom-pictures-kampanj-031-webp" popovertargetaction="hide" autofocus>Stäng</button><img src="../pictures/kampanj/031.webp" alt="Sikbagge" loading="lazy"></div></figure><p class="generated"><span class="segment generated public"><strong>Sikbaggen</strong> är ett parasitiskt djur i de östpyriska ödemarkerna, känt för sin passion för krut.<sup class="note-mark" data-pagefind-ignore><a href="#note-2" aria-describedby="note-2">2</a><span class="note-tip" aria-hidden="true">Mutant: Undergångens Arvtagare, s. 36–37.</span></sup></span></p>
+<figure class="picture thumb"><button class="zoom" type="button" popovertarget="zoom-pictures-kampanj-031-webp"><img src="../pictures/kampanj/031.webp" alt="Sikbagge" data-provenance="original-art" data-colour="../pictures/kampanj/031.webp" data-black-and-white="../pictures/kampanj/031-black-and-white.webp" loading="lazy"></button><div class="zoomed" id="zoom-pictures-kampanj-031-webp" popover><button class="close" type="button" popovertarget="zoom-pictures-kampanj-031-webp" popovertargetaction="hide" autofocus>Stäng</button><img src="../pictures/kampanj/031.webp" alt="Sikbagge" data-provenance="original-art" data-colour="../pictures/kampanj/031.webp" data-black-and-white="../pictures/kampanj/031-black-and-white.webp" loading="lazy"></div></figure><p class="generated"><span class="segment generated public"><strong>Sikbaggen</strong> är ett parasitiskt djur i de östpyriska ödemarkerna, känt för sin passion för krut.<sup class="note-mark" data-pagefind-ignore><a href="#note-2" aria-describedby="note-2">2</a><span class="note-tip" aria-hidden="true">Mutant: Undergångens Arvtagare, s. 36–37.</span></sup></span></p>
 <p class="quoted"><span class="segment quoted public">Den östpyriska sikbaggen är utan tvivel ett av ödemarkernas fredligaste djur. Ändå avskys den innerligt av både nybyggare och zonfarare. Problemet indikeras av själva namnet ”sikbagge”: ett starkt förklenande uttryck baserat på malsjömålets ”sika”, som betyder snylta eller stjäla. Sikbaggen är nämligen en utpräglad parasit och livnär sig uteslutande på andras tillgångar. Dessvärre tycks baggen äta det mesta som inte rör sig och det finns historier om zonfarare som vaknat utan en tråd på kroppen efter att nattlägret genomsökts av sikbaggar. Utsatta nybyggare tvingas ofta hyra vakter för att skydda skördefält och förrådsbyggnader mot kringströvande flockar.<sup class="note-mark" data-pagefind-ignore><a href="#note-3" aria-describedby="note-3">3</a><span class="note-tip" aria-hidden="true">Mutant: Undergångens Arvtagare, s. 36.</span></sup></span></p>
 <nav class="contents" aria-label="Innehåll" data-pagefind-ignore>
 <details open>
@@ -2994,6 +2996,11 @@
 </ul>
 </div>
 </main>
+<div class="settings" id="settings" popover aria-labelledby="settings-title">
+<button class="close" type="button" popovertarget="settings" popovertargetaction="hide">Stäng</button>
+<h2 id="settings-title">Inställningar</h2>
+<label class="setting"><input type="checkbox" data-setting="colourised" checked><span><strong>Färglagda bilder</strong> Visa en svartvit bilds färglagda version där den har en.</span></label>
+</div>
 </div>
 </body>
 </html>

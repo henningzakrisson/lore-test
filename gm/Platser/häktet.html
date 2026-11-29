@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="../fonts/anton/faces.css">
 <link rel="stylesheet" href="../fonts/alegreya-sans/faces.css">
 <link rel="stylesheet" href="../style.css">
+<script src="../settings.js"></script>
 <script type="module" src="../search.js"></script>
 <script type="module" src="../group.js"></script>
 <script type="module" src="../previews.js"></script>
@@ -49,6 +50,7 @@
 <a class="navlink" href="../pictures.html">▣ Bilder</a>
 <a class="navlink" href="../maps.html">⌖ Kartor</a>
 <a class="navlink" href="../changes.html">✎ Ändringar</a>
+<button class="navlink settings-button" type="button" popovertarget="settings" hidden>⚙ Inställningar</button>
 <div class="group-by" hidden>
 <label for="group-by">Gruppera efter</label>
 <select id="group-by">
@@ -2959,7 +2961,7 @@
 
 
 <section class="pictures"><h2>Bilder</h2>
-<figure class="picture gm"><button class="zoom" type="button" popovertarget="zoom-pictures-kampanj-018-webp"><img src="../pictures/kampanj/018.webp" alt="Gonny Sest, polis" loading="lazy"></button><div class="zoomed" id="zoom-pictures-kampanj-018-webp" popover><button class="close" type="button" popovertarget="zoom-pictures-kampanj-018-webp" popovertargetaction="hide" autofocus>Stäng</button><img src="../pictures/kampanj/018.webp" alt="Gonny Sest, polis" loading="lazy"><p>Gonny Sest, polis</p></div><figcaption>Gonny Sest, polis</figcaption></figure>
+<figure class="picture gm"><button class="zoom" type="button" popovertarget="zoom-pictures-kampanj-018-webp"><img src="../pictures/kampanj/018.webp" alt="Gonny Sest, polis" data-provenance="original-art" data-colour="../pictures/kampanj/018.webp" data-black-and-white="../pictures/kampanj/018-black-and-white.webp" loading="lazy"></button><div class="zoomed" id="zoom-pictures-kampanj-018-webp" popover><button class="close" type="button" popovertarget="zoom-pictures-kampanj-018-webp" popovertargetaction="hide" autofocus>Stäng</button><img src="../pictures/kampanj/018.webp" alt="Gonny Sest, polis" data-provenance="original-art" data-colour="../pictures/kampanj/018.webp" data-black-and-white="../pictures/kampanj/018-black-and-white.webp" loading="lazy"><p>Gonny Sest, polis</p></div><figcaption>Gonny Sest, polis</figcaption></figure>
 </section>
 <div class="connections-top" data-pagefind-ignore>
 <h2 class="connections-heading">Kopplingar</h2>
@@ -2983,6 +2985,11 @@
 </ul>
 </div>
 </main>
+<div class="settings" id="settings" popover aria-labelledby="settings-title">
+<button class="close" type="button" popovertarget="settings" popovertargetaction="hide">Stäng</button>
+<h2 id="settings-title">Inställningar</h2>
+<label class="setting"><input type="checkbox" data-setting="colourised" checked><span><strong>Färglagda bilder</strong> Visa en svartvit bilds färglagda version där den har en.</span></label>
+</div>
 </div>
 </body>
 </html>

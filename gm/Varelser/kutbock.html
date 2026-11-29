@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="../fonts/anton/faces.css">
 <link rel="stylesheet" href="../fonts/alegreya-sans/faces.css">
 <link rel="stylesheet" href="../style.css">
+<script src="../settings.js"></script>
 <script type="module" src="../search.js"></script>
 <script type="module" src="../group.js"></script>
 <script type="module" src="../previews.js"></script>
@@ -49,6 +50,7 @@
 <a class="navlink" href="../pictures.html">▣ Bilder</a>
 <a class="navlink" href="../maps.html">⌖ Kartor</a>
 <a class="navlink" href="../changes.html">✎ Ändringar</a>
+<button class="navlink settings-button" type="button" popovertarget="settings" hidden>⚙ Inställningar</button>
 <div class="group-by" hidden>
 <label for="group-by">Gruppera efter</label>
 <select id="group-by">
@@ -2955,7 +2957,7 @@
 
 <p class="mixed"><span class="segment generated public"><strong>Kutbocken</strong> är ett boskapsdjur som finns på många bondgårdar i <a href="../Platser/pyrisamfundet.html" data-description="Kejsardöme vid Österhavet, styrt av ätten Skarprättare från Hindenburg">Pyrisamfundet</a>.<sup class="note-mark" data-pagefind-ignore><a href="#note-1" aria-describedby="note-1">1</a><span class="note-tip" aria-hidden="true">Mutant: Undergångens Arvtagare, s. 30.</span></sup></span> <span class="segment quoted public">Dess kött är ganska segt och trådigt, men mjölken är god att dricka och bildar basen i många sorters ostar. Dessutom tar man vara på kutbockens horn, som den fäller varje höst. Hornen är hårda, stora och vassa, varför de lämpar sig mycket väl till dryckeshorn, enklare vapen och manligt kärlekspulver. Ytterligare en av kutbockens förtjänster är att den äter nästan vad som helst, från gräs till avföring och järnskrot. <a href="../Platser/hindenburg.html" data-description="Pyrisamfundets huvudstad, belägen vid Malsjöns norra strand">Hindenburgs</a> femhövdade renhållningspatrull består av fyra kutbockar och deras skötare, Aina Siklund.<sup class="note-mark" data-pagefind-ignore><a href="#note-1" aria-describedby="note-1">1</a><span class="note-tip" aria-hidden="true">Mutant: Undergångens Arvtagare, s. 30.</span></sup></span></p>
 <h2 id="Utseende" class="generated">Utseende</h2>
-<figure class="picture thumb"><button class="zoom" type="button" popovertarget="zoom-pictures-kampanj-026-webp"><img src="../pictures/kampanj/026.webp" alt="Kutbock" loading="lazy"></button><div class="zoomed" id="zoom-pictures-kampanj-026-webp" popover><button class="close" type="button" popovertarget="zoom-pictures-kampanj-026-webp" popovertargetaction="hide" autofocus>Stäng</button><img src="../pictures/kampanj/026.webp" alt="Kutbock" loading="lazy"><p>Kutbock</p></div><figcaption>Kutbock</figcaption></figure><p class="quoted"><span class="segment quoted public">Till utseendet är kutbocken en meterhög fyrbening med brunspräcklig, slät päls. De två konformade hornen blir cirka trettio centimeter långa och mycket vassa. Hanarnas underläpp har med åren en tendens att hänga längre och längre ner, vilket ger dem ett mycket slött och korkat uttryck.<sup class="note-mark" data-pagefind-ignore><a href="#note-1" aria-describedby="note-1">1</a><span class="note-tip" aria-hidden="true">Mutant: Undergångens Arvtagare, s. 30.</span></sup></span></p>
+<figure class="picture thumb"><button class="zoom" type="button" popovertarget="zoom-pictures-kampanj-026-webp"><img src="../pictures/kampanj/026.webp" alt="Kutbock" data-provenance="original-art" data-colour="../pictures/kampanj/026.webp" data-black-and-white="../pictures/kampanj/026-black-and-white.webp" loading="lazy"></button><div class="zoomed" id="zoom-pictures-kampanj-026-webp" popover><button class="close" type="button" popovertarget="zoom-pictures-kampanj-026-webp" popovertargetaction="hide" autofocus>Stäng</button><img src="../pictures/kampanj/026.webp" alt="Kutbock" data-provenance="original-art" data-colour="../pictures/kampanj/026.webp" data-black-and-white="../pictures/kampanj/026-black-and-white.webp" loading="lazy"><p>Kutbock</p></div><figcaption>Kutbock</figcaption></figure><p class="quoted"><span class="segment quoted public">Till utseendet är kutbocken en meterhög fyrbening med brunspräcklig, slät päls. De två konformade hornen blir cirka trettio centimeter långa och mycket vassa. Hanarnas underläpp har med åren en tendens att hänga längre och längre ner, vilket ger dem ett mycket slött och korkat uttryck.<sup class="note-mark" data-pagefind-ignore><a href="#note-1" aria-describedby="note-1">1</a><span class="note-tip" aria-hidden="true">Mutant: Undergångens Arvtagare, s. 30.</span></sup></span></p>
 </div>
 
 
@@ -2981,6 +2983,11 @@
 </ul>
 </div>
 </main>
+<div class="settings" id="settings" popover aria-labelledby="settings-title">
+<button class="close" type="button" popovertarget="settings" popovertargetaction="hide">Stäng</button>
+<h2 id="settings-title">Inställningar</h2>
+<label class="setting"><input type="checkbox" data-setting="colourised" checked><span><strong>Färglagda bilder</strong> Visa en svartvit bilds färglagda version där den har en.</span></label>
+</div>
 </div>
 </body>
 </html>

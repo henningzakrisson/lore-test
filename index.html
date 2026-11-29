@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="fonts/anton/faces.css">
 <link rel="stylesheet" href="fonts/alegreya-sans/faces.css">
 <link rel="stylesheet" href="style.css">
+<script src="settings.js"></script>
 <script type="module" src="search.js"></script>
 <script type="module" src="group.js"></script>
 <script type="module" src="previews.js"></script>
@@ -47,6 +48,7 @@
 <a class="navlink" href="entries.html">≡ A–Ö</a>
 <a class="navlink" href="pictures.html">▣ Bilder</a>
 <a class="navlink" href="maps.html">⌖ Kartor</a>
+<button class="navlink settings-button" type="button" popovertarget="settings" hidden>⚙ Inställningar</button>
 <div class="group-by" hidden>
 <label for="group-by">Gruppera efter</label>
 <select id="group-by">
@@ -2793,13 +2795,13 @@
 </div>
 </header>
 <ul class="tiles">
-<li><a class="tile pictured" href="Platser/index.html"><img src="pictures/kampanj/005.webp" alt="" loading="lazy"><span><strong>196</strong> Platser</span></a></li>
-<li><a class="tile pictured" href="Personer/index.html"><img src="pictures/nordholmia/011.webp" alt="" loading="lazy"><span><strong>86</strong> Personer</span></a></li>
-<li><a class="tile pictured" href="Grupper/index.html"><img src="pictures/hindenburg/012.webp" alt="" loading="lazy"><span><strong>54</strong> Grupper</span></a></li>
-<li><a class="tile pictured" href="Varelser/index.html"><img src="pictures/kampanj/029.webp" alt="" loading="lazy"><span><strong>25</strong> Varelser</span></a></li>
-<li><a class="tile pictured" href="F%C3%B6rem%C3%A5l/index.html"><img src="pictures/kampanj/009.webp" alt="" loading="lazy"><span><strong>11</strong> Föremål</span></a></li>
-<li><a class="tile pictured" href="H%C3%A4ndelser/index.html"><img src="pictures/kampanj/024.webp" alt="" loading="lazy"><span><strong>9</strong> Händelser</span></a></li>
-<li><a class="tile pictured" href="maps.html"><img src="pictures/hindenburg_karta/006.webp" alt="" loading="lazy"><span><strong>7</strong> Kartor</span></a></li>
+<li><a class="tile pictured" href="Platser/index.html"><img src="pictures/kampanj/005.webp" alt="" data-provenance="original-art" data-colour="pictures/kampanj/005.webp" data-black-and-white="pictures/kampanj/005-black-and-white.webp" loading="lazy"><span><strong>196</strong> Platser</span></a></li>
+<li><a class="tile pictured" href="Personer/index.html"><img src="pictures/nordholmia/011.webp" alt="" data-provenance="original-art" data-colour="pictures/nordholmia/011.webp" data-black-and-white="pictures/nordholmia/011-black-and-white.webp" loading="lazy"><span><strong>86</strong> Personer</span></a></li>
+<li><a class="tile pictured" href="Grupper/index.html"><img src="pictures/pyrisamfundets_kejsarlangd_002/001.webp" alt="" data-provenance="original-art" data-colour="pictures/pyrisamfundets_kejsarlangd_002/001.webp" data-black-and-white="pictures/pyrisamfundets_kejsarlangd_002/001-black-and-white.webp" loading="lazy"><span><strong>54</strong> Grupper</span></a></li>
+<li><a class="tile pictured" href="Varelser/index.html"><img src="pictures/kampanj/029.webp" alt="" data-provenance="original-art" data-colour="pictures/kampanj/029.webp" data-black-and-white="pictures/kampanj/029-black-and-white.webp" loading="lazy"><span><strong>25</strong> Varelser</span></a></li>
+<li><a class="tile pictured" href="F%C3%B6rem%C3%A5l/index.html"><img src="pictures/kampanj/009.webp" alt="" data-provenance="original-art" loading="lazy"><span><strong>11</strong> Föremål</span></a></li>
+<li><a class="tile pictured" href="H%C3%A4ndelser/index.html"><img src="pictures/kampanj/024.webp" alt="" data-provenance="original-art" data-colour="pictures/kampanj/024.webp" data-black-and-white="pictures/kampanj/024-black-and-white.webp" loading="lazy"><span><strong>9</strong> Händelser</span></a></li>
+<li><a class="tile pictured" href="maps.html"><img src="pictures/hindenburg_karta/006.webp" alt="" data-provenance="original-art" loading="lazy"><span><strong>7</strong> Kartor</span></a></li>
 </ul>
 <section class="box start-chapters">
 <h2>Kampanjen hittills <a class="more" href="Spelm%C3%B6ten/index.html">Alla spelmöten →</a></h2>
@@ -2832,11 +2834,11 @@
 </section>
 <div class="band"><section class="box start-featured">
 <h2>Utvald artikel</h2>
-<a class="featured-picture" href="Platser/fabriksomr%C3%A5det.html"><img src="pictures/hindenburg/004.webp" alt="" loading="lazy"></a>
+<a class="featured-picture" href="Platser/n%C3%B6dg%C3%B6talandet.html"><img src="pictures/nordholmia/012.webp" alt="" data-provenance="original-art" data-colour="pictures/nordholmia/012.webp" data-black-and-white="pictures/nordholmia/012-black-and-white.webp" loading="lazy"></a>
 <div class="featured-text">
-<h3><a href="Platser/fabriksomr%C3%A5det.html">Fabriksområdet</a></h3>
-<p class="featured-type">Plats · Stadsdel</p>
-<p class="featured-opening">Fabriksområdet är en sotig och illaluktande stadsdel i Hindenburg, där det trängs manufakturer som tillverkar textilier, jordbruksredskap, matvaror, tegel, möbler och mycket annat. Arbetarna från Hundängen och Kopparberget jobbar här för en lön som inte räcker till mycket mer än mat och uppehälle. …</p>
+<h3><a href="Platser/n%C3%B6dg%C3%B6talandet.html">Nödgötalandet</a></h3>
+<p class="featured-type">Plats · Region</p>
+<p class="featured-opening">Nödgötalandet är ett område i Pyrisamfundet mellan de stora skogarna och bergen i väster, inkluderande Domsjöbotten och trakterna kring huvudorten Nordholmia. …</p>
 </div>
 </section>
 <section class="box start-did-you-know">
@@ -2852,17 +2854,22 @@
 </section>
 </div>
 <section class="box start-pictures">
-<h2>Ur bildarkivet <a class="more" href="pictures.html">Alla 56 bilder →</a></h2>
+<h2>Ur bildarkivet <a class="more" href="pictures.html">Alla 59 bilder →</a></h2>
 <div class="mosaic">
-<a class="mosaic-cell placed" href="Platser/kartografkontoret.html" title="Kartografkontoret" style="--row: 1; --column: 1; --rows: 2; --columns: 2"><img src="pictures/hindenburg/010.webp" alt="" loading="lazy"></a>
-<a class="mosaic-cell placed" href="Platser/gryningspalatset.html" title="Gryningspalatset" style="--row: 1; --column: 3; --rows: 1; --columns: 2"><img src="pictures/hindenburg/011.webp" alt="" loading="lazy"></a>
-<a class="mosaic-cell placed" href="Grupper/peckwickklubben.html" title="Peckwickklubben" style="--row: 1; --column: 5; --rows: 2; --columns: 1"><img src="pictures/hindenburg/012.webp" alt="" loading="lazy"></a>
-<a class="mosaic-cell placed" href="Personer/dizzi-mannerbult.html" title="Dizzi Mannerbult" style="--row: 2; --column: 3; --rows: 1; --columns: 1"><img src="pictures/hindenburg/013.webp" alt="" loading="lazy"></a>
-<a class="mosaic-cell placed" href="Varelser/ekoxe.html" title="Ekoxe" style="--row: 1; --column: 6; --rows: 2; --columns: 1"><img src="pictures/hindenburg/014.webp" alt="" loading="lazy"></a>
-<a class="mosaic-cell placed" href="Personer/cilia-adderton.html" title="Cilia Adderton" style="--row: 2; --column: 4; --rows: 1; --columns: 1"><img src="pictures/hindenburg/015.webp" alt="" loading="lazy"></a>
+<a class="mosaic-cell placed" href="Personer/dizzi-mannerbult.html" title="Dizzi Mannerbult" style="--row: 1; --column: 1; --rows: 2; --columns: 2"><img src="pictures/hindenburg/013.webp" alt="" data-provenance="original-art" data-colour="pictures/hindenburg/013.webp" data-black-and-white="pictures/hindenburg/013-black-and-white.webp" loading="lazy"></a>
+<a class="mosaic-cell placed" href="Varelser/ekoxe.html" title="Ekoxe" style="--row: 1; --column: 3; --rows: 2; --columns: 1"><img src="pictures/hindenburg/014.webp" alt="" data-provenance="original-art" data-colour="pictures/hindenburg/014.webp" data-black-and-white="pictures/hindenburg/014-black-and-white.webp" loading="lazy"></a>
+<a class="mosaic-cell placed" href="Personer/cilia-adderton.html" title="Cilia Adderton" style="--row: 1; --column: 4; --rows: 2; --columns: 1"><img src="pictures/hindenburg/015.webp" alt="" data-provenance="original-art" data-colour="pictures/hindenburg/015.webp" data-black-and-white="pictures/hindenburg/015-black-and-white.webp" loading="lazy"></a>
+<a class="mosaic-cell placed" href="Platser/r-bajter.html" title="R-bajter" style="--row: 1; --column: 5; --rows: 2; --columns: 1"><img src="pictures/kampanj/003.webp" alt="" data-provenance="original-art" data-colour="pictures/kampanj/003.webp" data-black-and-white="pictures/kampanj/003-black-and-white.webp" loading="lazy"></a>
+<a class="mosaic-cell placed" href="Platser/fabriksomr%C3%A5det.html" title="Nattskiftet vid brännugn fyra." style="--row: 1; --column: 6; --rows: 1; --columns: 1"><img src="pictures/kampanj/004.webp" alt="Nattskiftet vid brännugn fyra." data-provenance="original-art" data-colour="pictures/kampanj/004.webp" data-black-and-white="pictures/kampanj/004-black-and-white.webp" loading="lazy"></a>
+<a class="mosaic-cell placed" href="Platser/hindenburg.html" title="Vita Liljans Redskap" style="--row: 2; --column: 6; --rows: 1; --columns: 1"><img src="pictures/kampanj/005.webp" alt="Vita Liljans Redskap" data-provenance="original-art" data-colour="pictures/kampanj/005.webp" data-black-and-white="pictures/kampanj/005-black-and-white.webp" loading="lazy"></a>
 </div>
 </section>
 </main>
+<div class="settings" id="settings" popover aria-labelledby="settings-title">
+<button class="close" type="button" popovertarget="settings" popovertargetaction="hide">Stäng</button>
+<h2 id="settings-title">Inställningar</h2>
+<label class="setting"><input type="checkbox" data-setting="colourised" checked><span><strong>Färglagda bilder</strong> Visa en svartvit bilds färglagda version där den har en.</span></label>
+</div>
 </div>
 </body>
 </html>

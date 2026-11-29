@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="../fonts/anton/faces.css">
 <link rel="stylesheet" href="../fonts/alegreya-sans/faces.css">
 <link rel="stylesheet" href="../style.css">
+<script src="../settings.js"></script>
 <script type="module" src="../search.js"></script>
 <script type="module" src="../group.js"></script>
 <script type="module" src="../previews.js"></script>
@@ -49,6 +50,7 @@
 <a class="navlink" href="../pictures.html">▣ Bilder</a>
 <a class="navlink" href="../maps.html">⌖ Kartor</a>
 <a class="navlink" href="../changes.html">✎ Ändringar</a>
+<button class="navlink settings-button" type="button" popovertarget="settings" hidden>⚙ Inställningar</button>
 <div class="group-by" hidden>
 <label for="group-by">Gruppera efter</label>
 <select id="group-by">
@@ -2945,7 +2947,7 @@
 </div>
 <p class="description" data-pagefind-meta="description">Genomfartsgata som delar Hindenburg mellan rika och fattiga kvarter</p>
 <div class="body">
-<figure class="picture lead map-picture"><a class="map-link" href="../maps/hindenburg_karta-006.html"><div class="map" style="--at:44.0% 18.0%"><img src="../pictures/hindenburg_karta/006.webp" alt="Maximiliangatan" loading="lazy"><span class="point locator" style="left:44.0%;top:18.0%" aria-hidden="true"><span class="locator-tag">Maximiliangatan</span></span></div></a><figcaption>Maximiliangatans läge i Hindenburg</figcaption></figure>
+<figure class="picture lead map-picture"><a class="map-link" href="../maps/hindenburg_karta-006.html"><div class="map" style="--at:44.0% 18.0%"><img src="../pictures/hindenburg_karta/006.webp" alt="Maximiliangatan" data-provenance="original-art" loading="lazy"><span class="point locator" style="left:44.0%;top:18.0%" aria-hidden="true"><span class="locator-tag">Maximiliangatan</span></span></div></a><figcaption>Maximiliangatans läge i Hindenburg</figcaption></figure>
 <p class="generated"><span class="segment generated public"><strong>Maximiliangatan</strong> är en gata som skär genom hela <a href="../Platser/hindenburg.html" data-description="Pyrisamfundets huvudstad, belägen vid Malsjöns norra strand">Hindenburg</a> och berör alla stadsdelar utom <a href="../Platser/garnisonen.html" data-description="Hindenburgs militäranläggning och högkvarter för rikets förband">Garnisonen</a>, och den korsar Kejsar Ottos esplanad drygt två hundra meter ovanför vattenlinjen. Det sägs att tanken var att invånarna skulle beblanda sig längs gatan, men den har snarast blivit en vattendelare mellan de finare områdena i norr och de nedgångna kvarteren längs strandkanten där mutanterna tränger ihop sig med de sjuka och de gamla. Längs gatan ligger bland annat häktet 37:an, <a href="../Platser/alo-veras-sm%C3%B6rg%C3%A5sbod.html" data-description="Smörgåsbod vid Himmelska torget på Kopparberget, känd för sina såser">Alo Veras Smörgåsbod</a> vid <a href="../Platser/himmelska-torget.html" data-description="Torg med billig handel, omgivet av pensionat och smörgåsbod">Himmelska torget</a> och administrationens rekryteringskontor.<sup class="note-mark" data-pagefind-ignore><a href="#note-1" aria-describedby="note-1">1</a><span class="note-tip" aria-hidden="true">Hindenburg: Min älskade, s. 8–9, 13, 24; Mutant: Undergångens Arvtagare, s. 12.</span></sup></span></p>
 </div>
 
@@ -2973,6 +2975,11 @@
 </ul>
 </div>
 </main>
+<div class="settings" id="settings" popover aria-labelledby="settings-title">
+<button class="close" type="button" popovertarget="settings" popovertargetaction="hide">Stäng</button>
+<h2 id="settings-title">Inställningar</h2>
+<label class="setting"><input type="checkbox" data-setting="colourised" checked><span><strong>Färglagda bilder</strong> Visa en svartvit bilds färglagda version där den har en.</span></label>
+</div>
 </div>
 </body>
 </html>

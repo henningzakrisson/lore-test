@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="../fonts/anton/faces.css">
 <link rel="stylesheet" href="../fonts/alegreya-sans/faces.css">
 <link rel="stylesheet" href="../style.css">
+<script src="../settings.js"></script>
 <script type="module" src="../search.js"></script>
 <script type="module" src="../group.js"></script>
 <script type="module" src="../previews.js"></script>
@@ -49,6 +50,7 @@
 <a class="navlink" href="../pictures.html">▣ Bilder</a>
 <a class="navlink" href="../maps.html">⌖ Kartor</a>
 <a class="navlink" href="../changes.html">✎ Ändringar</a>
+<button class="navlink settings-button" type="button" popovertarget="settings" hidden>⚙ Inställningar</button>
 <div class="group-by" hidden>
 <label for="group-by">Gruppera efter</label>
 <select id="group-by">
@@ -2960,7 +2962,7 @@
 </details>
 </nav>
 <h2 id="Utseende" class="generated">Utseende</h2>
-<figure class="picture thumb gm"><button class="zoom" type="button" popovertarget="zoom-pictures-ahlbograd-005-webp"><img src="../pictures/ahlbograd/005.webp" alt="Tritoner" loading="lazy"></button><div class="zoomed" id="zoom-pictures-ahlbograd-005-webp" popover><button class="close" type="button" popovertarget="zoom-pictures-ahlbograd-005-webp" popovertargetaction="hide" autofocus>Stäng</button><img src="../pictures/ahlbograd/005.webp" alt="Tritoner" loading="lazy"></div></figure><p class="quoted"><span class="segment quoted public">Tritonerna saknar släktskap med de androgyna amfibier som lever i vissa insjöar. De är mer mänskliga i bemärkelsen att de föds med ett kön (till skillnad från amfibierna som är könsväxlare). De saknar behåring men har tunna fiskfjäll över hela kroppen. De har stora ögon och simhud mellan tårna. Deras hud är tjock och skyddar väl mot kyla men trots det brukar de ibland bära enkla klädesplagg, i synnerhet om de vet med sig att de kan stöta på landfolk.<sup class="note-mark" data-pagefind-ignore><a href="#note-1" aria-describedby="note-1">1</a><span class="note-tip" aria-hidden="true">ahlbograd.pdf, s. 11.</span></sup></span></p>
+<figure class="picture thumb gm"><button class="zoom" type="button" popovertarget="zoom-pictures-ahlbograd-005-webp"><img src="../pictures/ahlbograd/005.webp" alt="Tritoner" data-provenance="original-art" data-colour="../pictures/ahlbograd/005.webp" data-black-and-white="../pictures/ahlbograd/005-black-and-white.webp" loading="lazy"></button><div class="zoomed" id="zoom-pictures-ahlbograd-005-webp" popover><button class="close" type="button" popovertarget="zoom-pictures-ahlbograd-005-webp" popovertargetaction="hide" autofocus>Stäng</button><img src="../pictures/ahlbograd/005.webp" alt="Tritoner" data-provenance="original-art" data-colour="../pictures/ahlbograd/005.webp" data-black-and-white="../pictures/ahlbograd/005-black-and-white.webp" loading="lazy"></div></figure><p class="quoted"><span class="segment quoted public">Tritonerna saknar släktskap med de androgyna amfibier som lever i vissa insjöar. De är mer mänskliga i bemärkelsen att de föds med ett kön (till skillnad från amfibierna som är könsväxlare). De saknar behåring men har tunna fiskfjäll över hela kroppen. De har stora ögon och simhud mellan tårna. Deras hud är tjock och skyddar väl mot kyla men trots det brukar de ibland bära enkla klädesplagg, i synnerhet om de vet med sig att de kan stöta på landfolk.<sup class="note-mark" data-pagefind-ignore><a href="#note-1" aria-describedby="note-1">1</a><span class="note-tip" aria-hidden="true">ahlbograd.pdf, s. 11.</span></sup></span></p>
 <h2 id="Beteende" class="generated">Beteende</h2>
 <p class="quoted"><span class="segment quoted public">Tritonerna kommunicerar genom ett avancerat teckenspråk där både fingrar, simhud och händer används för att forma meningarna. De använder även teckenspråket på land men det finns tritoner som även lärt sig tala skandi hjälpligt.</span> <span class="segment quoted public">Tritonerna kan se i mörket och vuxna tritoner har även utvecklat en sorts ekolod som används vid jakt.</span> <span class="segment quoted public">Tritonerna är goda simmare och kan förflytta sig snabbt under vatten.<sup class="note-mark" data-pagefind-ignore><a href="#note-1" aria-describedby="note-1">1</a><span class="note-tip" aria-hidden="true">ahlbograd.pdf, s. 11.</span></sup></span></p>
 <h2 id="Tritoner-och-landbor" class="generated">Tritoner och landbor</h2>
@@ -2991,6 +2993,11 @@
 </ul>
 </div>
 </main>
+<div class="settings" id="settings" popover aria-labelledby="settings-title">
+<button class="close" type="button" popovertarget="settings" popovertargetaction="hide">Stäng</button>
+<h2 id="settings-title">Inställningar</h2>
+<label class="setting"><input type="checkbox" data-setting="colourised" checked><span><strong>Färglagda bilder</strong> Visa en svartvit bilds färglagda version där den har en.</span></label>
+</div>
 </div>
 </body>
 </html>

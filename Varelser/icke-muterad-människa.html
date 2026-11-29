@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="../fonts/anton/faces.css">
 <link rel="stylesheet" href="../fonts/alegreya-sans/faces.css">
 <link rel="stylesheet" href="../style.css">
+<script src="../settings.js"></script>
 <script type="module" src="../search.js"></script>
 <script type="module" src="../group.js"></script>
 <script type="module" src="../previews.js"></script>
@@ -48,6 +49,7 @@
 <a class="navlink" href="../entries.html">≡ A–Ö</a>
 <a class="navlink" href="../pictures.html">▣ Bilder</a>
 <a class="navlink" href="../maps.html">⌖ Kartor</a>
+<button class="navlink settings-button" type="button" popovertarget="settings" hidden>⚙ Inställningar</button>
 <div class="group-by" hidden>
 <label for="group-by">Gruppera efter</label>
 <select id="group-by">
@@ -2815,7 +2817,7 @@
 <a class="show-in-graph" href="../graph.html#icke-muterad-m%C3%A4nniska">◎ Visa i grafen</a>
 </div>
 <dl class="connections" data-pagefind-ignore>
-<div><dt>Slag av</dt><dd><a href="../Personer/sl%C3%A5b%C3%A5dan-ruddi.html" data-description="Före detta småbrottsling och stillsam fribyggare i Fribyggarbyn">Slåbådan Ruddi</a></dd></div>
+<div><dt>Individer</dt><dd><a href="../Personer/sl%C3%A5b%C3%A5dan-ruddi.html" data-description="Före detta småbrottsling och stillsam fribyggare i Fribyggarbyn">Slåbådan Ruddi</a></dd></div>
 <div><dt>Nämns i</dt><dd><a href="../Varelser/terrorrobot-modell-v%C3%A4ktare.html" data-description="Vanlig vaktrobot som bevakar bunkrar i de pyriska zonerna">Terrorrobot modell Väktare</a>, <a href="../Platser/tusskk.html" data-description="Krigarby i Mustens öga, känd för sina slavtåg">Tusskk</a>, <a href="../Platser/%C3%A5hlbograd.html" data-description="Stadsstat vid Österhavets strand, styrd av en drottning">Åhlbograd</a></dd></div>
 </dl>
 <ol class="notes" aria-label="Noter" data-pagefind-ignore>
@@ -2823,6 +2825,11 @@
 <li id="note-2">den_vrange.pdf; <a href="../K%C3%A4llor/vault-master-2026-11-27T234647Z.html">Vault master, 2026-11-27 23:46 UTC</a>.</li>
 </ol>
 </main>
+<div class="settings" id="settings" popover aria-labelledby="settings-title">
+<button class="close" type="button" popovertarget="settings" popovertargetaction="hide">Stäng</button>
+<h2 id="settings-title">Inställningar</h2>
+<label class="setting"><input type="checkbox" data-setting="colourised" checked><span><strong>Färglagda bilder</strong> Visa en svartvit bilds färglagda version där den har en.</span></label>
+</div>
 </div>
 </body>
 </html>

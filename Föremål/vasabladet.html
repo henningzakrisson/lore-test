@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="../fonts/anton/faces.css">
 <link rel="stylesheet" href="../fonts/alegreya-sans/faces.css">
 <link rel="stylesheet" href="../style.css">
+<script src="../settings.js"></script>
 <script type="module" src="../search.js"></script>
 <script type="module" src="../group.js"></script>
 <script type="module" src="../previews.js"></script>
@@ -48,6 +49,7 @@
 <a class="navlink" href="../entries.html">≡ A–Ö</a>
 <a class="navlink" href="../pictures.html">▣ Bilder</a>
 <a class="navlink" href="../maps.html">⌖ Kartor</a>
+<button class="navlink settings-button" type="button" popovertarget="settings" hidden>⚙ Inställningar</button>
 <div class="group-by" hidden>
 <label for="group-by">Gruppera efter</label>
 <select id="group-by">
@@ -2805,7 +2807,7 @@
 <p class="description" data-pagefind-meta="description">Väggtidning i Vasa, publicerad i tidningsskåp runt om i staden</p>
 <div class="body">
 <aside class="infobox" data-pagefind-ignore>
-<div class="infobox-head">Vasabladet</div><figure class="infobox-picture map-picture"><a class="map-link" href="../maps/vasa-004.html"><div class="map" style="--at:68.0% 63.6%"><img src="../pictures/vasa/004.webp" alt="Vasabladet" loading="lazy"><span class="point locator tag-start" style="left:68.0%;top:63.6%" aria-hidden="true"><span class="locator-tag">Vasabladet</span></span></div></a><figcaption>Vasabladets läge i Vasa</figcaption></figure><table>
+<div class="infobox-head">Vasabladet</div><figure class="infobox-picture map-picture"><a class="map-link" href="../maps/vasa-004.html"><div class="map" style="--at:68.0% 63.6%"><img src="../pictures/vasa/004.webp" alt="Vasabladet" data-provenance="original-art" loading="lazy"><span class="point locator tag-start" style="left:68.0%;top:63.6%" aria-hidden="true"><span class="locator-tag">Vasabladet</span></span></div></a><figcaption>Vasabladets läge i Vasa</figcaption></figure><table>
 <tr><th>Typ</th><td>nyhetsblad</td></tr>
 <tr><th>Finns i</th><td><a href="../Platser/vasa.html" data-description="Plats på östra sidan av Österhavet, där stål är valuta">Vasa</a><sup class="note-mark" data-pagefind-ignore><a href="#note-1" aria-describedby="note-1">1</a><span class="note-tip" aria-hidden="true">Vasa, s. 3.</span></sup></td></tr>
 </table>
@@ -2828,6 +2830,11 @@
 <li id="note-1"><a href="../K%C3%A4llor/vasa.html">Vasa</a>, s. 3.</li>
 </ol>
 </main>
+<div class="settings" id="settings" popover aria-labelledby="settings-title">
+<button class="close" type="button" popovertarget="settings" popovertargetaction="hide">Stäng</button>
+<h2 id="settings-title">Inställningar</h2>
+<label class="setting"><input type="checkbox" data-setting="colourised" checked><span><strong>Färglagda bilder</strong> Visa en svartvit bilds färglagda version där den har en.</span></label>
+</div>
 </div>
 </body>
 </html>

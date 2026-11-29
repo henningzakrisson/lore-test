@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="../fonts/anton/faces.css">
 <link rel="stylesheet" href="../fonts/alegreya-sans/faces.css">
 <link rel="stylesheet" href="../style.css">
+<script src="../settings.js"></script>
 <script type="module" src="../search.js"></script>
 <script type="module" src="../group.js"></script>
 <script type="module" src="../previews.js"></script>
@@ -48,6 +49,7 @@
 <a class="navlink" href="../entries.html">≡ A–Ö</a>
 <a class="navlink" href="../pictures.html">▣ Bilder</a>
 <a class="navlink" href="../maps.html">⌖ Kartor</a>
+<button class="navlink settings-button" type="button" popovertarget="settings" hidden>⚙ Inställningar</button>
 <div class="group-by" hidden>
 <label for="group-by">Gruppera efter</label>
 <select id="group-by">
@@ -2805,7 +2807,7 @@
 <p class="description" data-pagefind-meta="description">Hav vid Pyrisamfundet, dit Malsjön mynnar ut</p>
 <div class="body">
 <aside class="infobox" data-pagefind-ignore>
-<div class="infobox-head">Österhavet</div><figure class="infobox-picture map-picture"><a class="map-link" href="../maps/kampanj-001.html"><div class="map" style="--at:77.4% 44.6%"><img src="../pictures/kampanj/001.webp" alt="Max fon Maadmans karta över Pyrisamfundet" loading="lazy"><span class="point locator tag-start" style="left:77.4%;top:44.6%" aria-hidden="true"><span class="locator-tag">Österhavet</span></span></div></a><figcaption>Österhavets läge i Pyrisamfundet</figcaption></figure><table>
+<div class="infobox-head">Österhavet</div><figure class="infobox-picture map-picture"><a class="map-link" href="../maps/kampanj-001.html"><div class="map" style="--at:77.4% 44.6%"><img src="../pictures/kampanj/001.webp" alt="Max fon Maadmans karta över Pyrisamfundet" data-provenance="original-art" loading="lazy"><span class="point locator tag-start" style="left:77.4%;top:44.6%" aria-hidden="true"><span class="locator-tag">Österhavet</span></span></div></a><figcaption>Österhavets läge i Pyrisamfundet</figcaption></figure><table>
 <tr><th>Typ</th><td>hav</td></tr>
 </table>
 </aside>
@@ -2817,7 +2819,9 @@
 
 
 
-
+<section class="pictures"><h2>Bilder</h2>
+<figure class="picture"><button class="zoom" type="button" popovertarget="zoom-pictures-kampanj_017-001-webp"><img src="../pictures/kampanj_017/001.webp" alt="Österhavet" data-provenance="original-art" data-colour="../pictures/kampanj_017/001.webp" data-black-and-white="../pictures/kampanj_017/001-black-and-white.webp" loading="lazy"></button><div class="zoomed" id="zoom-pictures-kampanj_017-001-webp" popover><button class="close" type="button" popovertarget="zoom-pictures-kampanj_017-001-webp" popovertargetaction="hide" autofocus>Stäng</button><img src="../pictures/kampanj_017/001.webp" alt="Österhavet" data-provenance="original-art" data-colour="../pictures/kampanj_017/001.webp" data-black-and-white="../pictures/kampanj_017/001-black-and-white.webp" loading="lazy"></div></figure>
+</section>
 <div class="connections-top" data-pagefind-ignore>
 <h2 class="connections-heading">Kopplingar</h2>
 <a class="show-in-graph" href="../graph.html#%C3%B6sterhavet">◎ Visa i grafen</a>
@@ -2835,6 +2839,11 @@
 <li id="note-5"><a href="../K%C3%A4llor/ume.html">ume.pdf</a>, s. 2.</li>
 </ol>
 </main>
+<div class="settings" id="settings" popover aria-labelledby="settings-title">
+<button class="close" type="button" popovertarget="settings" popovertargetaction="hide">Stäng</button>
+<h2 id="settings-title">Inställningar</h2>
+<label class="setting"><input type="checkbox" data-setting="colourised" checked><span><strong>Färglagda bilder</strong> Visa en svartvit bilds färglagda version där den har en.</span></label>
+</div>
 </div>
 </body>
 </html>

@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="../fonts/anton/faces.css">
 <link rel="stylesheet" href="../fonts/alegreya-sans/faces.css">
 <link rel="stylesheet" href="../style.css">
+<script src="../settings.js"></script>
 <script type="module" src="../search.js"></script>
 <script type="module" src="../group.js"></script>
 <script type="module" src="../previews.js"></script>
@@ -45,6 +46,7 @@
 <a class="navlink" href="../entries.html">≡ A–Ö</a>
 <a class="navlink" href="../pictures.html">▣ Bilder</a>
 <a class="navlink" href="../maps.html">⌖ Kartor</a>
+<button class="navlink settings-button" type="button" popovertarget="settings" hidden>⚙ Inställningar</button>
 <div class="group-by" hidden>
 <label for="group-by">Gruppera efter</label>
 <select id="group-by">
@@ -2801,12 +2803,12 @@
 </div>
 <div class="body">
 <aside class="infobox" data-pagefind-ignore>
-<div class="infobox-head">Vättaträsket</div><figure class="infobox-picture map-picture"><a class="map-link" href="../maps/kampanj-001.html"><div class="map" style="--at:47.6% 41.9%"><img src="../pictures/kampanj/001.webp" alt="Max fon Maadmans karta över Pyrisamfundet" loading="lazy"><span class="point locator" style="left:47.6%;top:41.9%" aria-hidden="true"><span class="locator-tag">Vättaträsket</span></span></div></a><figcaption>Vättaträskets läge i Pyrisamfundet</figcaption></figure><table>
+<div class="infobox-head">Vättaträsket</div><figure class="infobox-picture map-picture"><a class="map-link" href="../maps/kampanj-001.html"><div class="map" style="--at:47.6% 41.9%"><img src="../pictures/kampanj/001.webp" alt="Max fon Maadmans karta över Pyrisamfundet" data-provenance="original-art" loading="lazy"><span class="point locator" style="left:47.6%;top:41.9%" aria-hidden="true"><span class="locator-tag">Vättaträsket</span></span></div></a><figcaption>Vättaträskets läge i Pyrisamfundet</figcaption></figure><table>
 <tr><th>Typ</th><td>träsk</td></tr>
 </table>
 </aside>
 
-<p></p>
+
 </div>
 
 
@@ -2822,6 +2824,11 @@
 <div><dt>Nämns i</dt><dd><a href="../Personer/fabian-skarpr%C3%A4ttare.html" data-description="Kejsare av ätten Skarprättare som förde riket västerut i expansion">Fabian Skarprättare</a>, <a href="../Personer/herbart-skarpr%C3%A4ttare.html" data-description="Kortvarig, resande kejsare av ätten Skarprättare, ikon bland zonfarare och historiografer">Herbart Skarprättare</a>, <a href="../Platser/lilla-pirit.html" data-description="Restaurang vid Kejsartorget med kryddstark piritsk mat">Lilla Pirit</a>, <a href="../Platser/logsta-bro.html" data-description="Jordbruksby på färdrutten mellan Hindenburg och Nordholmia">Logsta Bro</a>, <a href="../Personer/maxeman-tr%C3%B6%C3%B6g.html" data-description="Lakonisk ledare och grundare av IMM-bosättningen Fribyggarbyn">Maxeman Tröög</a>, <a href="../Platser/maxemans-fribyggarby.html" data-description="Fribyggarby utanför Pyriskt inflytande, hotad av Pöschel majnings skrotbrytning">Maxemans fribyggarby</a>, <a href="../Platser/paradisholmen.html" data-description="Varm, frodig och livsfarlig ö mitt i Malsjön">Paradisholmen</a>, <a href="../Platser/pirit.html" data-description="Pyrisk gränsstad mot Frihetens slätter, styrd av gangsterfamiljer">Pirit</a>, <a href="../Platser/pyrisamfundet.html" data-description="Kejsardöme vid Österhavet, styrt av ätten Skarprättare från Hindenburg">Pyrisamfundet</a></dd></div>
 </dl>
 </main>
+<div class="settings" id="settings" popover aria-labelledby="settings-title">
+<button class="close" type="button" popovertarget="settings" popovertargetaction="hide">Stäng</button>
+<h2 id="settings-title">Inställningar</h2>
+<label class="setting"><input type="checkbox" data-setting="colourised" checked><span><strong>Färglagda bilder</strong> Visa en svartvit bilds färglagda version där den har en.</span></label>
+</div>
 </div>
 </body>
 </html>

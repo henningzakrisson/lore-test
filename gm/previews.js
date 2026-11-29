@@ -69,13 +69,24 @@ function picture(path, removed) {
   return image;
 }
 
+// The path of the entry's lead picture as the settings pane's classes on
+// the root ask for it: none for one a model drew while those are hidden,
+// its black-and-white copy while colourised pictures are off.
+function picturePath(data) {
+  const settings = document.documentElement.classList;
+  if (data.provenance === "generated" && settings.contains("hide-model-made")) return "";
+  if (data.blackAndWhite && settings.contains("black-and-white")) return data.blackAndWhite;
+  return data.picture;
+}
+
 // The card's text sits in its own box, below the picture if there is one.
 function build(data, removed) {
   const box = document.createElement("div");
   box.className = data.name ? "page-preview page-preview-name" : `page-preview kind-${data.kind}`;
   box.id = "page-preview";
   box.setAttribute("role", "tooltip");
-  if (data.picture) box.append(picture(data.picture, removed));
+  const path = data.name ? "" : picturePath(data);
+  if (path) box.append(picture(path, removed));
   const text = document.createElement("div");
   text.className = "page-preview-text";
   if (!data.name) text.append(line("page-preview-type", data.type));

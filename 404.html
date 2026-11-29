@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="/lore-test/fonts/anton/faces.css">
 <link rel="stylesheet" href="/lore-test/fonts/alegreya-sans/faces.css">
 <link rel="stylesheet" href="/lore-test/style.css">
+<script src="/lore-test/settings.js"></script>
 <script type="module" src="/lore-test/search.js"></script>
 <script type="module" src="/lore-test/group.js"></script>
 <script type="module" src="/lore-test/previews.js"></script>
@@ -47,6 +48,7 @@
 <a class="navlink" href="/lore-test/entries.html">≡ A–Ö</a>
 <a class="navlink" href="/lore-test/pictures.html">▣ Bilder</a>
 <a class="navlink" href="/lore-test/maps.html">⌖ Kartor</a>
+<button class="navlink settings-button" type="button" popovertarget="settings" hidden>⚙ Inställningar</button>
 <div class="group-by" hidden>
 <label for="group-by">Gruppera efter</label>
 <select id="group-by">
@@ -2788,6 +2790,11 @@
 <p class="description">Sidan kan ha flyttat när dess artikel bytte slag eller namn. Sök efter den, eller börja om.</p>
 <p><a href="/lore-test/index.html">Till startsidan →</a></p>
 </main>
+<div class="settings" id="settings" popover aria-labelledby="settings-title">
+<button class="close" type="button" popovertarget="settings" popovertargetaction="hide">Stäng</button>
+<h2 id="settings-title">Inställningar</h2>
+<label class="setting"><input type="checkbox" data-setting="colourised" checked><span><strong>Färglagda bilder</strong> Visa en svartvit bilds färglagda version där den har en.</span></label>
+</div>
 </div>
 </body>
 </html>

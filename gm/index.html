@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="fonts/anton/faces.css">
 <link rel="stylesheet" href="fonts/alegreya-sans/faces.css">
 <link rel="stylesheet" href="style.css">
+<script src="settings.js"></script>
 <script type="module" src="search.js"></script>
 <script type="module" src="group.js"></script>
 <script type="module" src="previews.js"></script>
@@ -48,6 +49,7 @@
 <a class="navlink" href="pictures.html">▣ Bilder</a>
 <a class="navlink" href="maps.html">⌖ Kartor</a>
 <a class="navlink" href="changes.html">✎ Ändringar</a>
+<button class="navlink settings-button" type="button" popovertarget="settings" hidden>⚙ Inställningar</button>
 <div class="group-by" hidden>
 <label for="group-by">Gruppera efter</label>
 <select id="group-by">
@@ -2922,13 +2924,13 @@
 </div>
 </header>
 <ul class="tiles">
-<li><a class="tile pictured" href="Platser/index.html"><img src="pictures/kampanj/005.webp" alt="" loading="lazy"><span><strong>198</strong> Platser</span></a></li>
-<li><a class="tile pictured" href="Personer/index.html"><img src="pictures/nordholmia/011.webp" alt="" loading="lazy"><span><strong>102</strong> Personer</span></a></li>
-<li><a class="tile pictured" href="Grupper/index.html"><img src="pictures/hindenburg/012.webp" alt="" loading="lazy"><span><strong>55</strong> Grupper</span></a></li>
-<li><a class="tile pictured" href="Varelser/index.html"><img src="pictures/kampanj/029.webp" alt="" loading="lazy"><span><strong>26</strong> Varelser</span></a></li>
-<li><a class="tile pictured" href="F%C3%B6rem%C3%A5l/index.html"><img src="pictures/i_havsfurstens_rike/002.webp" alt="" loading="lazy"><span><strong>12</strong> Föremål</span></a></li>
-<li><a class="tile pictured" href="H%C3%A4ndelser/index.html"><img src="pictures/kampanj/015.webp" alt="" loading="lazy"><span><strong>10</strong> Händelser</span></a></li>
-<li><a class="tile pictured" href="maps.html"><img src="pictures/hindenburg_karta/006.webp" alt="" loading="lazy"><span><strong>7</strong> Kartor</span></a></li>
+<li><a class="tile pictured" href="Platser/index.html"><img src="pictures/kampanj/005.webp" alt="" data-provenance="original-art" data-colour="pictures/kampanj/005.webp" data-black-and-white="pictures/kampanj/005-black-and-white.webp" loading="lazy"><span><strong>198</strong> Platser</span></a></li>
+<li><a class="tile pictured" href="Personer/index.html"><img src="pictures/nordholmia/011.webp" alt="" data-provenance="original-art" data-colour="pictures/nordholmia/011.webp" data-black-and-white="pictures/nordholmia/011-black-and-white.webp" loading="lazy"><span><strong>102</strong> Personer</span></a></li>
+<li><a class="tile pictured" href="Grupper/index.html"><img src="pictures/pyrisamfundets_kejsarlangd_002/001.webp" alt="" data-provenance="original-art" data-colour="pictures/pyrisamfundets_kejsarlangd_002/001.webp" data-black-and-white="pictures/pyrisamfundets_kejsarlangd_002/001-black-and-white.webp" loading="lazy"><span><strong>55</strong> Grupper</span></a></li>
+<li><a class="tile pictured" href="Varelser/index.html"><img src="pictures/kampanj/029.webp" alt="" data-provenance="original-art" data-colour="pictures/kampanj/029.webp" data-black-and-white="pictures/kampanj/029-black-and-white.webp" loading="lazy"><span><strong>26</strong> Varelser</span></a></li>
+<li><a class="tile pictured" href="F%C3%B6rem%C3%A5l/index.html"><img src="pictures/i_havsfurstens_rike/002.webp" alt="" data-provenance="original-art" loading="lazy"><span><strong>12</strong> Föremål</span></a></li>
+<li><a class="tile pictured" href="H%C3%A4ndelser/index.html"><img src="pictures/kampanj/015.webp" alt="" data-provenance="original-art" data-colour="pictures/kampanj/015.webp" data-black-and-white="pictures/kampanj/015-black-and-white.webp" loading="lazy"><span><strong>10</strong> Händelser</span></a></li>
+<li><a class="tile pictured" href="maps.html"><img src="pictures/hindenburg_karta/006.webp" alt="" data-provenance="original-art" loading="lazy"><span><strong>7</strong> Kartor</span></a></li>
 </ul>
 <section class="box start-chapters">
 <h2>Kampanjen hittills <a class="more" href="Spelm%C3%B6ten/index.html">Alla spelmöten →</a></h2>
@@ -2961,11 +2963,11 @@
 </section>
 <div class="band"><section class="box start-featured">
 <h2>Utvald artikel</h2>
-<a class="featured-picture" href="Platser/bunkern.html"><img src="pictures/kampanj/036.webp" alt="Bunkern" loading="lazy"></a>
+<a class="featured-picture" href="Platser/ume.html"><img src="pictures/kampanj/012.webp" alt="" data-provenance="original-art" data-colour="pictures/kampanj/012.webp" data-black-and-white="pictures/kampanj/012-black-and-white.webp" loading="lazy"></a>
 <div class="featured-text">
-<h3><a href="Platser/bunkern.html">Bunkern</a></h3>
-<p class="featured-type">Plats · Krog</p>
-<p class="featured-opening">Bunkern är en beryktad krog i den södra delen av marknadsdistriktet i Hindenburg. Den är en samlingsplats för zonvandrare, äventyrare och skummisar och är känd för vadslagningen kring de muterade zonmonstrens kamper. Bunkern sjuder av liv och konflikter inför och under Bazaren. …</p>
+<h3><a href="Platser/ume.html">Ume</a></h3>
+<p class="featured-type">Plats · Stadsstat</p>
+<p class="featured-opening">Ume är en löst sammanhållen stadsstat vid Umeälvens utlopp, vars invånare länge plågats av interna konflikter mellan ett tiotal våldsbenägna gängbildningar. Sedan några år tillbaka råder dock ett spänt lugn i staden. I stället för att strida försöker gängen samsas i uppbyggandet av ett fungerande samhälle. …</p>
 </div>
 </section>
 <section class="box start-did-you-know">
@@ -2981,18 +2983,22 @@
 </section>
 </div>
 <section class="box start-pictures">
-<h2>Ur bildarkivet <a class="more" href="pictures.html">Alla 72 bilder →</a></h2>
+<h2>Ur bildarkivet <a class="more" href="pictures.html">Alla 74 bilder →</a></h2>
 <div class="mosaic">
-<a class="mosaic-cell placed" href="Platser/musk%C3%B6zonen.html" title="Musközonen" style="--row: 1; --column: 1; --rows: 2; --columns: 2"><img src="pictures/kampanj/042.webp" alt="" loading="lazy"></a>
-<a class="mosaic-cell placed" href="Personer/baronen.html" title="Baronen" style="--row: 1; --column: 3; --rows: 1; --columns: 1"><img src="pictures/nordholmia/002.webp" alt="" loading="lazy"></a>
-<a class="mosaic-cell placed" href="Platser/nordholmia.html" title="Nordholmia" style="--row: 2; --column: 3; --rows: 1; --columns: 2"><img src="pictures/nordholmia/004.webp" alt="" loading="lazy"></a>
-<a class="mosaic-cell placed" href="Platser/blutvid-gr%C3%B6nhanes-k%C3%B6ttgrotta.html" title="Fin spis. På Köttgrottan kan du alltid förvänta dig bästa service." style="--row: 1; --column: 4; --rows: 1; --columns: 1"><img src="pictures/nordholmia/005.webp" alt="Fin spis. På Köttgrottan kan du alltid förvänta dig bästa service." loading="lazy"></a>
-<a class="mosaic-cell placed" href="Grupper/f%C3%B6renade-timmerbolagen.html" title="Förenade timmerbolagen" style="--row: 1; --column: 5; --rows: 1; --columns: 2"><img src="pictures/nordholmia/010.webp" alt="" loading="lazy"></a>
-<a class="mosaic-cell placed" href="Personer/wolfram-bonner.html" title="Borgmästare Bonner i egen hög person." style="--row: 2; --column: 5; --rows: 1; --columns: 1"><img src="pictures/nordholmia/011.webp" alt="Borgmästare Bonner i egen hög person." loading="lazy"></a>
-<a class="mosaic-cell placed" href="Platser/n%C3%B6dg%C3%B6talandet.html" title="Nödgötalandet" style="--row: 2; --column: 6; --rows: 1; --columns: 1"><img src="pictures/nordholmia/012.webp" alt="" loading="lazy"></a>
+<a class="mosaic-cell placed" href="Personer/fridtjuv-berger.html" title="Fridtjuv Berger med en god bok – ”Afton vid Kluck &amp; Fejom”" style="--row: 1; --column: 1; --rows: 2; --columns: 2"><img src="pictures/kampanj/007.webp" alt="Fridtjuv Berger med en god bok – ”Afton vid Kluck &amp; Fejom”" data-provenance="original-art" data-colour="pictures/kampanj/007.webp" data-black-and-white="pictures/kampanj/007-black-and-white.webp" loading="lazy"></a>
+<a class="mosaic-cell placed" href="Platser/pirit.html" title="Pirit" style="--row: 1; --column: 3; --rows: 2; --columns: 1"><img src="pictures/kampanj/008.webp" alt="" data-provenance="original-art" data-colour="pictures/kampanj/008.webp" data-black-and-white="pictures/kampanj/008-black-and-white.webp" loading="lazy"></a>
+<a class="mosaic-cell placed" href="Platser/nordholmia.html" title="Nordholmia" style="--row: 1; --column: 4; --rows: 1; --columns: 1"><img src="pictures/kampanj/009.webp" alt="" data-provenance="original-art" loading="lazy"></a>
+<a class="mosaic-cell placed" href="Platser/musk%C3%B6zonen.html" title="Ville, Valle och Vector-X7 på promenad i de mest välbevarade och strålsjuka delarna av Musközonen." style="--row: 2; --column: 4; --rows: 1; --columns: 2"><img src="pictures/kampanj/010.webp" alt="Ville, Valle och Vector-X7 på promenad i de mest välbevarade och strålsjuka delarna av Musközonen." data-provenance="original-art" data-colour="pictures/kampanj/010.webp" data-black-and-white="pictures/kampanj/010-black-and-white.webp" loading="lazy"></a>
+<a class="mosaic-cell placed" href="Platser/logsta-bro.html" title="Logsta Bro" style="--row: 1; --column: 5; --rows: 1; --columns: 2"><img src="pictures/kampanj/011.webp" alt="" data-provenance="original-art" data-colour="pictures/kampanj/011.webp" data-black-and-white="pictures/kampanj/011-black-and-white.webp" loading="lazy"></a>
+<a class="mosaic-cell placed" href="Platser/pyrisamfundet.html" title="Pyrisamfundet" style="--row: 2; --column: 6; --rows: 1; --columns: 1"><img src="pictures/kampanj/013.webp" alt="" data-provenance="original-art" data-colour="pictures/kampanj/013.webp" data-black-and-white="pictures/kampanj/013-black-and-white.webp" loading="lazy"></a>
 </div>
 </section>
 </main>
+<div class="settings" id="settings" popover aria-labelledby="settings-title">
+<button class="close" type="button" popovertarget="settings" popovertargetaction="hide">Stäng</button>
+<h2 id="settings-title">Inställningar</h2>
+<label class="setting"><input type="checkbox" data-setting="colourised" checked><span><strong>Färglagda bilder</strong> Visa en svartvit bilds färglagda version där den har en.</span></label>
+</div>
 </div>
 </body>
 </html>

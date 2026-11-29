@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="../fonts/anton/faces.css">
 <link rel="stylesheet" href="../fonts/alegreya-sans/faces.css">
 <link rel="stylesheet" href="../style.css">
+<script src="../settings.js"></script>
 <script type="module" src="../search.js"></script>
 <script type="module" src="../group.js"></script>
 <script type="module" src="../previews.js"></script>
@@ -49,6 +50,7 @@
 <a class="navlink" href="../pictures.html">▣ Bilder</a>
 <a class="navlink" href="../maps.html">⌖ Kartor</a>
 <a class="navlink" href="../changes.html">✎ Ändringar</a>
+<button class="navlink settings-button" type="button" popovertarget="settings" hidden>⚙ Inställningar</button>
 <div class="group-by" hidden>
 <label for="group-by">Gruppera efter</label>
 <select id="group-by">
@@ -2944,7 +2946,7 @@
 <p class="description" data-pagefind-meta="description">Skärgårdsmutanternas ambassadör i Åhlbograd</p>
 <div class="body">
 <aside class="infobox" data-pagefind-ignore>
-<div class="infobox-head">Vilda Lara</div><figure class="infobox-picture map-picture"><a class="map-link" href="../maps/ahlbograd-001.html"><div class="map" style="--at:25.0% 40.0%"><img src="../pictures/ahlbograd/001.webp" alt="Åhlbograd" loading="lazy"><span class="point locator" style="left:25.0%;top:40.0%" aria-hidden="true"><span class="locator-tag">Vilda Lara</span></span></div></a><figcaption>Vilda Laras läge i Åhlbograd</figcaption></figure><table>
+<div class="infobox-head">Vilda Lara</div><figure class="infobox-picture map-picture"><a class="map-link" href="../maps/ahlbograd-001.html"><div class="map" style="--at:25.0% 40.0%"><img src="../pictures/ahlbograd/001.webp" alt="Åhlbograd" data-provenance="original-art" loading="lazy"><span class="point locator" style="left:25.0%;top:40.0%" aria-hidden="true"><span class="locator-tag">Vilda Lara</span></span></div></a><figcaption>Vilda Laras läge i Åhlbograd</figcaption></figure><table>
 <tr><th>Roll</th><td><span class="segment quoted public">ambassadör<sup class="note-mark" data-pagefind-ignore><a href="#note-1" aria-describedby="note-1">1</a><span class="note-tip" aria-hidden="true">ahlbograd.pdf, s. 7.</span></sup></span></td></tr>
 <tr><th>Bor i</th><td><a href="../Platser/%C3%A5hlbograd.html" data-description="Stadsstat vid Österhavets strand, styrd av en drottning">Åhlbograd</a><sup class="note-mark" data-pagefind-ignore><a href="#note-1" aria-describedby="note-1">1</a><span class="note-tip" aria-hidden="true">ahlbograd.pdf, s. 7.</span></sup></td></tr>
 <tr><th>Tillhör</th><td><span class="segment quoted public">skärgårdsmutanterna<sup class="note-mark" data-pagefind-ignore><a href="#note-1" aria-describedby="note-1">1</a><span class="note-tip" aria-hidden="true">ahlbograd.pdf, s. 7.</span></sup></span></td></tr>
@@ -2977,6 +2979,11 @@
 </ul>
 </div>
 </main>
+<div class="settings" id="settings" popover aria-labelledby="settings-title">
+<button class="close" type="button" popovertarget="settings" popovertargetaction="hide">Stäng</button>
+<h2 id="settings-title">Inställningar</h2>
+<label class="setting"><input type="checkbox" data-setting="colourised" checked><span><strong>Färglagda bilder</strong> Visa en svartvit bilds färglagda version där den har en.</span></label>
+</div>
 </div>
 </body>
 </html>

@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="fonts/anton/faces.css">
 <link rel="stylesheet" href="fonts/alegreya-sans/faces.css">
 <link rel="stylesheet" href="style.css">
+<script src="settings.js"></script>
 <script type="module" src="search.js"></script>
 <script type="module" src="group.js"></script>
 <script type="module" src="previews.js"></script>
@@ -48,6 +49,7 @@
 <a class="navlink" href="pictures.html">▣ Bilder</a>
 <a class="navlink" href="maps.html">⌖ Kartor</a>
 <a class="navlink on" href="changes.html">✎ Ändringar</a>
+<button class="navlink settings-button" type="button" popovertarget="settings" hidden>⚙ Inställningar</button>
 <div class="group-by" hidden>
 <label for="group-by">Gruppera efter</label>
 <select id="group-by">
@@ -2919,6 +2921,19 @@
 <section>
 <h2 id="day-2026-11-28">28 november 2026</h2>
 <ul>
+<li>Ändrade bilderna i 4 artiklar.</li>
+<li>Lade till bilden kampanj_017.png.</li>
+<li>Lade till bilden kampanj_021.png.</li>
+<li>Lade till bilden pyrisamfundets_kejsarlangd_002.png.</li>
+<li>Lade till bilden vasa_003.png.</li>
+<li>Utelämnade 2 bilder ur kampanj.pdf.</li>
+<li>Utelämnade 1 bild ur pyrisamfundets_kejsarlangd.pdf.</li>
+<li>Utelämnade 1 bild ur vasa.pdf.</li>
+<li>Ändrade bilderna i 4 artiklar.</li>
+<li>Lade till bilden ahlbograd_p005.png.</li>
+<li>Lade till bilden kampanj_042_044.png.</li>
+<li>Lade till bilden vasa_p007.png.</li>
+<li>Utelämnade 2 bilder ur kampanj.pdf.</li>
 <li><a href="Personer/amend-baard.html" data-description="Överväxel i Vasa som funderar över stålsystemets lämplighet">Amend Baard</a>: den ende i Vasa med tillgång till växelboken, den hemliga förteckningen över all handel</li>
 <li><a href="Platser/arbetsl%C3%A4ger-23.html" data-description="Arbetsläger dit Modus Marklund dömdes för vaga brott">Arbetsläger 23</a>: Modus Marklund dömdes dit för vaga brott, inte av Knjut-Rajder Vigg</li>
 <li><a href="F%C3%B6rem%C3%A5l/atlantica.html" data-description="Forntida u-båt med tålig legeringsskrov och ett stort bibliotek ombord">Atlantica</a>: tålig legeringsskrov, ett stort bibliotek ombord och bitmärken efter en torskofanthona</li>
@@ -3526,6 +3541,11 @@
 </ul>
 </section>
 </main>
+<div class="settings" id="settings" popover aria-labelledby="settings-title">
+<button class="close" type="button" popovertarget="settings" popovertargetaction="hide">Stäng</button>
+<h2 id="settings-title">Inställningar</h2>
+<label class="setting"><input type="checkbox" data-setting="colourised" checked><span><strong>Färglagda bilder</strong> Visa en svartvit bilds färglagda version där den har en.</span></label>
+</div>
 </div>
 </body>
 </html>
