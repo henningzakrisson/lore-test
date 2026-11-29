@@ -1,6 +1,7 @@
 // The sidebar's search box: shows the box and lists the entries the site's
 // Pagefind index finds, each with its title, kind and type, description and
-// the words around the match. "/" focuses the box, the arrow keys move
+// the words around the match. A page of the rules, whose meta names the
+// rules, is marked as one, set apart from the lore. "/" focuses the box, the arrow keys move
 // through the results, Enter opens one and Escape clears the box. Toggles
 // above the results narrow them to kinds when they span more than one. A
 // page opened from disk cannot load the index, so the box stays hidden there.
@@ -42,7 +43,7 @@ function result(data, index) {
   const item = element("li");
   item.setAttribute("role", "option");
   item.id = `search-result-${index}`;
-  const link = element("a");
+  const link = element("a", data.meta.rules ? "rules" : "");
   link.href = data.url;
   link.tabIndex = -1;
   link.append(element("strong", "", data.meta.title));

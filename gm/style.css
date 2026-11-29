@@ -269,6 +269,10 @@ a:hover { text-decoration: underline; }
 }
 .search .results mark { background: none; color: var(--text); font-weight: 600; }
 .search .results .empty { padding: 6px 8px; color: var(--muted); }
+/* A page of the rules among the results: a bar at its left and a section
+   mark before its kind, so rules and lore read apart at a glance */
+.sidebar .search .results a.rules { padding-left: 6px; border-left: 3px solid var(--written); }
+.search .results a.rules .kind::before { content: "§ "; }
 .search .more { margin: 2px 8px 4px; color: var(--muted); font-size: 12px; }
 .search .more:empty { display: none; }
 
@@ -481,7 +485,9 @@ main {
   justify-content: flex-end;
 }
 
-h1 { font-size: 34px; line-height: 1.2; margin: 2px 0; }
+/* A title of one long word, as a compound word often is, hyphenates where
+   the language allows, else breaks, rather than widen a phone's page */
+h1 { font-size: 34px; line-height: 1.2; margin: 2px 0; overflow-wrap: break-word; hyphens: auto; }
 h2 { font-size: 22px; margin: 28px 0 8px; }
 h3, h4, h5, h6 { font-size: 18px; margin: 22px 0 6px; }
 
@@ -1690,8 +1696,7 @@ ol.reports p, .sessions-page .campaign p { margin: 2px 0 0; color: var(--text-mu
 /* The rules box: a lore entry's rules pieces after its lore, under a
    heading the reader clicks to show or hide them. Its text is a .body like
    the page's, so the provenance and visibility switches mark it too, and
-   its rules facts sit in an infobox at its right. A callout style for
-   examples will go inside .rules-box .body. */
+   its rules facts sit in an infobox at its right. */
 .rules-box {
   clear: both;
   margin: 28px 0 8px;
@@ -1710,12 +1715,209 @@ ol.reports p, .sessions-page .campaign p { margin: 2px 0 0; color: var(--text-mu
 .rules-box .rules-values { margin-top: 4px; }
 .rules-box :is(.pictures, .tables) h2 { font-size: 18px; }
 
-/* A rules entry's sections, after its text, in book order, each with its
-   description under its link, so a reader goes down the tree page by page */
-.rules-sections { clear: both; margin: 24px 0 8px; }
-.rules-sections ul { list-style: none; margin: 0; padding: 0; }
-.rules-sections li { margin: 0 0 10px; }
-.rules-sections .about { display: block; color: var(--text-muted); font-size: 15px; }
+/* A rules entry's sections, after its text, in book order, as numbered
+   cards: each with its description under its link, then the number of
+   items its overview table lists or the sections under it on a line, so a
+   reader goes down the tree page by page */
+.rules-sections { clear: both; margin: 28px 0 8px; }
+.rules-sections ol { list-style: none; margin: 0; padding: 0; counter-reset: section; }
+.rules-sections > ol { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.rules-sections > ol > li {
+  position: relative;
+  padding: 12px 14px 12px 2.9em;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  counter-increment: section;
+}
+.rules-sections .count { display: block; margin-top: 6px; color: var(--text-muted); font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.rules-sections > ol > li::before {
+  content: counter(section);
+  position: absolute;
+  top: 12px;
+  left: 6px;
+  width: 1.6em;
+  color: var(--muted);
+  font-family: var(--title-font);
+  font-size: 22px;
+  font-weight: var(--title-weight);
+  line-height: 1.1;
+  text-align: right;
+}
+.rules-sections .section-title { font-size: 18px; font-weight: 600; }
+.rules-sections .rules-relation { display: block; margin-top: 4px; font-size: 14px; line-height: 1.5; }
+/* The Rules entry's cards of the lists of each rules type: not numbered,
+   since the lists have no order of their own */
+.rules-types > ol { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+.rules-sections.rules-types > ol > li { padding-left: 14px; }
+.rules-types > ol > li::before { content: none; }
+.rules-links { clear: none; }
+/* A lore entry's rules connections, at the top of its rules box: a line
+   each, naming the kind it gets, linked, then what the book says of it */
+.rules-lines { margin: 4px 0 12px; padding: 0; list-style: none; line-height: 1.55; }
+.rules-lines li + li { margin-top: 4px; }
+.rules-lines .label { color: var(--text-muted); font-weight: 600; }
+.rules-lines q { display: block; color: var(--text-muted); font-size: 15px; }
+/* A chapter's "who gets what" table: only as wide as its few columns need */
+.who-gets-what .item-table-box { display: inline-block; max-width: 100%; vertical-align: top; }
+.who-gets-what .item-table { width: auto; }
+.who-gets-what .item-table td { min-width: 10em; }
+.rules-sections .about { display: block; margin-top: 2px; color: var(--text-muted); font-size: 15px; line-height: 1.45; }
+.rules-sections .below { display: flex; flex-wrap: wrap; margin: 6px 0 0; padding: 0; list-style: none; font-size: 14px; line-height: 1.6; }
+.rules-sections .below li:not(:last-child)::after { content: "·"; margin: 0 .5em; color: var(--muted); }
+@media (max-width: 480px) {
+  .rules-sections > ol { grid-template-columns: 1fr; gap: 8px; }
+  .rules-sections > ol > li { padding-left: 2.4em; }
+  .rules-sections > ol > li::before { width: 1.3em; font-size: 19px; }
+  .rules-sections .section-title { font-size: 17px; }
+}
+
+/* A rules section's overview table of its items: a row each, the roll
+   result first where the book gives one, the item's name linked, then a
+   column for each stat line most items share. A wide table scrolls in its
+   box with the names kept in view */
+.rules-items { clear: both; margin: 28px 0 8px; }
+.item-table-box {
+  overflow-x: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+.item-table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.4; font-variant-numeric: tabular-nums; }
+.item-table :is(th, td) { padding: 6px 10px; text-align: left; vertical-align: top; border-top: 1px solid var(--border); }
+.item-table td { min-width: 6em; color: var(--text); }
+.item-table .wide { min-width: 13em; }
+.item-table thead th {
+  border-top: 0;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.item-table tbody th { position: sticky; left: 0; min-width: 8em; background: var(--surface); font-weight: 600; }
+.item-table .roll { min-width: 0; color: var(--text-muted); white-space: nowrap; }
+@media (max-width: 480px) {
+  .item-table { font-size: 14px; }
+  .item-table :is(th, td) { padding: 5px 8px; }
+}
+
+/* A rules item: its stat lines as a compact box of label and value rows,
+   its picture beside the box at a modest size, then its text. On a phone
+   the picture goes after the text, so it never pushes the rules down */
+.rules-item { display: flow-root; }
+.rules-item + .rules-item { margin-top: 8px; border-top: 1px solid var(--border); }
+.rules-item > .picture.thumb { width: fit-content; max-width: min(220px, 36%); }
+.rules-item > .picture img { width: auto; max-height: 300px; margin: 0 auto; }
+.stat-box {
+  max-width: 100%;
+  margin: 6px 0 18px;
+  border-collapse: collapse;
+  border: 2px solid var(--box-head);
+  font-variant-numeric: tabular-nums;
+}
+.stat-box :is(th, td) { padding: 4px 12px; text-align: left; vertical-align: top; border-top: 1px solid var(--border); }
+.stat-box tr:first-child :is(th, td) { border-top: 0; }
+.stat-box th {
+  padding-top: 7px;
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.stat-box td { color: var(--text); }
+@media (max-width: 760px) {
+  .rules-item { display: flex; flex-direction: column; }
+  .rules-item > .stat-box { align-self: flex-start; }
+  .rules-item > .picture.thumb { order: 1; float: none; width: auto; max-width: min(240px, 70%); margin: 4px 0 18px; }
+}
+@media (max-width: 480px) {
+  .stat-box :is(th, td) { padding: 4px 8px; }
+  .stat-box th { white-space: normal; }
+}
+
+/* A list the book numbers, such as a roll table's lines: each item under
+   the book's own number in a column of its own, in place of a bullet */
+.body ol.numbered { margin: 8px 0 18px; padding: 0; list-style: none; }
+.body ol.numbered li {
+  display: grid;
+  grid-template-columns: minmax(2em, max-content) 1fr;
+  column-gap: .8em;
+  padding: 4px 0;
+  border-top: 1px solid var(--border);
+}
+.body ol.numbered li:last-child { border-bottom: 1px solid var(--border); }
+.body ol.numbered .number { color: var(--text-muted); font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+
+/* The book's own table of a section's items, folded under its caption when
+   the overview table shows the same list */
+.book-table.folded summary { cursor: pointer; color: var(--text); font-size: 0.935em; font-weight: 600; }
+.book-table.folded details[open] summary { margin-bottom: 6px; }
+.book-table.folded summary:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+
+/* The rules tree under the sidebar's rules tab on a rules page: the
+   sections on the way to the page in the text's colour */
+.sidebar .rules-tree > ul { margin-top: 0; }
+.sidebar .rules-tree a.path { color: var(--text); font-weight: 600; }
+
+/* The pages before and after a rules page in reading order, with the
+   section it is part of between them, as a game report's */
+.rules-nav .all { text-align: center; }
+
+/* An example of a rule, set apart from the rule it shows: a callout under
+   a small label, on the page's own ground inside the rules box */
+.example {
+  clear: both;
+  margin: 14px 0 18px;
+  padding: 10px 16px 12px;
+  background: var(--surface);
+  border-left: 4px solid var(--written);
+  border-radius: 0 4px 4px 0;
+}
+.rules-box .example { background: var(--bg); }
+.example-label {
+  margin: 0 0 4px;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.example > :last-child { margin-bottom: 0; }
+.example :is(h2, h3, h4, h5, h6) { margin-top: 4px; font-size: 17px; }
+@media (max-width: 480px) {
+  .example { padding: 8px 12px 10px; }
+}
+
+/* A stat block, a table of game values, as a compact stat box under a
+   head bar: values centred and strong under small column labels, the
+   first column left as a row's name */
+.book-table.stats {
+  width: fit-content;
+  max-width: 100%;
+  padding: 0 0 4px;
+  border: 2px solid var(--box-head);
+}
+.book-table.stats figcaption {
+  margin: 0 0 4px;
+  padding: 4px 10px;
+  background: var(--box-head);
+  color: var(--box-head-text);
+  font-size: 13px;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.book-table.stats figcaption sup.note-mark a { color: inherit; }
+.book-table.stats .book-table-cells { padding: 0 10px; }
+.book-table.stats :is(th, td) { padding: 2px 9px; text-align: center; vertical-align: middle; border-bottom: 0; }
+.book-table.stats :is(th, td):first-child { padding-left: 0; text-align: left; }
+.book-table.stats th { color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.book-table.stats td { color: var(--text); font-weight: 600; }
+.book-table.stats tr + tr :is(th, td) { border-top: 1px solid var(--border); }
 
 /* An entry's tables from the book, after the paragraph each goes with or
    in a section after the text, each in a box under its caption, whose
@@ -2327,6 +2529,20 @@ body.preset-gothic .picture { padding: 4px; border: 3px double var(--border); bo
 body.preset-gothic .picture img { border-radius: 0; }
 body.preset-gothic .picture figcaption { font-size: 15px; font-style: italic; text-align: center; }
 body:is(.preset-ruin, .preset-gothic) .body p:has(> .main:first-child) + p { text-indent: 0; }
+body:is(.preset-ruin, .preset-gothic) .body .example-label + p { text-indent: 0; }
+body:is(.preset-ruin, .preset-gothic) .body .example p:last-child { margin-bottom: 0; }
+body.preset-ruin .example { border-radius: 0; border-left-width: 6px; }
+body.preset-gothic .example { border-radius: 0; border-left: 4px double var(--written); }
+body.preset-ruin .book-table.stats { border-radius: 0; border-width: 0 0 3px; border-color: var(--rule); }
+body.preset-ruin .book-table.stats figcaption { font-family: var(--title-font); font-weight: var(--title-weight); font-size: 15px; }
+body.preset-gothic .book-table.stats { border-radius: 0; border: 3px double var(--rule); }
+body.preset-gothic .book-table.stats figcaption { text-transform: none; font-variant: small-caps; font-size: 15px; }
+body.preset-ruin :is(.rules-sections > ol > li, .item-table-box) { border-radius: 0; }
+body.preset-ruin .stat-box { border-width: 0 0 3px; border-color: var(--rule); }
+body.preset-gothic :is(.rules-sections > ol > li, .item-table-box) { border-radius: 0; border: 3px double var(--border); }
+body.preset-gothic .stat-box { border: 3px double var(--rule); }
+body.preset-gothic :is(.stat-box th, .item-table thead th) { text-transform: none; font-variant: small-caps; font-size: 14px; }
+body.preset-ruin .rules-sections .section-title { font-family: var(--title-font); font-weight: var(--title-weight); font-size: 20px; letter-spacing: .02em; text-transform: uppercase; }
 body:is(.preset-ruin, .preset-gothic) .body :is(h2, h3, h4, h5, h6) + p,
 body:is(.preset-ruin, .preset-gothic) .body .contents + p { margin-top: 0; }
 body:is(.preset-ruin, .preset-gothic) .body .contents { margin-top: 18px; }
@@ -2354,6 +2570,8 @@ body.preset-gothic main:has(> .running-head)::after { border-top: 4px double var
 
 @media (max-width: 760px) {
   .wrap { display: block; }
+  /* A jump to an anchor stops below the top bar, not under it */
+  [id] { scroll-margin-top: 56px; }
   .topbar {
     position: sticky;
     top: 0;
