@@ -5,7 +5,11 @@
 // place, so every mark on a map answers a resting pointer the same way. A
 // link in the text waits SHOW_DELAY, so that reading does not set cards off;
 // a mark on a map waits MARK_DELAY, and none at all while a card shows, so
-// that the pointer can run over a map's marks. The cards' text is in
+// that the pointer can run over a map's marks. A card never covers the key
+// of the map it belongs to or is about: a map's mark gets its card clear of
+// the key, and a line of the key gets its card beside the key, over the
+// map, or none where there is no room, so that a reader can sweep down the
+// key. The cards' text is in
 // previews.json, by page path. Until it loads, and where it cannot (a page
 // opened from disk, a touch screen), the stylesheet's box with the
 // description, or with a map point's key text, shows instead.
@@ -15,6 +19,11 @@ const MARK_DELAY = 100;
 const HIDE_DELAY = 300;
 const GAP = 6;
 const MARGIN = 8;
+// What a pixel of a card costs where it covers the map's key, where it covers
+// a lit mark's tag or point, and where it is out of the window.
+const KEY_COST = 100;
+const LIT_COST = 2;
+const OFF_WINDOW = 4;
 const root = new URL("./", import.meta.url);
 const here = decodeURIComponent(location.pathname);
 let previews = {};
@@ -99,33 +108,125 @@ function build(data, removed) {
   return box;
 }
 
-// Below the line of the link the pointer is on, or above it if the card
-// does not fit below; from the link's left edge, or ending at its right edge
-// if it does not fit that way. It never covers the link.
+const overlap = (one, other) => {
+  const width = Math.min(one.right, other.right) - Math.max(one.left, other.left);
+  const height = Math.min(one.bottom, other.bottom) - Math.max(one.top, other.top);
+  return width > 0 && height > 0 ? width * height : 0;
+};
+
+const area = (rect) => (rect.right - rect.left) * (rect.bottom - rect.top);
+
+// The key of the map that a link is a line of, or that a mark is on: the
+// whole box of its lines, which a card must not cover, so that a reader can
+// sweep down the key.
+function keyOf(link) {
+  const own = link.closest(".key-groups") ?? link.closest(".points");
+  if (own) return own;
+  return link.closest("figure, .map-layout")?.querySelector(".key-groups, .points") ?? null;
+}
+
+// The places a card can take around `rect`, as [left, top] in the window:
+// below or above it, from its left edge or ending at its right edge, the
+// first as the card of a link in the text goes; and beside it.
+function around(rect, width, height) {
+  const below = rect.bottom + GAP + height <= innerHeight - MARGIN || rect.top - GAP - height < MARGIN;
+  const fitsRight = rect.left + width <= innerWidth - MARGIN;
+  const lefts = fitsRight
+    ? [rect.left, Math.max(MARGIN, rect.right - width)]
+    : [Math.max(MARGIN, rect.right - width), rect.left];
+  const tops = below
+    ? [rect.bottom + GAP, rect.top - GAP - height]
+    : [rect.top - GAP - height, rect.bottom + GAP];
+  return [
+    ...tops.flatMap((top) => lefts.map((left) => [left, top])),
+    [rect.left - GAP - width, rect.top],
+    [rect.right + GAP, rect.top],
+  ];
+}
+
+// The places beside a key, level with one of its lines: to its left, to its
+// right, above it and below it. A card over the map beside the key leaves
+// every line of the key in sight.
+function beside(key, rect, width, height) {
+  const box = key.getBoundingClientRect();
+  const levels = [rect.top, rect.bottom - height, rect.top + rect.height / 2 - height / 2];
+  return [
+    ...levels.map((top) => [box.left - GAP - width, top]),
+    ...levels.map((top) => [box.right + GAP, top]),
+    [rect.left, box.top - GAP - height],
+    [rect.left, box.bottom + GAP],
+  ];
+}
+
+// What a card at a spot costs: a lot for the key's area it covers, more
+// than a lit mark's tag or point for what it covers of them, and for the
+// area of it outside the window.
+function cost(spot, size, key, lit) {
+  const box = {
+    left: spot[0],
+    top: spot[1],
+    right: spot[0] + size.width,
+    bottom: spot[1] + size.height,
+  };
+  const window = { left: MARGIN, top: MARGIN, right: innerWidth - MARGIN, bottom: innerHeight - MARGIN };
+  const keyed = key ? overlap(box, key.getBoundingClientRect()) : 0;
+  const hidden = lit.reduce((sum, mark) => sum + overlap(box, mark), 0);
+  return {
+    keyed,
+    spent: KEY_COST * keyed + LIT_COST * hidden + OFF_WINDOW * (area(box) - overlap(box, window)),
+  };
+}
+
+// Where the card goes, or false where there is no place that leaves the key
+// uncovered. A card of a link in the text goes below the line of the link
+// the pointer is on, or above it if the card does not fit below; from the
+// link's left edge, or ending at its right edge if it does not fit that way.
+// It never covers the link. Where that would cover a map's key, the card
+// goes to the place around the link, or for a line of the key, beside the
+// key, that covers the key least and a mark lit from the line's point
+// least, and a line of the key whose card has no such place gets none: the
+// line is the pointer's, and the point it lights shows the label.
 function place(box, link, pointer) {
   const lines = [...link.getClientRects()];
   const rect =
     lines.find((each) => pointer && pointer.y >= each.top && pointer.y <= each.bottom) ??
     lines[0];
-  const { width, height } = box.getBoundingClientRect();
-  const below =
-    rect.bottom + GAP + height <= innerHeight - MARGIN ||
-    rect.top - GAP - height < MARGIN;
-  const top = below ? rect.bottom + GAP : rect.top - GAP - height;
-  const fitsRight = rect.left + width <= innerWidth - MARGIN;
-  const left = fitsRight ? rect.left : Math.max(MARGIN, rect.right - width);
+  const size = box.getBoundingClientRect();
+  const key = keyOf(link);
+  const inKey = key?.contains(link) ?? false;
+  const lit = [...document.querySelectorAll(".map :is(.point, .name-box).lit, .key-callout .locator-tag")]
+    .map((mark) => mark.getBoundingClientRect());
+  let best = null;
+  const spots = [
+    ...(inKey ? [] : around(rect, size.width, size.height)),
+    ...(inKey ? beside(key, rect, size.width, size.height) : []),
+  ];
+  for (const [index, spot] of spots.entries()) {
+    const next = cost(spot, size, key, lit);
+    if (!best || next.spent < best.spent) best = { ...next, spot };
+    // The first place, a link's own, stays where it covers no key.
+    if (best.spent === 0 || (index === 0 && !inKey && next.keyed === 0)) break;
+  }
+  if (inKey && best.keyed > 0) return false;
+  const [left, top] = best.spot;
   box.style.top = `${top + scrollY}px`;
   box.style.left = `${left + scrollX}px`;
-  box.classList.toggle("above", !below);
+  box.classList.toggle("above", top < rect.top);
+  return true;
 }
 
 function show(link, pointer) {
   hide();
   waiting = null;
-  const box = build(cardOf(link), () => place(box, link, pointer));
+  const box = build(cardOf(link), () => {
+    if (!place(box, link, pointer) && card === box) hide();
+  });
+  document.body.append(box);
+  if (!place(box, link, pointer)) {
+    box.remove();
+    return;
+  }
   card = box;
-  document.body.append(card);
-  place(card, link, pointer);
   link.setAttribute("aria-describedby", card.id);
   shown = link;
 }

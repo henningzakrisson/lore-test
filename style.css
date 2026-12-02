@@ -1693,6 +1693,32 @@ ol.reports p, .sessions-page .campaign p { margin: 2px 0 0; color: var(--text-mu
 .pictures { clear: both; }
 .pictures .picture { max-width: 640px; }
 
+/* Picture widths by shape. A picture's pixels say nothing about how large
+   it suits the page, so each is sized by what it is, from the class
+   `portrait`, `square` or `landscape` its figure carries: a portrait is
+   narrow so it is not taller than the text beside it, a landscape picture
+   wider, and all of them of one order of size, a small crop as much as a
+   large scan. The pictures beside the text float at the right, with the
+   text running round them; those of the "Bilder" section sit in rows. A
+   phone's rules, last, give a picture the screen's width up to a cap */
+.picture.thumb.portrait { width: 210px; }
+.picture.thumb.square { width: 250px; }
+.picture.thumb.landscape { width: 290px; }
+.pictures:not(.maps) { display: flex; flex-wrap: wrap; align-items: flex-start; column-gap: 20px; }
+.pictures:not(.maps) > h2 { flex: 0 0 100%; }
+.pictures:not(.maps) > .picture { max-width: 100%; }
+.pictures:not(.maps) > .picture :is(.zoom, .zoom img) { width: 100%; }
+.pictures:not(.maps) > .picture.portrait { width: 250px; }
+.pictures:not(.maps) > .picture.square { width: 330px; }
+.pictures:not(.maps) > .picture.landscape { width: 430px; }
+.pictures:not(.maps) > .picture.wide { width: 640px; }
+@media (max-width: 760px) {
+  .picture.thumb:is(.portrait, .square, .landscape) { width: 100%; }
+  .picture.thumb.portrait { max-width: 260px; }
+  .pictures:not(.maps) > .picture:is(.portrait, .square, .landscape, .wide) { width: 100%; }
+  .pictures:not(.maps) > .picture.portrait { max-width: 300px; margin-inline: auto; }
+}
+
 /* The rules box: a lore entry's rules pieces after its lore, under a
    heading the reader clicks to show or hide them. Its text is a .body like
    the page's, so the provenance and visibility switches mark it too, and
@@ -1840,6 +1866,32 @@ ol.reports p, .sessions-page .campaign p { margin: 2px 0 0; color: var(--text-mu
   .stat-box th { white-space: normal; }
 }
 
+/* Dice rolls and numbers in rules text, as figures.py sets them apart, so a
+   player scanning a rule finds them: a roll is a chip in the accent colour,
+   a number or modifier only a heavier weight in even-width lining figures,
+   so a column of them lines up and a rule is not all chips. Each preset
+   draws the chip in its own way. */
+.dice, .num { font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+.num { font-weight: 600; }
+.dice {
+  padding: 0 .3em;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--accent);
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: .88em;
+  font-weight: 600;
+}
+body.preset-ruin .dice { border-radius: 0; border-bottom: 2px solid var(--rule); background: var(--stripe); color: var(--text); }
+body.preset-gothic .dice {
+  border-radius: 0;
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  font-family: var(--text-font);
+  font-size: 1em;
+  font-variant: small-caps lining-nums tabular-nums;
+  letter-spacing: .03em;
+}
+
 /* A list the book numbers, such as a roll table's lines: each item under
    the book's own number in a column of its own, in place of a bullet */
 .body ol.numbered { margin: 8px 0 18px; padding: 0; list-style: none; }
@@ -1894,8 +1946,8 @@ ol.reports p, .sessions-page .campaign p { margin: 2px 0 0; color: var(--text-mu
 }
 
 /* A stat block, a table of game values, as a compact stat box under a
-   head bar: values centred and strong under small column labels, the
-   first column left as a row's name */
+   head bar: values strong under small column labels, a column of short
+   numbers centred, as every table's is */
 .book-table.stats {
   width: fit-content;
   max-width: 100%;
@@ -1913,11 +1965,15 @@ ol.reports p, .sessions-page .campaign p { margin: 2px 0 0; color: var(--text-mu
 }
 .book-table.stats figcaption sup.note-mark a { color: inherit; }
 .book-table.stats .book-table-cells { padding: 0 10px; }
-.book-table.stats :is(th, td) { padding: 2px 9px; text-align: center; vertical-align: middle; border-bottom: 0; }
-.book-table.stats :is(th, td):first-child { padding-left: 0; text-align: left; }
+.book-table.stats :is(th, td) { padding: 2px 9px; vertical-align: middle; border-bottom: 0; }
+.book-table.stats :is(th, td):first-child { padding-left: 0; }
 .book-table.stats th { color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
 .book-table.stats td { color: var(--text); font-weight: 600; }
 .book-table.stats tr + tr :is(th, td) { border-top: 1px solid var(--border); }
+
+/* A column of short numbers, which table_html.py and rules_overview.py
+   mark, is centred in every table; any other column is left-aligned */
+:is(.book-table-cells, .item-table) :is(th, td).short-numbers { text-align: center; }
 
 /* An entry's tables from the book, after the paragraph each goes with or
    in a section after the text, each in a box under its caption, whose
@@ -1966,10 +2022,53 @@ ol.reports p, .sessions-page .campaign p { margin: 2px 0 0; color: var(--text-mu
   .book-table-cells th, .book-table-cells td { padding: 3px 7px 3px 0; }
 }
 
+/* A long table's sort and filter, from tables.js: a box above the table
+   that filters its rows, the number of rows left beside it, and each column
+   heading as a button that sorts by its column */
+.table-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 8px 0; }
+.table-tools input {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 20em;
+  padding: 5px 9px;
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+.table-tools input:focus-visible { outline: 2px solid var(--link); outline-offset: 1px; }
+.table-count { color: var(--text-muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+.table-count:empty { display: none; }
+tr[hidden] { display: none; }
+button.sort {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 2px 0;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: inherit;
+  text-transform: inherit;
+  white-space: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+button.sort::after { content: "\2195"; margin-left: .4em; opacity: .35; }
+th[aria-sort="ascending"] button.sort::after { content: "\25B2"; font-size: .8em; opacity: 1; }
+th[aria-sort="descending"] button.sort::after { content: "\25BC"; font-size: .8em; opacity: 1; }
+button.sort:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+@media (max-width: 480px) {
+  .table-tools input { max-width: none; font-size: 16px; }
+  button.sort { min-height: 32px; }
+}
+
 /* An in-world text beside the paragraph nearest it in the book, as a
-   picture is: a quote whole, a long text by its title and opening linked
-   to its page, each in italics under a bar in the accent colour, with the
-   line naming who says it under it. On a phone it spans the column, and
+   picture is: a quote whole, in italics under a bar in the accent
+   colour, with the line naming who says it under it. On a phone it spans the column, and
    those no paragraph takes sit in a section after the text */
 .in-world {
   box-sizing: border-box;
@@ -2009,6 +2108,59 @@ ol.reports p, .sessions-page .campaign p { margin: 2px 0 0; color: var(--text-mu
 @media (max-width: 760px) {
   .in-world { float: none; width: auto; max-width: 100%; margin: 4px 0 18px; }
 }
+
+/* A long in-world text sits whole after its entry's lead, or after its
+   text if part of it is folded, as a document of the world: a card under the accent bar like the quotes, but as wide as
+   the text and set upright, since a story in italics is hard to read. Its
+   title, linked to its page, is a small heading, and the paragraphs after
+   its opening are folded under a control that reads on. */
+.body > figure.in-world.long {
+  display: flow-root;
+  float: none;
+  width: auto;
+  max-width: 100%;
+  margin: 0 0 18px;
+  padding: 12px 18px 14px;
+  clear: none;
+}
+.in-world.long blockquote { font-style: normal; }
+.body .in-world.long p { font-size: 1em; line-height: 1.6; margin-bottom: 0.7em; }
+.in-world.long .text-title {
+  margin-bottom: 8px;
+  font-size: 0.8em;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.in-world.long details > summary {
+  display: inline-block;
+  margin: 2px 0 10px;
+  color: var(--accent);
+  cursor: pointer;
+  font-size: 0.9em;
+  font-style: normal;
+  list-style: none;
+}
+.in-world.long details > summary::-webkit-details-marker { display: none; }
+.in-world.long details > summary::before { content: "▸ "; }
+.in-world.long details[open] > summary::before { content: "▾ "; }
+.in-world.long details > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.in-world.long details[open] > summary { margin-bottom: 14px; }
+/* With `texts.js`, an open text hides its summary and ends in a button
+   that folds it again, set like the summary. */
+.in-world.long details.folds[open] > summary { display: none; }
+.in-world.long button.fold {
+  margin: 2px 0 10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.9em;
+}
+.in-world.long button.fold::before { content: "▴ "; }
+.in-world.long button.fold:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* A picture that is no map with points is a button that opens it full
    size in a popover over the page, with its caption. It sits above the
@@ -2326,6 +2478,12 @@ ol.reports p, .sessions-page .campaign p { margin: 2px 0 0; color: var(--text-mu
 }
 .points { columns: 2; margin: 10px 0 0; padding-left: 0; list-style: none; font-size: 14px; }
 .points .label { display: inline-block; min-width: 26px; color: var(--muted); }
+/* A line of the key has no description box under it, as that would cover the
+   lines below and block a reader sweeping down the key; the point it names
+   shows the label on the map, and key.js lights the line itself in place */
+.points li a[data-description]:hover::after { content: none; }
+.points li.lit { background: var(--surface); box-shadow: -4px 0 0 var(--surface), 4px 0 0 var(--surface); }
+.points li.lit .label { color: var(--text); }
 /* A key split in the map's numbered places and the names printed on it,
    side by side under headings in small capitals: the places in as many
    columns as fit, the names in one */
@@ -2382,19 +2540,54 @@ main.map-page { max-width: 1400px; }
 .map-view.zoomable {
   position: relative;
   aspect-ratio: var(--ratio);
-  overflow: auto;
+  overflow: hidden;
+  overflow: clip;
   border: 1px solid var(--border);
   border-radius: 6px;
   background: var(--surface);
   cursor: grab;
-  touch-action: pan-x pan-y;
-  overscroll-behavior: contain;
+  touch-action: none;
 }
 .map-view.zoomable:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.map-view.zoomable .map { margin: 0 auto; }
 .map-view.zoomable img { max-width: none; border-radius: 0; -webkit-user-drag: none; user-select: none; }
 .map-view.dragging { cursor: grabbing; }
 .map-view.dragging .point { pointer-events: none; }
+/* Rotation and zoom: map.js sets one transform on the map, in the box, and
+   its --turn and --unzoom (the turn, and one over the zoom). A point, its
+   key text and a callout turn and shrink back against them, about the spot
+   they are placed at, so each stays upright, keeps its size, and sits on
+   its place in the picture; their own offsets from that spot are then in
+   the screen's directions. A name box, the plate over a name painted out of
+   the picture, turns back about its own middle and grows with the picture,
+   but keeps its borders, its ring and its description box at their size. */
+.map-view.zoomable .map {
+  --turn: 0rad;
+  --unzoom: 1;
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+}
+.map-view.zoomable .map.moving { will-change: transform; }
+.map-view.zoomable .map :is(.point, .point-key, .key-callout) {
+  transform-origin: 0 0;
+  rotate: calc(var(--turn) * -1);
+  scale: var(--unzoom);
+}
+.map-view.zoomable .map .name-box {
+  rotate: calc(var(--turn) * -1);
+  border-width: calc(1px * var(--unzoom));
+}
+.map-view.zoomable .map .name-box.lit {
+  box-shadow: 0 0 0 calc(2px * var(--unzoom)) #fff, 0 0 0 calc(4px * var(--unzoom)) #231f20;
+}
+.map-view.zoomable .map a.name-box[data-description]:hover::after {
+  transform-origin: 0 0;
+  scale: var(--unzoom);
+}
+.map-view.zoomable .map a.name-box.tip-end[data-description]:hover::after { transform-origin: 100% 0; }
+.map-view.zoomable .map a.name-box.tip-above[data-description]:hover::after { transform-origin: 0 100%; }
+.map-view.zoomable .map a.name-box.tip-end.tip-above[data-description]:hover::after { transform-origin: 100% 100%; }
 .book-maps ul {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
@@ -2720,6 +2913,7 @@ body.preset-gothic main:has(> .running-head)::after { border-top: 4px double var
   .letters { display: none !important; }
   [data-description]:hover::after { content: none !important; }
   .segment.corrected > .book, .note-tip { display: none !important; }
+  .in-world.long button.fold { display: none !important; }
   .wrap { display: block; min-height: 0; }
   main { max-width: none; padding: 0; }
   a, body.preset-ruin :is(.body, .infobox, .connections, .crumbs) a {
