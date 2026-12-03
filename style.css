@@ -145,11 +145,11 @@ a:hover { text-decoration: underline; }
 
 /* Links inside running text are underlined faintly, so colour is not the
    only thing that tells them from the text around them */
-:is(.body p, .body .facts li, .infobox td, .notes li, main.changes li, .index-entries li) a {
+:is(.body p, .body .facts li, .infobox td, .notes li, main.changes li, main.timeline li, .index-entries li) a {
   text-decoration: underline 1px color-mix(in srgb, var(--accent) 45%, transparent);
   text-underline-offset: 3px;
 }
-:is(.body p, .body .facts li, .infobox td, .notes li, main.changes li, .index-entries li) a:hover {
+:is(.body p, .body .facts li, .infobox td, .notes li, main.changes li, main.timeline li, .index-entries li) a:hover {
   text-decoration-color: var(--accent);
 }
 :is(.body p, .body .facts li, .infobox td, .book-table figcaption) sup.note-mark a { text-decoration: none; }
@@ -691,7 +691,7 @@ main:has(.provenance-toggle:checked) .segment.corrected:is(:hover, :focus) > .bo
 .switch[data-description]:hover::after { left: auto; right: 0; top: 100%; margin-top: 6px; width: 280px; max-width: none; }
 /* A map's name box is only as wide as its name, so its box is as wide as
    the page preview's card instead, under the name box, or ending at its
-   right edge or above it where picture_html.py marks the map's room there */
+   right edge or above it where map_marks_html.py marks the map's room there */
 .map a.name-box[data-description]:hover::after {
   top: 100%;
   width: 340px;
@@ -1457,6 +1457,14 @@ ol.reports p, .sessions-page .campaign p { margin: 2px 0 0; color: var(--text-mu
 .changes ul { margin: 0; padding: 0; list-style: none; }
 .changes li { padding: 6px 0; border-bottom: 1px solid var(--border); font-size: 15px; }
 
+/* Timeline page: a dated fact per line, its date first */
+
+.timeline ul { margin: 0; padding: 0; list-style: none; }
+.timeline li { padding: 6px 0; border-bottom: 1px solid var(--border); font-size: 15px; }
+.timeline .when { margin-right: 10px; color: var(--muted); font-size: 13px; }
+.timeline li.gm .when { color: var(--gm); }
+.timeline .what { margin-left: 6px; color: var(--text-muted); }
+
 /* Index: every entry by title, under letters with jump links at the top,
    below the phone's top bar where it has one */
 
@@ -1910,6 +1918,12 @@ body.preset-gothic .dice {
 .book-table.folded summary { cursor: pointer; color: var(--text); font-size: 0.935em; font-weight: 600; }
 .book-table.folded details[open] summary { margin-bottom: 6px; }
 .book-table.folded summary:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+
+/* A table made from the entry's own sentences, with the book's words folded under it */
+.book-table .from-book { margin-top: 8px; }
+.book-table .from-book summary { cursor: pointer; color: var(--text-muted); font-size: 0.85em; }
+.book-table .from-book summary:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.book-table .from-book p { font-size: 0.9em; margin: 6px 0 0; }
 
 /* The rules tree under the sidebar's rules tab on a rules page: the
    sections on the way to the page in the text's colour */
